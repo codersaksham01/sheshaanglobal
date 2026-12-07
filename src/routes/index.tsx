@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   Ship,
   ArrowRight,
+  ArrowUp,
   MapPin,
   Phone,
   Mail,
@@ -32,14 +33,12 @@ import {
   BadgePercent,
   ClipboardCheck,
   Warehouse,
-  Anchor,
   Plane,
-  Factory,
   BarChart3,
   Layers3,
+  Users,
 } from "lucide-react";
 import logo from "@/assets/logo.png";
-import heroGlobe from "@/assets/hero-globe.jpg";
 import farmExport from "@/assets/global-farm-to-market-partnership.png";
 import goldenHarvest from "@/assets/golden-harvest-with-sheshaan-global.png";
 import worldMap from "@/assets/world-map.jpg";
@@ -77,7 +76,7 @@ import { LoadingScreen } from "@/components/LoadingScreen";
 
 const HOME_OG_IMAGE = "https://www.sheshaanglobal.com/logo.png";
 
-const HOME_PAGE_TITLE = "Indian Agricultural Exporter | Fresh Onions, Rice & Spices — Sheshaan Global";
+const HOME_PAGE_TITLE = "Indian Agricultural Exporter & Bulk Food Supplier | Sheshaan Global";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -86,7 +85,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "APEDA & IEC certified Indian agricultural exporter supplying Nashik red onions, Basmati rice, green chillies, spices, coconuts and pulses to 25+ countries worldwide via JNPT and Mundra.",
+          "Sheshaan Global supplies Indian onions, rice, spices, pulses and agricultural commodities to international importers. Request export specifications and bulk FOB or CIF quotations.",
       },
       { name: "keywords", content: DEFAULT_KEYWORDS },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
@@ -97,7 +96,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "APEDA & IEC certified Indian agricultural exporter supplying Nashik red onions, Basmati rice, green chillies, spices, coconuts and pulses to 25+ countries worldwide via JNPT and Mundra.",
+          "Sheshaan Global supplies Indian onions, rice, spices, pulses and agricultural commodities to international importers. Request export specifications and bulk FOB or CIF quotations.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: SITE_URL + "/" },
@@ -111,13 +110,18 @@ export const Route = createFileRoute("/")({
       {
         name: "twitter:description",
         content:
-          "APEDA & IEC certified Indian agricultural exporter supplying Nashik red onions, Basmati rice, green chillies, spices, coconuts and pulses to 25+ countries worldwide.",
+          "Sheshaan Global supplies Indian onions, rice, spices, pulses and agricultural commodities to international importers. Request export specifications and bulk FOB or CIF quotations.",
       },
       { name: "twitter:image", content: HOME_OG_IMAGE },
     ],
     links: [
       { rel: "canonical", href: SITE_URL + "/" },
-      { rel: "preload", as: "image", href: heroGlobe },
+      {
+        rel: "preload",
+        as: "image",
+        href: "/onion-export-hero.webp",
+        fetchPriority: "high",
+      },
     ],
     scripts: [
       {
@@ -206,40 +210,13 @@ function useMotionSafe() {
   };
 }
 
-/* ---------- Counter ---------- */
+// Kept for the unused legacy map component below; no counting animation is used.
 function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
-  const reduced = useReducedMotion();
-  // Initialize with target value (`to`) so SSR / pre-rendered static HTML serves '25+' to search bots
-  const [n, setN] = useState(to);
-  const ref = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    if (reduced) {
-      setN(to);
-      return;
-    }
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) {
-        setN(0);
-        const start = performance.now();
-        const step = (t: number) => {
-          const p = Math.min((t - start) / 1400, 1);
-          setN(Math.floor(to * (1 - Math.pow(1 - p, 3))));
-          if (p < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-        obs.disconnect();
-      }
-    });
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [to, reduced]);
   return (
-    <span ref={ref}>
-      {n}
+    <>
+      {to}
       {suffix}
-    </span>
+    </>
   );
 }
 
@@ -250,164 +227,90 @@ const NAV_LINKS = [
   { label: "Dedicated Port Corridors", href: "/exports" },
   { label: "Global Export Markets", href: "/global-export-markets" },
   { label: "Trade Compliance Hub", href: "/trade-compliance" },
+  { label: "Press Coverage", href: "/press-coverage" },
   { label: "Quality & Certifications", href: "/quality" },
   { label: "Contact Trade Desk", href: "/contact" },
 ];
 
 /* ---------- Hero ---------- */
 function Hero() {
-  const reduced = useReducedMotion();
-  const stats = [
-    { icon: Globe2, n: "25+", l: "Export Markets" },
-    { icon: Package, n: "103", l: "HS Code Lines" },
-    { icon: ShieldCheck, n: "5", l: "Compliance Layers" },
-    { icon: Ship, n: "FCL/LCL", l: "Ocean Freight" },
-  ];
-  const tradeCards = [
-    { label: "Quality Gate", value: "Lot-wise inspection", icon: ClipboardCheck },
-    { label: "Documents", value: "COO, phyto, fumigation", icon: FileCheck2 },
-    { label: "Dispatch Mode", value: "Sea, air and reefer", icon: Plane },
+  const trustIndicators = [
+    { icon: Sprout, label: "Direct Farm Sourcing" },
+    { icon: ShieldCheck, label: "Quality Assurance" },
+    { icon: FileCheck2, label: "Export Compliance" },
+    { icon: Globe2, label: "Global Reach" },
   ];
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-gradient-to-b from-[#04152D] to-[#072b5a]"
+      className="relative isolate flex min-h-[620px] overflow-hidden bg-[#081B2C] sm:min-h-[660px] lg:h-[calc(100dvh-88px)] lg:min-h-[620px] lg:max-h-[760px]"
     >
-      <motion.img
-        src={heroGlobe}
-        alt="Sheshaan Global - Indian Agricultural Exporter Connecting India to Global Markets"
-        className="absolute inset-0 h-full w-full object-cover opacity-65"
-        width={1600}
-        height={1000}
+      <img
+        src="/onion-export-hero.webp"
+        alt="Fresh red onions at Sheshaan Global's export yard"
+        className="absolute inset-0 -z-20 h-full w-full object-cover object-[right_center] lg:object-contain lg:object-right"
+        width={1672}
+        height={941}
         fetchPriority="high"
         decoding="async"
-        initial={reduced ? undefined : { scale: 1.1 }}
-        animate={reduced ? undefined : { scale: 1 }}
-        transition={{ duration: 1.6, ease: EASE }}
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#04152Df4] via-[#04152Dc5] to-[#04152D44]" />
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent,rgba(4,21,45,0.35))]" />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(8,27,44,0.97)_0%,rgba(8,27,44,0.88)_24%,rgba(8,27,44,0.60)_43%,rgba(8,27,44,0.12)_72%,transparent_100%)]" />
 
-      <div className="relative mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 pb-20 pt-12 sm:pb-16 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:pt-24">
-        <motion.div
-          initial={reduced ? { opacity: 0 } : { opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: EASE }}
-          className="max-w-2xl text-white"
-        >
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.24em] backdrop-blur">
-            <span className="h-1.5 w-1.5 rounded-full bg-brand-orange" />
-            APEDA & IEC Accredited Trade House
+      <div className="flex w-full items-center px-[clamp(24px,6.5vw,128px)] py-12 sm:py-14 lg:py-10">
+        <div className="max-w-[780px] text-white lg:w-[52%]">
+          <div className="mb-6 flex items-center gap-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#F5BD42] sm:text-sm">
+            <span>Indian Agricultural Exporter</span>
+            <span className="h-px w-14 bg-[#F5BD42]" aria-hidden="true" />
           </div>
           <h1
             id="hero-title"
-            className="font-display text-[1.85rem] font-extrabold leading-[1.08] tracking-tight break-words sm:text-5xl lg:text-6xl"
+            className="font-serif text-[clamp(2.55rem,4.2vw,4.5rem)] font-normal leading-[1.1] tracking-[-0.025em]"
           >
-            <span className="block text-xl font-bold uppercase tracking-wider text-amber-400 sm:text-2xl lg:text-3xl mb-3">
-              Indian Agricultural Exporter{" "}
-            </span>
-            CONNECTING INDIA&apos;S
-            <br />
-            AGRICULTURAL EXCELLENCE
-            <br />
-            TO <span className="text-brand-orange">GLOBAL MARKETS</span>
+            <span className="lg:block">Sourcing India&apos;s</span>{" "}
+            <span className="lg:block">Agricultural Produce</span>{" "}
+            <em className="font-normal text-[#F5BD42] lg:block">for Global Markets</em>
           </h1>
           <p
             id="hero-description"
-            className="mt-6 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg"
+            className="mt-6 max-w-[650px] text-[1.125rem] font-normal leading-[1.5] text-[#E2E8F0] sm:text-[1.2rem]"
           >
-            Sheshaan Global is an APEDA, IEC, CDB and FSSAI certified Indian agricultural exporter
-            supplying fresh produce, premium basmati rice, spices, pulses and agro commodities to
-            25+ countries worldwide with disciplined farm sourcing, phytosanitary inspection, and
-            scheduled ocean freight coordination.
+            A trusted export partner for premium Indian agricultural products, connecting global
+            buyers with reliable supply, consistent quality and timely delivery.
           </p>
-          <div className="mt-8 flex flex-col sm:flex-row flex-wrap gap-4">
-            <a
-              href="#products"
-              aria-label="Explore Agricultural Export Products and HS Codes"
-              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-blue to-[#0070e0] px-6 sm:px-7 py-3.5 text-sm font-semibold text-white shadow-xl transition-transform hover:scale-105"
+          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+            <Link
+              to="/products"
+              aria-label="Explore Sheshaan Global products"
+              className="inline-flex h-[54px] items-center justify-center gap-2 rounded-md bg-[#F5BD42] px-7 text-sm font-semibold text-[#081B2C] transition-colors hover:bg-[#ffd06a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Explore Products <ArrowRight className="h-4 w-4" />
-            </a>
+            </Link>
             <Link
               to="/contact"
-              aria-label="Submit an Indian Agricultural Export Inquiry"
-              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-orange to-[#ff6a00] px-6 sm:px-7 py-3.5 text-sm font-semibold text-white shadow-xl transition-transform hover:scale-105"
+              aria-label="Contact Sheshaan Global"
+              className="inline-flex h-[54px] items-center justify-center rounded-md border border-white/60 bg-transparent px-7 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#081B2C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              Export Inquiry <ArrowRight className="h-4 w-4" />
+              Get in Touch
             </Link>
           </div>
-
-          <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {stats.map((s, i) => (
-              <motion.div
-                key={s.l}
-                initial={reduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 + i * 0.1, ease: EASE }}
-                className="rounded-2xl border border-white/15 bg-white/[0.07] px-3.5 sm:px-4 py-3.5 sm:py-4 backdrop-blur-md"
+          <div className="mt-10 grid grid-cols-2 sm:grid-cols-4">
+            {trustIndicators.map(({ icon: Icon, label }, index) => (
+              <div
+                key={label}
+                className={`min-h-16 pr-4 ${index > 0 ? "sm:border-l sm:border-white/25 sm:pl-5" : ""} ${index > 1 ? "mt-6 sm:mt-0" : ""}`}
               >
-                <s.icon className="mb-2 h-5 w-5 text-brand-orange" />
-                <div className="font-display text-2xl font-bold text-white">{s.n}</div>
-                <div className="text-[11px] uppercase tracking-wider text-white/70">{s.l}</div>
-              </motion.div>
+                <Icon
+                  className="h-6 w-6 text-[#F5BD42] sm:h-7 sm:w-7"
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
+                <p className="mt-2 text-[15px] font-medium leading-snug text-white sm:text-base">
+                  {label}
+                </p>
+              </div>
             ))}
           </div>
-        </motion.div>
-
-        <motion.div
-          initial={reduced ? { opacity: 0 } : { opacity: 0, x: 36 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1, delay: 0.15, ease: EASE }}
-          className="relative hidden lg:block"
-        >
-          <div className="rounded-3xl border border-white/15 bg-white/[0.08] p-5 text-white shadow-[0_24px_70px_rgba(0,0,0,0.24)] backdrop-blur-md">
-            <div className="flex items-center justify-between border-b border-white/10 pb-4">
-              <div>
-                <div className="text-xs font-semibold uppercase tracking-[0.22em] text-white/50">
-                  Live Export Desk
-                </div>
-                <div className="mt-1 font-display text-2xl font-bold">India to World</div>
-              </div>
-              <div className="rounded-full bg-emerald-400/15 px-3 py-1 text-xs font-semibold text-emerald-200">
-                Active lanes
-              </div>
-            </div>
-
-            <div className="mt-5 overflow-hidden rounded-2xl border border-white/10 bg-white/10">
-              <img
-                src={worldMap}
-                alt="Indian agricultural export shipping lanes to Middle East, Europe, and Asia"
-                width={600}
-                height={300}
-                loading="lazy"
-                className="h-56 w-full object-cover opacity-80"
-              />
-            </div>
-
-            <div className="mt-5 grid gap-3">
-              {tradeCards.map((card, i) => (
-                <motion.div
-                  key={card.label}
-                  initial={reduced ? { opacity: 0 } : { opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.55 + i * 0.12, ease: EASE }}
-                  className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.08] p-3"
-                >
-                  <div className="grid h-11 w-11 place-items-center rounded-2xl bg-brand-orange/20 text-brand-orange">
-                    <card.icon className="h-5 w-5" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-xs uppercase tracking-[0.18em] text-white/45">
-                      {card.label}
-                    </div>
-                    <div className="truncate text-sm font-semibold text-white">{card.value}</div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
@@ -416,28 +319,52 @@ function Hero() {
 /* ---------- About ---------- */
 function About() {
   const { fadeUp } = useMotionSafe();
-  const badges = [
-    { t: "Quality Assurance", i: ShieldCheck },
-    { t: "Global Standards", i: Globe2 },
-    { t: "Competitive Prices", i: BadgePercent },
-    { t: "Timely Delivery", i: Clock },
-    { t: "Customer Satisfaction", i: HeartHandshake },
+  const qualityIndicators = [
+    { label: "Quality Assurance", icon: ShieldCheck },
+    { label: "Global Standards", icon: Globe2 },
+    { label: "Competitive Prices", icon: DollarSign },
+    { label: "Timely Delivery", icon: Clock },
+    { label: "Customer Satisfaction", icon: HeartHandshake },
+  ];
+  const registrations = [
+    { name: "IEC", status: "Issued" },
+    { name: "GST", status: "Registered" },
+    { name: "APEDA", status: "Certified" },
+    { name: "FSSAI", status: "Licensed" },
+    { name: "CDB", status: "Registered" },
   ];
   return (
-    <section id="about" className="bg-slate-50 py-24">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2">
+    <section
+      id="about"
+      className="relative isolate overflow-hidden bg-[#FAF9F6] py-14 sm:py-16 lg:py-[clamp(80px,5vw,88px)]"
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 360 170"
+        className="pointer-events-none absolute -bottom-10 -right-8 -z-10 hidden w-[340px] text-[#C69A43] opacity-[0.13] lg:block"
+        fill="none"
+      >
+        <path d="M5 165C90 142 183 85 350 12" stroke="currentColor" strokeWidth="3" />
+        <path d="M99 132C80 96 83 68 116 42C129 76 123 106 99 132Z" fill="currentColor" />
+        <path d="M148 105C138 66 151 37 190 16C197 54 183 84 148 105Z" fill="currentColor" />
+        <path d="M204 78C211 41 233 20 272 7C268 44 248 66 204 78Z" fill="currentColor" />
+        <path d="M246 58C270 23 300 12 342 15C320 48 290 62 246 58Z" fill="currentColor" />
+      </svg>
+      <div className="mx-auto grid w-full max-w-[1840px] items-center gap-10 px-[clamp(24px,4.2vw,80px)] lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.15fr)] lg:gap-[clamp(32px,3.5vw,64px)]">
         <motion.div {...fadeUp} viewport={{ once: true, margin: "-80px" }}>
-          <div className="text-xs font-bold uppercase tracking-[0.28em] text-brand-orange">
-            About Sheshaan Global
+          <div className="flex items-center gap-[18px] text-[15px] font-semibold uppercase tracking-[0.12em] text-[#A87508] sm:text-[17px]">
+            <span>About Sheshaan Global</span>
+            <span className="h-px w-20 bg-[#C69A43] sm:w-[120px]" aria-hidden="true" />
           </div>
-          <h2 className="mt-4 font-display text-4xl font-bold leading-tight text-slate-900 sm:text-5xl">
-            Delivering Value From
-            <br />
-            Our Farms to <span className="text-brand-orange">The World</span>
+          <h2 className="mt-6 max-w-[720px] font-serif text-[clamp(2.35rem,3.5vw,4rem)] font-semibold leading-[1.14] tracking-[-0.025em] text-[#0B1B30]">
+            <span className="block">Delivering Value From</span>
+            <span className="block">
+              Our Farms to <em className="font-medium text-[#A87508]">The World</em>
+            </span>
           </h2>
           <div
             id="about-summary"
-            className="mt-6 space-y-4 text-slate-600 leading-relaxed text-sm sm:text-base"
+            className="mt-6 max-w-[710px] space-y-4 text-[15px] leading-[1.65] text-[#263447] sm:text-[17px] lg:text-[18px]"
           >
             <p>
               Founded in 2022 and operating from Maharashtra, India,{" "}
@@ -449,21 +376,21 @@ function About() {
             <p>
               By bridging regional Indian harvesting belts—including Nashik (onions), Guntur
               (chillies), Pollachi (coconuts), and Punjab (basmati)—directly to international trade
-              corridors, we guarantee competitive FOB and CIF terms, authenticated phytosanitary
-              inspection, and reliable cold chain management through JNPT and Mundra ports.
+              corridors, we offer competitive FOB and CIF terms, phytosanitary inspection
+              arrangements, and cold chain management through JNPT and Mundra ports.
             </p>
           </div>
-          <div className="mt-8 flex flex-wrap gap-3">
-            {["IEC Certified", "GST Registered", "APEDA Certified", "FSSAI Certified", "CDB Registered"].map((c) => (
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-5 sm:gap-3.5">
+            {registrations.map((registration) => (
               <div
-                key={c}
-                className="rounded-xl border border-slate-200 bg-white px-5 py-3 shadow-sm"
+                key={registration.name}
+                className="flex min-h-[78px] flex-col items-center justify-center rounded-xl border border-[#E4DDD2] bg-[#FFFDF9] px-3 text-center"
               >
-                <div className="font-display text-sm font-bold text-brand-blue">
-                  {c.split(" ")[0]}
+                <div className="font-serif text-[22px] font-semibold leading-none text-[#081C30]">
+                  {registration.name}
                 </div>
-                <div className="text-[10px] uppercase tracking-wider text-slate-500">
-                  {c.split(" ").slice(1).join(" ")}
+                <div className="mt-2 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#526071]">
+                  {registration.status}
                 </div>
               </div>
             ))}
@@ -471,47 +398,42 @@ function About() {
           <Link
             to="/about"
             aria-label="Learn more about Sheshaan Global agricultural export operations"
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-blue to-[#003c85] px-6 py-3 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-105"
+            className="mt-11 inline-flex h-14 items-center gap-4 rounded-full bg-[#06263E] px-8 text-[17px] font-semibold text-white transition-colors duration-200 hover:bg-[#0B3554] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06263E]"
           >
-            Learn About Our Export Operations <ArrowRight className="h-4 w-4" />
+            Learn About Our Export Operations <ArrowRight className="h-6 w-6" />
           </Link>
         </motion.div>
 
-        <div className="relative">
+        <div className="relative mt-2 lg:mt-0">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.8, ease: EASE }}
-            className="overflow-hidden rounded-3xl shadow-2xl"
+            className="overflow-hidden rounded-2xl lg:rounded-[26px]"
           >
             <img
               src={farmExport}
-              alt="Direct Indian farm sourcing and quality inspection for agricultural exports"
-              width={1024}
-              height={1024}
+              alt="Indian farmers meeting a Sheshaan Global export representative among agricultural produce crates"
+              width={1250}
+              height={830}
               loading="lazy"
-              className="h-[440px] w-full object-cover"
+              className="aspect-[1.5/1] w-full object-cover object-center"
             />
           </motion.div>
-          <div className="mt-4 flex flex-col gap-2.5 sm:grid sm:grid-cols-2 lg:absolute lg:-right-4 lg:top-6 lg:mt-0 lg:flex lg:flex-col lg:gap-3">
-            {badges.map((b, i) => (
-              <motion.div
-                key={b.t}
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, ease: EASE }}
-                className="flex items-center gap-3 rounded-2xl border border-slate-100 bg-white px-4 py-3 shadow-md lg:shadow-xl"
+          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:absolute lg:-right-4 lg:top-[9%] lg:mt-0 lg:w-[min(305px,40%)] lg:grid-cols-1 lg:gap-3">
+            {qualityIndicators.map(({ label, icon: Icon }) => (
+              <div
+                key={label}
+                className="flex min-h-[72px] items-center gap-4 rounded-[18px] bg-white px-5 py-4 text-[#081C30] shadow-[0_8px_24px_rgba(8,28,48,0.055)] lg:min-h-[74px] lg:px-6"
               >
-                <div
-                  className="grid h-9 w-9 shrink-0 place-items-center rounded-full"
-                  style={{ background: `${BLUE}15`, color: BLUE }}
-                >
-                  <b.i className="h-5 w-5" />
-                </div>
-                <div className="text-xs font-semibold leading-tight text-slate-800">{b.t}</div>
-              </motion.div>
+                <Icon
+                  className="h-7 w-7 shrink-0 text-[#A87508]"
+                  strokeWidth={1.7}
+                  aria-hidden="true"
+                />
+                <div className="text-base font-semibold leading-tight lg:text-[17px]">{label}</div>
+              </div>
             ))}
           </div>
         </div>
@@ -526,8 +448,8 @@ function Products() {
   const scroll = (dir: number) =>
     scroller.current?.scrollBy({ left: dir * 320, behavior: "smooth" });
   return (
-    <section id="products" className="bg-white py-16 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+    <section id="products" className="bg-[#fbfaf7] py-20 sm:py-28">
+      <div className="mx-auto max-w-[1840px] px-[clamp(24px,4.7vw,88px)]">
         <div className="mb-10 flex items-end justify-between gap-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -542,8 +464,8 @@ function Products() {
             >
               Our Products
             </div>
-            <h2 className="mt-3 font-display text-3xl font-bold text-slate-900 sm:text-5xl">
-              Premium Quality <span style={{ color: ORANGE }}>Agricultural Products</span>
+            <h2 className="mt-3 font-display text-3xl font-bold leading-[1.12] text-[#081c30] sm:text-5xl">
+              A Diverse Range of Indian <span style={{ color: ORANGE }}>Agricultural Products</span>
             </h2>
             <div
               className="mx-auto mt-3 h-1 w-24 rounded-full sm:mx-0"
@@ -553,22 +475,21 @@ function Products() {
           <div className="hidden items-center gap-2 sm:flex">
             <Link
               to="/products"
-              className="mr-2 inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-4 py-2.5 text-xs font-semibold transition hover:border-[#0057B8]"
-              style={{ color: BLUE }}
+              className="mr-2 inline-flex items-center gap-1.5 rounded-md border border-[#c9c2b5] px-4 py-2.5 text-xs font-semibold text-[#081c30] transition hover:border-[#081c30]"
             >
               All products & HS codes
             </Link>
             <button
               onClick={() => scroll(-1)}
               aria-label="Scroll left"
-              className="grid h-11 w-11 place-items-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:border-[#0057B8] hover:text-[#0057B8]"
+              className="grid h-11 w-11 place-items-center rounded-full border border-[#ded8ce] bg-white text-[#526070] transition hover:border-[#081c30] hover:text-[#081c30]"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
             <button
               onClick={() => scroll(1)}
               aria-label="Scroll right"
-              className="grid h-11 w-11 place-items-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:border-[#0057B8] hover:text-[#0057B8]"
+              className="grid h-11 w-11 place-items-center rounded-full border border-[#ded8ce] bg-white text-[#526070] transition hover:border-[#081c30] hover:text-[#081c30]"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -577,7 +498,7 @@ function Products() {
 
         <div
           ref={scroller}
-          className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-4 [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-4 [&::-webkit-scrollbar]:hidden"
         >
           {PRODUCTS.map((p, i) => {
             const specSummary =
@@ -607,12 +528,12 @@ function Products() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ delay: i * 0.06, duration: 0.6, ease: EASE }}
-                className="w-[230px] flex-shrink-0 snap-start sm:w-[250px]"
+                className="w-[228px] flex-shrink-0 snap-start sm:w-[244px]"
               >
                 <Link
                   to="/products/$slug"
                   params={{ slug: p.slug }}
-                  className="group relative block overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all hover:-translate-y-2 hover:shadow-2xl"
+                  className="group relative block overflow-hidden rounded-xl border border-[#e4dfd6] bg-white shadow-[0_8px_24px_rgba(8,28,48,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#c8a14b] hover:shadow-[0_16px_36px_rgba(8,28,48,0.11)]"
                 >
                   <div className="aspect-square overflow-hidden">
                     <img
@@ -621,24 +542,21 @@ function Products() {
                       width={480}
                       height={480}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.045]"
                     />
                   </div>
                   <div className="px-4 py-3.5">
-                    <div className="font-display text-sm font-semibold text-slate-900">
+                    <div className="font-display text-[15px] font-bold text-[#081c30]">
                       {p.name}
                     </div>
                     <p className="mt-1 text-[11px] font-medium text-slate-500 line-clamp-1">
                       {specSummary}
                     </p>
-                    <div className="mt-2 flex items-center justify-between pt-1 border-t border-slate-100">
-                      <span className="text-[10px] font-semibold uppercase tracking-wider text-brand-blue group-hover:text-brand-orange transition-colors">
+                    <div className="mt-2 flex items-center justify-between border-t border-[#eee9e1] pt-2.5">
+                      <span className="text-[10px] font-semibold uppercase tracking-wider text-[#3e4f60] group-hover:text-[#a87508] transition-colors">
                         View {shortName} Specs
                       </span>
-                      <div
-                        className="grid h-6 w-6 place-items-center rounded-full transition-colors group-hover:bg-[#0057B8] group-hover:text-white"
-                        style={{ background: `${BLUE}12`, color: BLUE }}
-                      >
+                      <div className="grid h-6 w-6 place-items-center rounded-full bg-[#f6f1e7] text-[#a87508] transition-colors group-hover:bg-[#081c30] group-hover:text-white">
                         <ChevronRight className="h-3.5 w-3.5" />
                       </div>
                     </div>
@@ -652,8 +570,7 @@ function Products() {
         <div className="mt-6 flex items-center justify-center sm:hidden">
           <Link
             to="/products"
-            className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-xs font-semibold shadow-sm transition hover:border-[#0057B8]"
-            style={{ color: BLUE }}
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#c9c2b5] bg-white px-5 py-2.5 text-xs font-semibold text-[#081c30] transition hover:border-[#081c30]"
           >
             All 103 products & HS codes <ArrowRight className="h-3.5 w-3.5" />
           </Link>
@@ -692,9 +609,9 @@ function TrustDashboard() {
     },
   ];
   return (
-    <section className="bg-white py-16">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-950 p-6 shadow-xl lg:p-8">
+    <section className="bg-[#fbfaf7] pb-20 pt-0">
+      <div className="mx-auto max-w-[1840px] px-[clamp(24px,4.7vw,88px)]">
+        <div className="relative overflow-hidden rounded-2xl border border-[#102d49] bg-[#081c30] p-7 shadow-[0_18px_40px_rgba(8,28,48,0.16)] lg:p-9">
           <img
             src={goldenHarvest}
             alt="Golden Harvest with Sheshaan Global — Direct Indian Farm Sourcing to International Export"
@@ -703,7 +620,7 @@ function TrustDashboard() {
             loading="lazy"
             className="absolute inset-0 h-full w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/95 via-slate-950/85 to-slate-950/70 sm:bg-gradient-to-r sm:from-slate-950/95 sm:via-slate-950/85 sm:to-slate-950/60" />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,28,48,.96)_0%,rgba(8,28,48,.91)_38%,rgba(8,28,48,.66)_100%)]" />
           <div className="relative z-10 grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
             <div>
               <div
@@ -712,15 +629,15 @@ function TrustDashboard() {
               >
                 Trust Dashboard
               </div>
-              <h2 className="mt-3 font-display text-3xl font-bold text-white sm:text-4xl">
-                Export readiness buyers can verify
+              <h2 className="mt-3 max-w-lg font-display text-3xl font-bold leading-[1.12] text-white sm:text-4xl">
+                Export readiness, made clear from the first enquiry
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-slate-200">
-                Clear registrations, category depth, shipment planning and documentation support
-                make the buying process easier from the first RFQ.
+                Registrations, category depth, shipment planning and documentation support in one
+                dependable export workflow.
               </p>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-3 sm:grid-cols-2">
               {proof.map((p, i) => (
                 <motion.div
                   key={p.label}
@@ -728,7 +645,7 @@ function TrustDashboard() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.06, ease: EASE }}
-                  className="rounded-2xl border border-white/20 bg-white/95 p-5 shadow-lg backdrop-blur-sm transition-transform duration-300 hover:-translate-y-1"
+                  className="border border-white/15 bg-white/[0.96] p-5 shadow-sm transition-transform duration-300 hover:-translate-y-0.5"
                 >
                   <p.icon className="h-5 w-5" style={{ color: BLUE }} />
                   <div className="mt-3 font-display text-2xl font-bold text-slate-900">
@@ -760,7 +677,7 @@ function TradeJourney() {
       body: "Direct farm and processor network across key Indian growing belts.",
     },
     {
-      icon: Factory,
+      icon: Warehouse,
       title: "Processing",
       body: "Cleaning, grading, sortex, pre-cooling or steam sterilization as required.",
     },
@@ -770,108 +687,108 @@ function TradeJourney() {
       body: "Moisture, size, residue and packaging checks before dispatch.",
     },
     {
-      icon: FileCheck2,
+      icon: FileText,
       title: "Documentation",
       body: "Invoice, packing list, COO, phytosanitary and fumigation support.",
     },
     {
-      icon: Warehouse,
+      icon: Package,
       title: "Packing",
       body: "Bulk, retail-ready and private-label packs with buyer specifications.",
     },
     {
-      icon: Anchor,
+      icon: Ship,
       title: "Freight Handover",
       body: "FOB, CIF, CFR and DDP coordination across sea, air and reefer lanes.",
     },
   ];
-  const proof = [
+  const capabilities = [
     {
       icon: BarChart3,
-      label: "Quotation clarity",
+      label: "Quotation Clarity",
       text: "FOB/CIF pricing with packing, lead time and route visibility.",
     },
     {
       icon: Layers3,
-      label: "Category depth",
+      label: "Category Depth",
       text: "Fresh produce, rice, pulses, spices, dry fruits and commodities.",
     },
     {
-      icon: HeartHandshake,
-      label: "Buyer support",
+      icon: Users,
+      label: "Buyer Support",
       text: "Responsive coordination for trials, repeat orders and private-label needs.",
     },
   ];
 
   return (
-    <section
-      id="process"
-      className="relative overflow-hidden border-y border-slate-200 bg-slate-50 py-24 text-slate-900"
-    >
-      <div className="mx-auto max-w-7xl px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: EASE }}
-          className="max-w-3xl"
-        >
-          <div className="text-xs font-bold uppercase tracking-[0.28em]" style={{ color: ORANGE }}>
-            Export Operating System
+    <section id="process" className="bg-[#FAF9F6] py-[clamp(56px,4.8vw,88px)] text-[#081B30]">
+      <div className="mx-auto w-full max-w-[1840px] px-[clamp(24px,4.7vw,88px)]">
+        <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.23fr)_minmax(0,1fr)] lg:gap-[clamp(40px,3vw,48px)]">
+          <div>
+            <div className="flex items-center gap-4 text-[15px] font-semibold uppercase tracking-[0.14em] text-[#B98208] sm:text-[17px]">
+              <span>Export Operating System</span>
+              <span className="h-px w-20 bg-[#B98208] sm:w-[118px]" aria-hidden="true" />
+            </div>
+            <h2 className="mt-6 max-w-[900px] font-serif text-[clamp(2.15rem,3.5vw,3.875rem)] font-semibold leading-[1.12] tracking-[-0.025em] text-[#081B30]">
+              <span className="block">A Disciplined Shipment Flow</span>
+              <span className="block">from Inquiry to Port Handover</span>
+            </h2>
+            <p className="mt-6 max-w-[850px] text-[17px] leading-[1.55] text-[#334155] sm:text-[19px]">
+              International buyers need more than product photos. They need a supplier that
+              understands compliance, packing, documents and logistics from the first quotation.
+            </p>
           </div>
-          <h2 className="mt-3 font-display text-4xl font-bold sm:text-5xl">
-            A disciplined shipment flow from inquiry to port handover
-          </h2>
-          <p className="mt-4 text-slate-600">
-            International buyers need more than product photos. They need a supplier that
-            understands compliance, packing, documents and logistics from the first quotation.
-          </p>
-        </motion.div>
-
-        <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {steps.map((s, i) => (
-            <motion.div
-              key={s.title}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ delay: i * 0.06, duration: 0.55, ease: EASE }}
-              className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-[#0057B8]/35 hover:shadow-xl"
-            >
-              <div className="flex items-center gap-4">
-                <div
-                  className="grid h-12 w-12 place-items-center rounded-2xl text-white shadow-lg"
-                  style={{ background: `linear-gradient(135deg,${BLUE},${ORANGE})` }}
-                >
-                  <s.icon className="h-5 w-5" />
-                </div>
-                <div className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">
-                  Step {String(i + 1).padStart(2, "0")}
-                </div>
-              </div>
-              <h3 className="mt-5 font-display text-xl font-bold">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{s.body}</p>
-            </motion.div>
-          ))}
+          <img
+            src="/images/export-warehouse.webp"
+            alt="Agricultural commodities and warehouse sacks prepared for export"
+            width={1368}
+            height={582}
+            loading="lazy"
+            className="aspect-[2.35/1] w-full rounded-2xl object-cover object-center"
+          />
         </div>
 
-        <div className="mt-10 grid gap-4 lg:grid-cols-3">
-          {proof.map((item, i) => (
-            <motion.div
-              key={item.label}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.12 + i * 0.08, ease: EASE }}
-              className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+        <ol className="mt-11 grid grid-cols-1 divide-y divide-[#DEDAD3] md:grid-cols-3 md:divide-x md:divide-y-0 xl:grid-cols-6">
+          {steps.map(({ icon: Icon, title, body }, index) => (
+            <li
+              key={title}
+              className="min-w-0 py-7 md:px-6 md:py-0 xl:px-[clamp(16px,2.2vw,38px)] xl:first:pl-0 xl:last:pr-0"
             >
-              <item.icon className="mt-1 h-5 w-5 shrink-0 text-brand-orange" />
-              <div>
-                <div className="font-display text-sm font-bold text-slate-900">{item.label}</div>
-                <p className="mt-1 text-xs leading-relaxed text-slate-500">{item.text}</p>
+              <div className="grid h-16 w-16 place-items-center rounded-full bg-[#F3EDDF] text-[#B98208]">
+                <Icon className="h-9 w-9" strokeWidth={1.7} aria-hidden="true" />
               </div>
-            </motion.div>
+              <div className="mt-3 text-sm font-bold uppercase tracking-[0.08em] text-[#B98208]">
+                Step {String(index + 1).padStart(2, "0")}
+              </div>
+              <h3 className="mt-2 font-serif text-[clamp(1.2rem,1.5vw,1.625rem)] font-semibold leading-[1.2] text-[#081B30]">
+                {title}
+              </h3>
+              <p className="mt-2 text-[15px] leading-[1.5] text-[#334155] sm:text-base">{body}</p>
+            </li>
           ))}
+        </ol>
+
+        <div className="mt-10 border-t border-[#DEDAD3] pt-8">
+          <div className="grid divide-y divide-[#DEDAD3] md:grid-cols-3 md:divide-x md:divide-y-0">
+            {capabilities.map(({ icon: Icon, label, text }) => (
+              <div
+                key={label}
+                className="flex gap-5 py-6 md:px-8 md:py-2 md:first:pl-0 md:last:pr-0"
+              >
+                <Icon
+                  className="mt-1 h-10 w-10 shrink-0 text-[#B98208]"
+                  strokeWidth={1.6}
+                  aria-hidden="true"
+                />
+                <div>
+                  <h3 className="font-serif text-[22px] font-semibold leading-tight text-[#081B30]">
+                    {label}
+                  </h3>
+                  <p className="mt-1 text-[15px] leading-[1.5] text-[#334155]">{text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -957,16 +874,16 @@ function AgriCommodityDirectory() {
   ];
 
   return (
-    <section className="bg-slate-50 py-20 border-t border-slate-200">
-      <div className="mx-auto max-w-7xl px-6">
+    <section className="border-t border-[#e7e1d8] bg-white py-24">
+      <div className="mx-auto max-w-[1840px] px-[clamp(24px,4.7vw,88px)]">
         <div className="max-w-3xl">
           <div className="text-xs font-bold uppercase tracking-[0.28em] text-brand-orange">
             Comprehensive Export Capabilities
           </div>
-          <h2 className="mt-3 font-display text-3xl font-bold text-slate-900 sm:text-4xl">
+          <h2 className="mt-3 font-display text-3xl font-bold leading-[1.12] text-[#081c30] sm:text-5xl">
             Indian Agricultural Exporter Commodities & Port Logistics
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600">
+          <p className="mt-4 text-[15px] leading-relaxed text-[#526070]">
             Sheshaan Global operates dedicated agricultural procurement desks across key Indian
             harvest belts. Every container is processed through standardized quality gates,
             temperature-mapped cold logistics, and compliant export documentation for institutional
@@ -974,37 +891,37 @@ function AgriCommodityDirectory() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
+        <div className="mt-12 grid gap-4 md:grid-cols-2">
           {categories.map((c) => (
             <article
               key={c.title}
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md transition-shadow"
+              className="border border-[#e4dfd6] bg-[#fffefa] p-6 shadow-[0_6px_22px_rgba(8,28,48,0.035)] transition-all hover:-translate-y-0.5 hover:border-[#c9a34a]"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                <h3 className="font-display text-lg font-bold text-slate-900">{c.title}</h3>
-                <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-brand-blue">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ebe5dc] pb-3">
+                <h3 className="font-display text-lg font-bold text-[#081c30]">{c.title}</h3>
+                <span className="border border-[#d7c083] bg-[#faf5e6] px-3 py-1 text-xs font-semibold text-[#8a650c]">
                   {c.hs}
                 </span>
               </div>
-              <div className="mt-3 text-xs font-semibold text-brand-orange">
+              <div className="mt-3 text-xs font-semibold text-[#a87508]">
                 Origin Belts: {c.origins}
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{c.description}</p>
+              <p className="mt-2 text-sm leading-relaxed text-[#526070]">{c.description}</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {c.highlights.map((h) => (
                   <span
                     key={h}
-                    className="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-700"
+                    className="bg-[#f3f0e9] px-2.5 py-1 text-[11px] font-medium text-[#465667]"
                   >
                     ✓ {h}
                   </span>
                 ))}
               </div>
-              <div className="mt-4 pt-3 border-t border-slate-100">
+              <div className="mt-4 border-t border-[#ebe5dc] pt-3">
                 <Link
                   to={c.link}
                   aria-label={c.linkText}
-                  className="text-xs font-bold text-brand-blue hover:text-brand-orange transition-colors"
+                  className="text-xs font-bold text-[#0b3455] hover:text-[#a87508] transition-colors"
                 >
                   {c.linkText}
                 </Link>
@@ -1013,7 +930,7 @@ function AgriCommodityDirectory() {
           ))}
         </div>
 
-        <div className="mt-12 rounded-3xl bg-brand-navy p-8 text-white">
+        <div className="mt-12 rounded-2xl bg-[#081c30] p-7 text-white shadow-[0_16px_38px_rgba(8,28,48,0.14)] lg:p-9">
           <div className="grid gap-8 lg:grid-cols-2 items-center">
             <div>
               <div className="text-xs font-bold uppercase tracking-[0.24em] text-brand-orange">
@@ -1032,14 +949,14 @@ function AgriCommodityDirectory() {
                 <Link
                   to="/export-process"
                   aria-label="View complete 6-stage Indian agricultural export process"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-xs font-bold text-slate-900 hover:bg-slate-100 transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-white px-5 py-2.5 text-xs font-bold text-[#081c30] hover:bg-[#f4f1ea] transition-colors"
                 >
                   View 6-Stage Export Process →
                 </Link>
                 <Link
                   to="/contact"
                   aria-label="Request FOB or CIF shipping rates from JNPT and Mundra"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-brand-orange px-5 py-2.5 text-xs font-bold text-white hover:bg-brand-orange/90 transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[#b37b09] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#956407] transition-colors"
                 >
                   Request FOB / CIF Freight Quote →
                 </Link>
@@ -1047,10 +964,7 @@ function AgriCommodityDirectory() {
             </div>
             <div className="grid gap-3 sm:grid-cols-1">
               {tradePorts.map((item) => (
-                <div
-                  key={item.port}
-                  className="rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm"
-                >
+                <div key={item.port} className="border border-white/10 bg-white/[0.055] p-4">
                   <h4 className="text-sm font-bold text-amber-300">{item.port}</h4>
                   <div className="mt-1 text-xs font-semibold text-white/90">{item.lane}</div>
                   <p className="mt-1 text-xs leading-relaxed text-white/70">{item.details}</p>
@@ -1228,17 +1142,7 @@ function Markets() {
                   (c.n === "United Kingdom" && r.slug === "uk") ||
                   (c.n === "United States" && r.slug === "usa"),
               );
-              const targetHref = regionMatch
-                ? (regionMatch.slug === "uae"
-                    ? "/markets/export-to-uae"
-                    : regionMatch.slug === "saudi-arabia"
-                      ? "/markets/export-to-saudi-arabia"
-                      : regionMatch.slug === "uk" || regionMatch.slug === "eu"
-                        ? "/markets/export-to-uk-europe"
-                        : regionMatch.slug === "singapore" || regionMatch.slug === "malaysia"
-                          ? "/markets/export-to-southeast-asia"
-                          : `/export-to/${regionMatch.slug}`)
-                : "#regions";
+              const targetHref = regionMatch ? `/export-to/${regionMatch.slug}` : "#regions";
 
               return (
                 <a
@@ -1687,12 +1591,8 @@ function WhyUs() {
     { i: Package, t: "Customized Packaging Solutions" },
   ];
   return (
-    <section
-      id="why"
-      className="py-4"
-      style={{ background: `linear-gradient(90deg, ${BLUE}, #003c85)` }}
-    >
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-2 px-4 py-8 text-white sm:grid-cols-4 lg:grid-cols-8">
+    <section id="why" className="border-y border-white/10 bg-[#0b3b68] py-4">
+      <div className="mx-auto grid max-w-[1840px] grid-cols-2 gap-2 px-[clamp(24px,4.7vw,88px)] py-7 text-white sm:grid-cols-4 lg:grid-cols-8">
         {items.map((it, i) => (
           <motion.div
             key={it.t}
@@ -1700,7 +1600,7 @@ function WhyUs() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: i * 0.05, ease: EASE }}
-            className="flex flex-col items-center gap-2 px-2 text-center"
+            className="flex flex-col items-center gap-2 border-white/15 px-2 text-center lg:border-r lg:last:border-r-0"
           >
             <div className="grid h-11 w-11 place-items-center rounded-full bg-white/10 ring-1 ring-white/20">
               <it.i className="h-5 w-5" style={{ color: ORANGE }} />
@@ -1737,14 +1637,14 @@ function BuyerProof() {
     },
   ];
   return (
-    <section className="bg-slate-50 py-20">
-      <div className="mx-auto max-w-7xl px-6">
+    <section className="bg-[#f7f5f0] py-24">
+      <div className="mx-auto max-w-[1840px] px-[clamp(24px,4.7vw,88px)]">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
             <div className="text-xs font-bold uppercase tracking-[0.28em] text-brand-orange">
               Buyer Confidence
             </div>
-            <h2 className="mt-3 font-display text-3xl font-bold text-slate-900 sm:text-4xl">
+            <h2 className="mt-3 font-display text-3xl font-bold leading-[1.12] text-[#081c30] sm:text-5xl">
               Built for serious import buyers
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">
@@ -1752,11 +1652,11 @@ function BuyerProof() {
               importers, supermarket distributors, and food processing companies across the GCC,
               Europe, Southeast Asia, and Africa.
             </p>
-            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <div className="mt-6 flex flex-wrap gap-2">
               {segments.map((s) => (
                 <div
                   key={s}
-                  className="rounded-2xl border border-slate-200 bg-white px-4 py-4 text-center text-sm font-bold text-slate-700 shadow-sm"
+                  className="border border-[#ded8ce] bg-white px-3.5 py-2.5 text-center text-xs font-semibold text-[#34475a]"
                 >
                   {s}
                 </div>
@@ -1771,13 +1671,10 @@ function BuyerProof() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08, ease: EASE }}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+                className="border-l-2 border-[#b88616] bg-white p-6 shadow-[0_5px_20px_rgba(8,28,48,0.045)]"
               >
                 <div className="flex items-center gap-3">
-                  <div
-                    className="grid h-10 w-10 place-items-center rounded-xl text-white"
-                    style={{ background: `linear-gradient(135deg,${BLUE},#003c85)` }}
-                  >
+                  <div className="grid h-10 w-10 place-items-center bg-[#0b3455] text-white">
                     <Award className="h-5 w-5" />
                   </div>
                   <h3 className="font-display text-lg font-bold text-slate-900">{n.title}</h3>
@@ -2052,8 +1949,11 @@ function Footer() {
           rights reserved.
         </div>
         <div className="flex gap-4">
+          <Link to="/more-info" className="hover:text-white transition-colors">
+            Terms &amp; Conditions
+          </Link>
           <Link to="/company-policies" className="hover:text-white transition-colors">
-            Company Policies & Terms
+            Privacy Policy
           </Link>
           <Link to="/contact" className="hover:text-white transition-colors">
             Export Inquiry Desk
@@ -2208,7 +2108,7 @@ function MessageFab() {
         aria-expanded={open}
         aria-controls="message-fab-menu"
         className="relative grid h-14 w-14 place-items-center rounded-full text-white shadow-2xl focus:outline-none focus-visible:ring-4 focus-visible:ring-[#FF8A00]/40 sm:h-16 sm:w-16"
-        style={{ background: `linear-gradient(135deg,${BLUE},${ORANGE})` }}
+        style={{ background: NAVY }}
       >
         <AnimatePresence mode="wait" initial={false}>
           {open ? (
@@ -2231,20 +2131,36 @@ function MessageFab() {
             </motion.span>
           )}
         </AnimatePresence>
-        {!open && (
-          <span aria-hidden className="absolute -top-1 -right-1 flex h-3 w-3">
-            <span
-              className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-75"
-              style={{ background: ORANGE }}
-            />
-            <span
-              className="relative inline-flex h-3 w-3 rounded-full"
-              style={{ background: ORANGE }}
-            />
-          </span>
-        )}
       </motion.button>
     </div>
+  );
+}
+
+function BackToTop() {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > 700);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <AnimatePresence>
+      {visible && (
+        <motion.button
+          type="button"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 10 }}
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label="Back to top"
+          className="fixed bottom-20 left-4 z-40 grid h-10 w-10 place-items-center rounded-full border border-[#d9d3c8] bg-white text-[#081c30] shadow-[0_6px_18px_rgba(8,28,48,0.12)] transition hover:border-[#a87508] hover:text-[#a87508] md:bottom-6 md:left-6"
+        >
+          <ArrowUp className="h-4 w-4" />
+        </motion.button>
+      )}
+    </AnimatePresence>
   );
 }
 
@@ -2303,6 +2219,51 @@ function FAQ() {
   );
 }
 
+/* ---------- Final conversion ---------- */
+function FinalCta() {
+  return (
+    <section className="bg-white pb-20 pt-0 sm:pb-24">
+      <div className="mx-auto max-w-[1840px] px-[clamp(24px,4.7vw,88px)]">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.65, ease: EASE }}
+          className="relative overflow-hidden rounded-2xl bg-[#081c30] px-7 py-10 shadow-[0_18px_40px_rgba(8,28,48,0.15)] sm:px-10 sm:py-12"
+        >
+          <img
+            src={goldenHarvest}
+            alt="Indian agricultural fields at harvest"
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,28,48,.94)_0%,rgba(8,28,48,.82)_55%,rgba(8,28,48,.58)_100%)]" />
+          <div className="relative flex flex-col items-start justify-between gap-7 lg:flex-row lg:items-center">
+            <div className="max-w-2xl">
+              <div className="text-xs font-bold uppercase tracking-[0.25em] text-[#d0a33a]">
+                Your reliable India export partner
+              </div>
+              <h2 className="mt-3 font-display text-3xl font-bold leading-[1.1] text-white sm:text-5xl">
+                Let’s build a long-term supply partnership.
+              </h2>
+              <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/80">
+                Share your product, packing and destination requirements. Our trade desk will
+                respond with a clear next step.
+              </p>
+            </div>
+            <Link
+              to="/contact"
+              className="inline-flex shrink-0 items-center gap-2 rounded-md bg-white px-5 py-3 text-sm font-bold text-[#081c30] transition hover:bg-[#f5efe1]"
+            >
+              Request a Quote <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
 /* ---------- Page ---------- */
 function Home() {
   return (
@@ -2315,15 +2276,16 @@ function Home() {
         <Products />
         <TradeJourney />
         <AgriCommodityDirectory />
-        <Markets />
         <RegionsStrip />
         <Certifications />
         <WhyUs />
         <BuyerProof />
         <FAQ />
+        <FinalCta />
       </main>
       <Footer />
       <MessageFab />
+      <BackToTop />
       <LeadCapturePopup />
       <MobileStickyCTA />
     </div>

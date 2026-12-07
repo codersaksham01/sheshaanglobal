@@ -15,6 +15,7 @@ import { LanguageSwitcher } from "../components/LanguageSwitcher";
 import { ScrollProgress } from "../components/ScrollProgress";
 import { SiteNavbar } from "../components/SiteNavbar";
 import { VisitPopup } from "../components/VisitPopup";
+import { LeadActionTracking } from "../components/LeadActionTracking";
 import { Toaster } from "../components/ui/sonner";
 import { DEFAULT_KEYWORDS, DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "../lib/seo";
 import { ORGANIZATION_JSONLD } from "../lib/site";
@@ -131,22 +132,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "msvalidate.01", content: "220260664B862A3A28DB3917C5DCE05C" },
     ],
     links: [
+      { rel: "canonical", href: SITE_URL + "/" },
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap",
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
       { rel: "icon", href: "/favicon-192.png", type: "image/png", sizes: "192x192" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       { rel: "manifest", href: "/site.webmanifest" },
-      { rel: "alternate", hrefLang: "en", href: SITE_URL + "/" },
-      { rel: "alternate", hrefLang: "ar", href: SITE_URL + "/ar" },
-      { rel: "alternate", hrefLang: "fr", href: SITE_URL + "/fr" },
-      { rel: "alternate", hrefLang: "ru", href: SITE_URL + "/ru" },
-      { rel: "alternate", hrefLang: "x-default", href: SITE_URL + "/" },
     ],
     scripts: [
       {
@@ -219,6 +216,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <LeadActionTracking />
       <ScrollProgress />
       <SiteNavbar />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}

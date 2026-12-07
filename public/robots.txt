@@ -1,25 +1,14 @@
 User-agent: *
+# One consistent policy for search, AI-search, and commercial crawlers.
+# CDN/WAF rules must also allow the public paths below.
 Allow: /
 Disallow: /admin/
 Disallow: /private/
 
-# Explicit Allow for AI Search Retrieval Agents
-User-agent: GPTBot
-Allow: /
-
 User-agent: OAI-SearchBot
 Allow: /
 
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Applebot-Extended
+User-agent: Googlebot
 Allow: /
 
 User-agent: Bingbot
