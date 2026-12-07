@@ -1,4 +1,6 @@
 type LeadEventName =
+  | "request_quote_click"
+  | "rfq_form_start"
   | "generate_lead"
   | "whatsapp_click"
   | "email_click"

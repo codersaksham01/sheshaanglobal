@@ -5,4 +5,13 @@ Allow: /
 Disallow: /admin/
 Disallow: /private/
 
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 Sitemap: https://www.sheshaanglobal.com/sitemap.xml

@@ -31,7 +31,6 @@ function buildSitemapXml(): string {
     { path: "/contact", changefreq: "yearly", priority: "0.7" },
     { path: "/products", changefreq: "weekly", priority: "0.95" },
     { path: "/more-info", changefreq: "yearly", priority: "0.6" },
-    { path: "/company-policies", changefreq: "yearly", priority: "0.5" },
     { path: "/export-process", changefreq: "monthly", priority: "0.75" },
     { path: "/quality", changefreq: "monthly", priority: "0.7" },
     { path: "/packaging", changefreq: "monthly", priority: "0.7" },
