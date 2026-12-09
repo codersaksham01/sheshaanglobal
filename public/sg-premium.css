@@ -1,0 +1,149 @@
+/* ============================================================================
+   SHESHAAN GLOBAL — PREMIUM RECONCILIATION LAYER
+   Direction A: "Trading House, Elevated" (approved identity).
+
+   Loaded AFTER src/styles.css (which loads src/corporate.css last-wins) so it
+   finalizes the visual system. Its job:
+   1. Lock the trading-house type system site-wide (serif display, no fights).
+   2. Reconcile the three CSS "generations" — the raw Tailwind pages
+      (product detail, markets, exporter landings) use default slate palette,
+      rounded-3xl shadow cards, hover-lift and emerald/blue accents, which is
+      what reads as "AI template". This layer brings every page into one
+      quiet, editorial, hairline-divided system.
+   Nothing here changes DOM, routes, forms, or SEO markup.
+   ========================================================================== */
+
+/* ---- 1. Lock the display type system ----------------------------------- */
+.sg-route h1,
+.sg-home h1,
+.sg-route h2,
+.sg-home h2,
+.sg-inquiry-title,
+.sg-catalogue-intro h1 {
+  font-family: var(--sg-serif) !important;
+  letter-spacing: -0.02em;
+}
+main .font-display {
+  font-family: var(--sg-serif) !important;
+}
+/* Libre Baskerville only ships 400/700 — render 700 cleanly, no fakes */
+main h1,
+main h2,
+.sg-inquiry-title {
+  font-weight: 700;
+}
+
+/* ---- 2. Warm, brand-consistent palette over default Tailwind slate --- */
+/* (Loaded last: same specificity as utilities, ours wins.) */
+.bg-slate-50 { background-color: #f7f5ee; }
+.bg-slate-100 { background-color: #f1efe6; }
+.text-slate-900 { color: #202923; }
+.text-slate-800 { color: #2c3a33; }
+.text-slate-700 { color: #3d4b44; }
+.text-slate-600 { color: #59625c; }
+.text-slate-500 { color: #6a746d; }
+.text-slate-400 { color: #8a948d; }
+.border-slate-200 { border-color: #e4e3da; }
+.border-slate-300 { border-color: #d5d2c6; }
+.divide-slate-200 > * + * { border-color: #e4e3da; }
+.divide-slate-100 > * + * { border-color: #eeece2; }
+.bg-slate-900 { background-color: #0d2a1f; }
+
+/* ---- 3. Kill the "AI card" tells ------------------------------------ */
+/* Big rounded shadowed cards → quiet hairline panels */
+.rounded-xl,
+.rounded-2xl,
+.rounded-3xl {
+  border-radius: 6px;
+}
+.shadow,
+.shadow-sm,
+.shadow-md,
+.shadow-lg,
+.shadow-xl,
+.shadow-2xl {
+  box-shadow: none;
+}
+[class*="hover:shadow"]:hover {
+  box-shadow: none !important;
+}
+/* No hover-lift; interactivity is expressed via borders/underline */
+[class*="hover:-translate"]:hover {
+  translate: 0 0 !important;
+  transform: none !important;
+  transition: none;
+}
+
+/* Decorative gradients → flat */
+[class*="radial-gradient"] {
+  background: #f7f5ee;
+}
+
+/* Recolor off-brand accents into the house palette */
+/* Neon WhatsApp-green buttons → subdued, house-palette green */
+[class*="25D366"] {
+  background-color: #0f6b3d;
+}
+[class*="1fae53"]:hover {
+  background-color: #0a5530 !important;
+}
+.bg-blue-100 { background-color: #e8efe9; }
+.bg-emerald-50 { background-color: #eef3ee; }
+.bg-emerald-600 { background-color: var(--sg-green); }
+.bg-emerald-700 { background-color: var(--sg-deep); }
+.hover\:bg-emerald-700:hover { background-color: var(--sg-deep) !important; }
+.border-emerald-500 { border-color: var(--sg-green); }
+.text-emerald-600 { color: var(--sg-green); }
+.text-emerald-900 { color: var(--sg-deep); }
+.bg-amber-50 { background-color: #f8f3e4; }
+.border-amber-300 { border-color: #c7a447; }
+.text-amber-900 { color: #6b5310; }
+
+/* ---- 4. Content-page alignment with the 1560px system --------------- */
+.max-w-7xl {
+  max-width: 1560px;
+}
+
+/* ---- 5. Home rhythm: give the approved composition breathing room -- */
+.sg-approved .sg-section {
+  padding-block: clamp(34px, 3.2vw, 58px);
+}
+
+/* ---- 6. Footer band CTA on raw pages: solid, no glow --------------- */
+main section:last-of-type .rounded-full {
+  border-radius: 999px; /* keep pill buttons in the navy CTA band */
+}
+
+/* ---- 8. Data presentation: house-palette detail ------------------- */
+/* Spec-sheet table headers: deep house green instead of black slate */
+main thead.bg-slate-900 {
+  background-color: var(--sg-deep);
+  border-radius: 0;
+}
+/* Seasonality calendar cells: quiet hairline grid, green peak tint */
+main .border-emerald-500,
+main .border-amber-300 {
+  border-color: #d5d2c6;
+}
+main .bg-emerald-50 {
+  background-color: #e6efe8;
+  color: var(--sg-deep);
+}
+main .bg-amber-50 {
+  background-color: #f8f3e4;
+  color: #4a3f10;
+}
+/* "Official Commercial Specification" blue pill → house gold tint */
+main .bg-blue-100 {
+  background-color: #f3ecd8;
+  color: var(--sg-deep);
+}
+
+/* ---- 7. Motion restraint ------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  main img,
+  main a,
+  main div {
+    transition: none !important;
+  }
+}

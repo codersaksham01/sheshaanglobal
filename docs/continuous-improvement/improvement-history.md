@@ -23,3 +23,14 @@
 ## Iteration 5 — Corporate Identity Alignment & Individual Product Procurement Integration
 - Aligned `SpecSheetDownloadModal.tsx`, `ContainerLoadingCalculator.tsx`, and `src/routes/trade-compliance.tsx` to `#0B3D29` forest green, `#987526` gold, and `#F7F5EE` ivory (removing `#0057B8` blue, `#FF8A00` bright orange, `bg-gradient-to-br`, and neon `emerald-400` pills).
 - Added `+ Add to Procurement List` (`sessionStorage` `"sg_procurement_list_v1"`) and contextual internal links (`/products`, `/quality`, `/packaging`, `/trade-compliance`, `/trade-intelligence`) to individual product pages in `src/routes/products.$slug.tsx`.
+
+## Iteration 6 — Premium "Trading House" Redesign & Anti-AI Coherence Pass
+- Direction decision: evaluated three visual directions (A Trading House, B Modern Desk, C Bright Editorial); selected **A · Trading House, Elevated** (deep forest green + restrained gold + Libre Baskerville serif display) to keep the approved brand and remove the "AI template" read.
+- Added a single premium reconciliation layer `public/sg-premium.css` (loaded after `src/styles.css` in `__root.tsx`) that finalizes the trading-house system across all three CSS generations in one place:
+  - Locks serif display typography on `main h1/h2`, `sg-route h1`, `.sg-inquiry-title`, `.font-display` site-wide.
+  - Reconciles raw-Tailwind pages (product detail, markets, exporter landings) onto the brand palette: default `slate` → warm ivory/green; `rounded-xl/2xl/3xl` → quiet 6px hairline panels; all `shadow-*`/`hover:shadow` → none; hover-lift → static; neon `#25D366` WhatsApp buttons → subdued `#0f6b3d`; blue-100/emerald/amber data chips → house gold/green tints; `max-w-7xl` aligned to the 1560px grid.
+  - Respects `prefers-reduced-motion`.
+- No DOM, route, form, or SEO markup changed; all per-route `head()` blocks, JSON-LD, hreflang and canonicals intact.
+- **Verification gates (all passing):** `vite build` exit 0 (`.output/public/sg-premium.css` emitted); `node scripts/seo-audit.mjs` → "38 route files checked, passed"; `node scripts/verify-schemas.mjs` → "Audit & Advanced GEO Verification PASSED" (4 sitemaps: 49 commodities + 784 corridors + 12 exports + 3 localized hubs); `eslint src/routes/__root.tsx` exit 0.
+- Browser checks: home / `/products/indian-basmati-rice` / `/products/kabuli-chickpeas` / `/markets/export-to-uae` consistent in the trading-house system; mobile 375px → zero horizontal overflow.
+- Remaining: full-repo `eslint .` (slow across tree) not re-run to completion; Lighthouse/field CWV not measured this pass; copy-tightening on landing-page meta/H1 deferred (no URLs or keyword coverage changed).

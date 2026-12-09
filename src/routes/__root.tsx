@@ -107,6 +107,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      // Premium reconciliation layer — loaded after app CSS so it finalizes the
+      // trading-house system across every page (see public/sg-premium.css).
+      { rel: "stylesheet", href: "/sg-premium.css" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
