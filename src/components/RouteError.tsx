@@ -24,18 +24,23 @@ export function RouteError({ error, reset }: { error: Error; reset?: () => void 
               router.invalidate();
               reset?.();
             }}
-            className="rounded-full bg-[#0057B8] px-6 py-3 text-sm font-semibold text-white shadow-lg transition-colors hover:bg-[#003c85]"
+            className="sg-button"
           >
             Try again
           </button>
-          <Link
-            to="/"
-            className="rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition-colors hover:border-[#0057B8] hover:text-[#0057B8]"
-          >
+          <Link to="/" className="sg-button sg-button-outline">
             Back to home
           </Link>
         </div>
       </div>
+    </div>
+  );
+}
+
+export function RoutePending() {
+  return (
+    <div className="sg-container sg-section" role="status">
+      <p className="sg-eyebrow">Loading page</p>
     </div>
   );
 }

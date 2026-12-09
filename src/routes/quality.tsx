@@ -1,6 +1,6 @@
+import { CompanyDocuments } from "@/components/CompanyDocuments";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ClipboardCheck, FileCheck2, PackageCheck, ShieldCheck } from "lucide-react";
-import { BLUE, ORANGE, NAVY } from "@/lib/site";
+import { ArrowRight } from "lucide-react";
 import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
 
 const TITLE = "Quality Approach - Agricultural Export Checks | Sheshaan Global";
@@ -24,83 +24,71 @@ export const Route = createFileRoute("/quality")({
   component: QualityPage,
 });
 
+const checks = [
+  [
+    "Product specifications",
+    "Confirm grade, moisture, purity and permitted foreign matter with the buyer. Inspection criteria depend on the commodity, end use and destination.",
+  ],
+  [
+    "Packing verification",
+    "Check net weight, packing format, packaging integrity and buyer-approved labels before dispatch.",
+  ],
+  [
+    "Sampling and testing",
+    "Confirm sampling, inspection and any third-party tests required by the buyer or the destination.",
+  ],
+  [
+    "Shipment documents",
+    "Match the invoice, packing list and applicable certificates to the product, quantity, destination and agreed commercial terms.",
+  ],
+];
+
 function QualityPage() {
-  const checks = [
-    {
-      Icon: ClipboardCheck,
-      title: "Product checks",
-      body: "Lots are reviewed for visible quality, grading, moisture or freshness indicators based on product category and buyer requirement.",
-    },
-    {
-      Icon: PackageCheck,
-      title: "Packing verification",
-      body: "Net weight, bag/carton type, labelling and buyer artwork are checked before dispatch where custom packing is requested.",
-    },
-    {
-      Icon: FileCheck2,
-      title: "Document alignment",
-      body: "Shipment paperwork is matched to the agreed product, quantity, port, Incoterm and buyer/importer details.",
-    },
-    {
-      Icon: ShieldCheck,
-      title: "Third-party testing",
-      body: "Lab tests, inspection reports or certificates can be coordinated when required by the buyer or destination market.",
-    },
-  ];
   return (
-    <main className="bg-white">
-      <section
-        className="px-6 pb-16 pt-28 text-white"
-        style={{ background: `linear-gradient(135deg,${NAVY},#062a55)` }}
-      >
-        <div className="mx-auto max-w-7xl">
-          <nav aria-label="Breadcrumb" className="mb-6 text-xs text-white/65">
-            <Link to="/" className="hover:text-white">
-              Home
-            </Link>
-            <span className="px-2">/</span>
-            <span>Quality</span>
+    <main className="sg-home sg-enterprise">
+      <section className="sg-container sg-section sg-grid sg-quality-grid">
+        <div>
+          <nav className="sg-breadcrumb" aria-label="Breadcrumb">
+            <Link to="/">Home</Link> / Quality &amp; Compliance
           </nav>
-          <h1 className="max-w-4xl font-display text-4xl font-bold leading-tight md:text-5xl">
-            Quality approach for export-grade agricultural products
-          </h1>
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-white/78">{DESC}</p>
-        </div>
-      </section>
-      <section className="mx-auto max-w-7xl px-6 py-16">
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {checks.map((c) => (
-            <article
-              key={c.title}
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
-            >
-              <div
-                className="grid h-11 w-11 place-items-center rounded-xl text-white"
-                style={{ background: BLUE }}
-              >
-                <c.Icon className="h-5 w-5" />
-              </div>
-              <h2 className="mt-5 font-display text-lg font-bold text-slate-900">{c.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{c.body}</p>
-            </article>
-          ))}
-        </div>
-        <div className="mt-10 rounded-2xl border border-slate-200 bg-slate-50 p-7">
-          <h2 className="font-display text-2xl font-bold" style={{ color: NAVY }}>
-            Buyer responsibility
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600">
-            Share destination regulations, grade expectations and inspection requirements before
-            quotation. This helps align pricing and avoids surprises during clearance.
+          <h1>Quality &amp; Compliance</h1>
+          <p className="sg-lead">
+            Quality starts with an agreed product specification. We confirm the required checks,
+            packing standards and shipment documents before procurement.
           </p>
-          <Link
-            to="/contact"
-            className="mt-5 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white"
-            style={{ background: ORANGE }}
-          >
-            Request specifications <ArrowRight className="h-4 w-4" />
+          <Link to="/contact" hash="inquiry" className="sg-button">
+            Discuss Your Requirements <ArrowRight size={17} aria-hidden="true" />
           </Link>
         </div>
+        <img
+          className="sg-editorial-image"
+          src="/images/categories/kabuli-chickpeas.webp"
+          alt="Kabuli chickpeas"
+          width="640"
+          height="420"
+        />
+      </section>
+      <section className="sg-container sg-section sg-grid sg-capability-grid">
+        <div>
+          <h2>What We Check</h2>
+          <p>Share grade tolerances and inspection requirements when requesting a quotation.</p>
+        </div>
+        <dl className="sg-editorial-list">
+          {checks.map(([title, body]) => (
+            <div key={title}>
+              <dt>{title}</dt>
+              <dd>{body}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <section className="sg-container sg-section" id="certifications">
+        <h2>Company Registrations</h2>
+        <p>
+          These documents cover business or trade registration. Food safety and consignment
+          certificates are discussed for each order.
+        </p>
+        <CompanyDocuments />
       </section>
     </main>
   );

@@ -45,52 +45,6 @@ const PRODUCT_JSONLD = {
     "@type": "Country",
     "name": "India",
   },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "bestRating": "5",
-    "worstRating": "1",
-    "ratingCount": "36",
-    "reviewCount": "36",
-  },
-  "review": [
-    {
-      "@type": "Review",
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5",
-      },
-      "author": {
-        "@type": "Organization",
-        "name": "Verified Fresh Produce Buyers",
-      },
-      "reviewBody":
-        "Fresh G4 and Teja green chillies with crisp texture, deep green color, and strict pesticide residue testing complying with EU and Gulf standards.",
-    },
-  ],
-  "offers": {
-    "@type": "AggregateOffer",
-    "url": CANONICAL_URL,
-    "priceCurrency": "USD",
-    "lowPrice": "850.00",
-    "highPrice": "1450.00",
-    "offerCount": 4,
-    "priceValidUntil": "2027-12-31",
-    "itemCondition": "https://schema.org/NewCondition",
-    "availability": "https://schema.org/InStock",
-    "seller": {
-      "@type": "Organization",
-      "@id": "https://www.sheshaanglobal.com/#organization",
-      "name": "Sheshaan Global",
-    },
-    "eligibleQuantity": {
-      "@type": "QuantitativeValue",
-      "value": "8",
-      "unitCode": "TNE",
-      "unitText": "Metric Tons (1 x 40ft Reefer or Air Freight Lots)",
-    },
-  },
   "additionalProperty": [
     { "@type": "PropertyValue", name: "HS Code", value: "07096010" },
     { "@type": "PropertyValue", name: "Origin", value: "Maharashtra / Gujarat / Andhra Pradesh, India" },
@@ -178,7 +132,7 @@ function GreenChilliesPage() {
         </div>
       </nav>
 
-      <header className="bg-gradient-to-br from-[#04152D] via-[#062f1c] to-[#0057B8] text-white py-16 px-4 sm:px-6 lg:px-8">
+      <header className="bg-gradient-to-br from-[#10291D] via-[#062f1c] to-[#173B28] text-white py-16 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-emerald-400">
             <ShieldCheck className="h-4 w-4" />
@@ -187,6 +141,9 @@ function GreenChilliesPage() {
           <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl max-w-4xl leading-tight">
             Indian Green Chillies Exporter: Premium G4 &amp; Teja Varieties with Cold-Chain Integrity
           </h1>
+          <Link to="/contact" search={{ product: "Fresh green chillies" }} hash="inquiry" className="sg-button sg-button-on-dark mt-5">
+            Request a Quote <ArrowRight size={17} />
+          </Link>
           <p className="mt-6 text-lg text-slate-200 max-w-3xl leading-relaxed">
             <strong>Sheshaan Global is a premier Indian exporter of fresh green chillies</strong>, supplying high-pungency G4, Teja, and Guntur chillies harvested from Maharashtra, Gujarat, and Andhra Pradesh to wholesale food distributors in the Middle East and Europe.
           </p>
@@ -211,7 +168,7 @@ function GreenChilliesPage() {
             <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
               Commercial Green Chilli Export Specifications
             </h2>
-            <p className="mt-3 text-base text-slate-700 leading-relaxed bg-blue-50/80 border-l-4 border-[#0057B8] p-4 rounded-r-lg">
+            <p className="mt-3 text-base text-slate-700 leading-relaxed bg-blue-50/80 border-l-4 border-[#173B28] p-4 rounded-r-lg">
               <strong>Quick Procurement Facts:</strong> Fresh green chillies are packed in 4kg and 5kg ventilated corrugated fiberboard cartons. Sea shipments hold 12–14 MT per 40ft reefer container under +7°C to +10°C, while air cargo shipments depart daily from Mumbai (BOM) with rapid customs clearance.
             </p>
           </div>

@@ -1,0 +1,25 @@
+# Sheshaan Global — Continuous Improvement History
+
+## Iteration 1 — About Us Corporate Due-Diligence Redevelopment
+- Redeveloped `/about` with centralized company configuration (`src/lib/company.ts`), Sheshaan Global logo in the hero, corporate profile & due-diligence card, Mission/Vision/Values, Leadership & Governance, 8-category live portfolio, interactive India sourcing map, commodity intelligence table, 5-stage quality framework, interactive registration inspector (GST, IEC, CDB), packaging & export execution, 9-step transaction timeline, global markets, buyer resources, 18-item FAQ, and sticky section navigation (`overflow-x: clip` fix).
+- Removed `Export Capabilities`, `Certifications`, and `Global Markets` from the top navbar menu (`SiteNavbar.tsx`) while preserving footer links (`SiteFooter.tsx`).
+
+## Iteration 2 — Agricultural Category Pages & WhatsApp Conversion Routing
+- Rebuilt `src/components/CategoryPage.tsx` and `src/components/category/*` (`CategoryHero`, `CategoryOverview`, `CatalogueToolbar`, `CommodityProductCard`, `ProductInquiryDrawer`, `MultiProductInquiry`, `CategorySections`) dynamically across all 8 portfolio categories (`pulses-legumes`, `rice`, `whole-ground-spices`, `fruits-vegetables`, `dry-fruits-nuts`, `grains-cereals`, `oilseeds`, `other-agricultural-commodities`).
+- Added global lower-right floating WhatsApp button (`src/components/FloatingWhatsApp.tsx`) and routed all 4 inquiry/quote forms (`BuyerInquiry`, `AboutInquiry`, `ProductInquiryDrawer`, `MultiProductInquiry`) directly to WhatsApp (`+91 95276 00745` / `919527600745`) with structured prefilled messages, removing Formspree.
+
+## Iteration 3 — USD 250,000 Buyer Due-Diligence & Site-Wide Audit Fixes
+- Fixed blank `/company-policies` body (removed Framer Motion `whileInView` `opacity: 0` traps) and duplicate hero logo.
+- Fixed `/products/kabuli-chickpeas` `404` via `SITE_SLUG_ALIASES` in `src/lib/site.ts` and semantic `<main>` + `<h1>` on `notFoundComponent`.
+- Fixed mobile footer email wrapping (`390x844`), `/products` tab strip clipping (`1440x900`), `/packaging` hero CTAs, `/products/$category/$slug` `<main>` landmark, and `RfqModal.tsx` corporate colors.
+- Cleaned internal draft notes in `src/lib/master-catalog-data.ts`, fixed corrupted hybrid WhatsApp number (`+91 95276 09546` -> `+91 95276 00745`), removed misleading `<input type="file">` from WhatsApp-only forms, and updated `ContainerLoadingCalculator.tsx` dry-cargo mode labels.
+
+## Iteration 4 — Enterprise SEO, Live URL Crawl & Route Rendering Fixes
+- Built `scripts/crawl-seo.mjs` and crawled 159 rendered URLs from sitemaps (`159/159` HTTP `200`).
+- Fixed parent layout `<Outlet />` omissions in `src/routes/markets.tsx` and `src/routes/products.$category.$slug.tsx` so all 8 `/markets/*` pages and 784 `/export-to/*` corridor pages render their dedicated destination content and `<h1>`s.
+- Consolidated 4 legacy duplicate category URLs out of `sitemap.xml` / `sitemap-categories.xml` and canonicalized `/products/$slug/export-to/$region`.
+- Scoped `hreflang` to `/` and `/$locale`, excluded `noindex` `/company-policies` from sitemaps, added `WebSite` `SearchAction`, wired `generate_lead` in `src/lib/analytics.ts`, and created `docs/seo/`.
+
+## Iteration 5 — Corporate Identity Alignment & Individual Product Procurement Integration
+- Aligned `SpecSheetDownloadModal.tsx`, `ContainerLoadingCalculator.tsx`, and `src/routes/trade-compliance.tsx` to `#0B3D29` forest green, `#987526` gold, and `#F7F5EE` ivory (removing `#0057B8` blue, `#FF8A00` bright orange, `bg-gradient-to-br`, and neon `emerald-400` pills).
+- Added `+ Add to Procurement List` (`sessionStorage` `"sg_procurement_list_v1"`) and contextual internal links (`/products`, `/quality`, `/packaging`, `/trade-compliance`, `/trade-intelligence`) to individual product pages in `src/routes/products.$slug.tsx`.

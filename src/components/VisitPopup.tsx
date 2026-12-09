@@ -43,12 +43,12 @@ export function VisitPopup() {
     <div
       aria-modal="true"
       data-nosnippet="true"
-      className="fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-slate-950/75 p-3 backdrop-blur-sm sm:p-5"
+      className="fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-[#092E20]/80 p-3 sm:p-5"
       role="dialog"
       onClick={closePopup}
     >
       <div
-        className="relative my-auto w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-white/20"
+        className="relative my-auto w-full max-w-4xl overflow-hidden rounded-xl border border-[#E2E5DF] bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button

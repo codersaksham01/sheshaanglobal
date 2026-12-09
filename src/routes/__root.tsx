@@ -4,65 +4,40 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useState, type ReactNode } from "react";
 
+import { SiteFooter } from "../components/SiteFooter";
+import { FloatingWhatsApp } from "../components/FloatingWhatsApp";
+import { LoadingScreen } from "../components/LoadingScreen";
+import { ScrollProgress } from "../components/ScrollProgress";
+import { MotionController } from "../components/MotionController";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { LanguageSwitcher } from "../components/LanguageSwitcher";
-import { ScrollProgress } from "../components/ScrollProgress";
 import { SiteNavbar } from "../components/SiteNavbar";
-import { VisitPopup } from "../components/VisitPopup";
 import { Toaster } from "../components/ui/sonner";
 import { DEFAULT_KEYWORDS, DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "../lib/seo";
 import { ORGANIZATION_JSONLD } from "../lib/site";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-[calc(100vh-5rem)] items-center justify-center bg-background px-4 py-16">
-      <div className="max-w-xl rounded-2xl border border-border bg-card p-8 text-center shadow-sm">
-        <p className="text-xs font-bold uppercase tracking-widest text-primary">
-          404 • Export Dossier Route Not Found
-        </p>
-        <h1 className="mt-3 text-3xl font-extrabold text-foreground sm:text-4xl">
-          Looking for an Indian Agricultural Export Specification?
-        </h1>
-        <p className="mt-3 text-sm text-muted-foreground">
-          The page you requested may have moved to our 49-Commodity HS Code Directory or our
-          Port-to-Port Global Export Corridors.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <a
-            href="/products"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2.5 text-xs font-bold text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Browse 49-Commodity Catalog →
-          </a>
-          <a
-            href="/exports"
-            className="inline-flex items-center justify-center rounded-md border border-border bg-background px-4 py-2.5 text-xs font-bold text-foreground transition-colors hover:bg-accent"
-          >
-            Explore Export Corridors
-          </a>
-          <a
-            href="https://wa.me/918149909546"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-md bg-[#25D366] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#1da851]"
-          >
-            WhatsApp (+91 81499 09546)
-          </a>
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md border border-border bg-background px-4 py-2.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
-          >
-            Go Home
-          </Link>
-        </div>
+    <main className="sg-container sg-section sg-home">
+      <p className="sg-eyebrow">404 · Page unavailable</p>
+      <h1>We couldn’t find that page.</h1>
+      <p className="sg-lead">Explore the product catalogue or contact our export team for help.</p>
+      <div className="sg-actions">
+        <Link to="/products" className="sg-button">
+          Browse Products
+        </Link>
+        <Link to="/" className="sg-button sg-button-outline">
+          Return Home
+        </Link>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -113,7 +88,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "IEC and APEDA certified Indian exporter of onions, green chillies, rice, coconut, spices and pulses to 25+ countries. Get catalogue and pricing.",
+          "Indian merchant exporter supplying rice, pulses, spices and fresh produce in bulk to international buyers.",
       },
       { name: "keywords", content: DEFAULT_KEYWORDS },
       { name: "author", content: SITE_NAME },
@@ -126,7 +101,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:locale", content: "en_US" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: DEFAULT_OG_IMAGE },
-      { name: "theme-color", content: "#0057B8" },
+      { name: "theme-color", content: "#173B28" },
       { name: "format-detection", content: "telephone=yes" },
       { name: "msvalidate.01", content: "220260664B862A3A28DB3917C5DCE05C" },
     ],
@@ -136,17 +111,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap",
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
       { rel: "icon", href: "/favicon-192.png", type: "image/png", sizes: "192x192" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       { rel: "manifest", href: "/site.webmanifest" },
-      { rel: "alternate", hrefLang: "en", href: SITE_URL + "/" },
-      { rel: "alternate", hrefLang: "ar", href: SITE_URL + "/ar" },
-      { rel: "alternate", hrefLang: "fr", href: SITE_URL + "/fr" },
-      { rel: "alternate", hrefLang: "ru", href: SITE_URL + "/ru" },
-      { rel: "alternate", hrefLang: "x-default", href: SITE_URL + "/" },
     ],
     scripts: [
       {
@@ -200,6 +170,13 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const reducedMotion = useReducedMotion();
+  const [hasMounted, setHasMounted] = useState(false);
+
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
 
   // Ensure client-side DOM keeps noindex on lovable staging
   useEffect(() => {
@@ -219,12 +196,25 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <LoadingScreen />
       <ScrollProgress />
+      <MotionController />
       <SiteNavbar />
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
-      <LanguageSwitcher />
-      <VisitPopup />
+      {/* Required: nested routes render here. Removing <div className="sg-route" id="main-content" tabIndex={-1}><Outlet /></div>
+      <SiteFooter /> breaks all child routes. */}
+      <div className="sg-route" id="main-content" tabIndex={-1}>
+        <motion.div
+          key={pathname}
+          initial={!hasMounted || reducedMotion ? false : { opacity: 0, y: 10 }}
+          animate={hasMounted && !reducedMotion ? { opacity: 1, y: 0 } : undefined}
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Outlet />
+        </motion.div>
+      </div>
+      <SiteFooter />
+      <FloatingWhatsApp />
+
       <Toaster position="top-right" richColors />
     </QueryClientProvider>
   );

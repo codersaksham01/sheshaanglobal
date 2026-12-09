@@ -1,6 +1,9 @@
 import fs from "node:fs";
+import { portfolio } from "../src/lib/portfolio.ts";
+import { MASTER_COMMODITIES } from "../src/lib/master-catalog-data.ts";
 import path from "node:path";
 import { PRODUCTS_CATALOG, CATEGORIES } from "../data/products.ts";
+import { getProductBySlugOrLegacy } from "../src/lib/empirical-products.ts";
 import { EXPORT_CORRIDOR_LANES, TRADE_CORRIDOR_REGIONS } from "../data/corridors.ts";
 import {
   buildB2BFaqs,
@@ -15,7 +18,7 @@ import {
 } from "../data/schemas.ts";
 
 const BASE_URL = "https://www.sheshaanglobal.com";
-const LAST_MOD = "2026-10-10";
+const LAST_MOD = "2026-12-09";
 const PUBLIC_DIR = path.resolve(process.cwd(), "public");
 
 // 0. Generate XML Sitemap Index & Child Sitemaps (including localized hubs, trade-intelligence, /exports lanes, and 784 trade corridors)
@@ -37,7 +40,6 @@ const staticPaths = [
   "/markets/middle-east",
   "/markets/africa",
   "/more-info",
-  "/company-policies",
   "/contact",
   "/agricultural-exports-india",
   "/global-export-markets",
@@ -93,14 +95,16 @@ ${staticPaths
 
 const sitemapCategoriesXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${CATEGORIES.map(
-  (c) => `  <url>
-    <loc>${BASE_URL}/products/${c.slug}</loc>
+${portfolio
+  .map(
+    ({ slug }) => `  <url>
+    <loc>${BASE_URL}/products/${slug}</loc>
     <lastmod>${LAST_MOD}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>`,
-).join("\n")}
+  )
+  .join("\n")}
 </urlset>
 `;
 
@@ -114,6 +118,16 @@ ${PRODUCTS_CATALOG.map(
     <priority>0.90</priority>
   </url>`,
 ).join("\n")}
+${MASTER_COMMODITIES.filter((m) => !getProductBySlugOrLegacy(m.slug))
+  .map(
+    (m) => `  <url>
+    <loc>${BASE_URL}/products/${m.slug}</loc>
+    <lastmod>${LAST_MOD}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>`,
+  )
+  .join("\n")}
 </urlset>
 `;
 
@@ -143,7 +157,10 @@ ${PRODUCTS_CATALOG.flatMap((p) =>
 const allUniqueUrls = Array.from(
   new Set([
     ...staticPaths.map((p) => `${BASE_URL}${p}`),
-    ...CATEGORIES.map((c) => `${BASE_URL}/products/${c.slug}`),
+    ...portfolio.map((c) => `${BASE_URL}/products/${c.slug}`),
+    ...MASTER_COMMODITIES.filter((m) => !getProductBySlugOrLegacy(m.slug)).map(
+      (m) => `${BASE_URL}/products/${m.slug}`,
+    ),
     ...PRODUCTS_CATALOG.map((p) => `${BASE_URL}/products/${p.categorySlug}/${p.slug}`),
     ...EXPORT_CORRIDOR_LANES.map((lane) => `${BASE_URL}/exports/${lane.slug}`),
     ...PRODUCTS_CATALOG.flatMap((p) =>

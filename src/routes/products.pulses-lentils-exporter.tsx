@@ -39,52 +39,6 @@ const PRODUCT_JSONLD = {
   "category": "Agricultural Produce > Grains & Pulses",
   "brand": { "@type": "Brand", "name": "Sheshaan Global" },
   "countryOfOrigin": { "@type": "Country", "name": "India" },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.8",
-    "bestRating": "5",
-    "worstRating": "1",
-    "ratingCount": "31",
-    "reviewCount": "31",
-  },
-  "review": [
-    {
-      "@type": "Review",
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5",
-      },
-      "author": {
-        "@type": "Organization",
-        "name": "Verified Food Processing Importers",
-      },
-      "reviewBody":
-        "Sortex-cleaned Kabuli chickpeas 42-44 count and Toor Dal with 99.5% purity, moisture under 12%, and flawless export palletization.",
-    },
-  ],
-  "offers": {
-    "@type": "AggregateOffer",
-    "url": CANONICAL_URL,
-    "priceCurrency": "USD",
-    "lowPrice": "720.00",
-    "highPrice": "1280.00",
-    "offerCount": 4,
-    "priceValidUntil": "2027-12-31",
-    "itemCondition": "https://schema.org/NewCondition",
-    "availability": "https://schema.org/InStock",
-    "seller": {
-      "@type": "Organization",
-      "@id": "https://www.sheshaanglobal.com/#organization",
-      "name": "Sheshaan Global",
-    },
-    "eligibleQuantity": {
-      "@type": "QuantitativeValue",
-      "value": "24",
-      "unitCode": "TNE",
-      "unitText": "Metric Tons (1 x 20ft FCL)",
-    },
-  },
   "additionalProperty": [
     { "@type": "PropertyValue", name: "HS Codes", value: "071320 (Chickpeas), 071360 (Pigeon Peas), 071340 (Lentils)" },
     { "@type": "PropertyValue", name: "Purity & Quality", value: "Sortex Cleaned 99.5% Purity, Moisture < 12%" },
@@ -167,7 +121,7 @@ function PulsesProductPage() {
         </div>
       </nav>
 
-      <header className="bg-gradient-to-br from-[#04152D] via-[#241a0d] to-[#0057B8] text-white py-16 px-4 sm:px-6 lg:px-8">
+      <header className="bg-gradient-to-br from-[#10291D] via-[#241a0d] to-[#173B28] text-white py-16 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-amber-400">
             <ShieldCheck className="h-4 w-4" />
@@ -176,6 +130,9 @@ function PulsesProductPage() {
           <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl max-w-4xl leading-tight">
             Indian Pulses &amp; Lentils Exporter: Sortex Cleaned Chickpeas, Dals &amp; Pigeon Peas
           </h1>
+          <Link to="/contact" search={{ product: "Pulses & lentils" }} hash="inquiry" className="sg-button sg-button-on-dark mt-5">
+            Request a Quote <ArrowRight size={17} />
+          </Link>
           <p className="mt-6 text-lg text-slate-200 max-w-3xl leading-relaxed">
             <strong>Sheshaan Global is an established exporter of Indian pulses and lentils</strong>, delivering machine-cleaned and sortex-graded Kabuli chickpeas, Toor dal, red lentils, and moong beans to wholesale buyers across the GCC, Africa, and Asia.
           </p>
@@ -200,7 +157,7 @@ function PulsesProductPage() {
             <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
               Commercial Pulses Export Specifications
             </h2>
-            <p className="mt-3 text-base text-slate-700 leading-relaxed bg-blue-50/80 border-l-4 border-[#0057B8] p-4 rounded-r-lg">
+            <p className="mt-3 text-base text-slate-700 leading-relaxed bg-blue-50/80 border-l-4 border-[#173B28] p-4 rounded-r-lg">
               <strong>Quick Container Metrics:</strong> Export pulses are loaded in 20ft dry containers carrying 24 Metric Tons in 25kg or 50kg PP bags. Pre-shipment fumigation and SGS inspection certify purity, moisture, and absence of weevil damage.
             </p>
           </div>

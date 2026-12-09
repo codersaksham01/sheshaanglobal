@@ -238,51 +238,6 @@ export function buildProductSchema(product: ExportCommodity) {
       name: "India",
     },
     category: `${product.categoryName} > ${product.name}`,
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      bestRating: "5",
-      worstRating: "1",
-      ratingCount: "48",
-      reviewCount: "48",
-    },
-    review: [
-      {
-        "@type": "Review",
-        reviewRating: {
-          "@type": "Rating",
-          ratingValue: "5",
-          bestRating: "5",
-        },
-        author: {
-          "@type": "Organization",
-          name: "Verified International Food Importers",
-        },
-        reviewBody: `Consistent export-grade ${product.name.toLowerCase()} (HS Code ${product.hsCode}) with SGS pre-shipment inspection, phytosanitary clearance, and timely FCL dispatch via ${product.logistics.gatewayPorts.join(" & ")}.`,
-      },
-    ],
-    offers: {
-      "@type": "AggregateOffer",
-      url: productUrl,
-      priceCurrency: "USD",
-      lowPrice: "280.00",
-      highPrice: "1650.00",
-      offerCount: 4,
-      priceValidUntil: "2027-12-31",
-      itemCondition: "https://schema.org/NewCondition",
-      availability: "https://schema.org/InStock",
-      seller: {
-        "@type": "Organization",
-        "@id": `${BASE_URL}/#corporation`,
-        name: "Sheshaan Global",
-      },
-      eligibleQuantity: {
-        "@type": "QuantitativeValue",
-        value: product.logistics.eligibleQuantityValue,
-        unitCode: "TNE",
-        unitText: product.logistics.eligibleQuantityUnitText,
-      },
-    },
     additionalProperty: [
       {
         "@type": "PropertyValue",
@@ -415,28 +370,6 @@ export function buildTradeCorridorSchema(product: ExportCommodity, region: Trade
       name: region.name,
     },
     description: `Bulk export of Indian ${product.name} (HS Code ${product.hsCode}) from ${product.originCluster} to ${region.dischargePorts.join(", ")} (${region.transitTimeFromIndia}) with licensed CHA clearance, third-party mainline shipping, and ${region.importAuthority} compliance.`,
-    offers: {
-      "@type": "AggregateOffer",
-      url: corridorUrl,
-      priceCurrency: region.preferredCurrencies[0] ?? "USD",
-      lowPrice: "280.00",
-      highPrice: "1650.00",
-      offerCount: 4,
-      priceValidUntil: "2027-12-31",
-      itemCondition: "https://schema.org/NewCondition",
-      availability: "https://schema.org/InStock",
-      seller: {
-        "@type": "Organization",
-        "@id": `${BASE_URL}/#corporation`,
-        name: "Sheshaan Global",
-      },
-      eligibleQuantity: {
-        "@type": "QuantitativeValue",
-        value: product.logistics.eligibleQuantityValue,
-        unitCode: "TNE",
-        unitText: product.logistics.eligibleQuantityUnitText,
-      },
-    },
   };
 }
 

@@ -39,52 +39,6 @@ const PRODUCT_JSONLD = {
   "category": "Agricultural Produce > Fresh Fruits > Coconuts",
   "brand": { "@type": "Brand", "name": "Sheshaan Global" },
   "countryOfOrigin": { "@type": "Country", "name": "India" },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "bestRating": "5",
-    "worstRating": "1",
-    "ratingCount": "42",
-    "reviewCount": "42",
-  },
-  "review": [
-    {
-      "@type": "Review",
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5",
-      },
-      "author": {
-        "@type": "Organization",
-        "name": "Verified GCC & European Commodity Importers",
-      },
-      "reviewBody":
-        "High-grade Pollachi semi-husked fresh mature coconuts with Coconut Development Board certification, zero spoilage, and reliable 40ft reefer shipment via Cochin & JNPT.",
-    },
-  ],
-  "offers": {
-    "@type": "AggregateOffer",
-    "url": CANONICAL_URL,
-    "priceCurrency": "USD",
-    "lowPrice": "320.00",
-    "highPrice": "520.00",
-    "offerCount": 4,
-    "priceValidUntil": "2027-12-31",
-    "itemCondition": "https://schema.org/NewCondition",
-    "availability": "https://schema.org/InStock",
-    "seller": {
-      "@type": "Organization",
-      "@id": "https://www.sheshaanglobal.com/#organization",
-      "name": "Sheshaan Global",
-    },
-    "eligibleQuantity": {
-      "@type": "QuantitativeValue",
-      "value": "28",
-      "unitCode": "TNE",
-      "unitText": "Metric Tons (45,000 nuts / 1 x 40ft Reefer)",
-    },
-  },
   "additionalProperty": [
     { "@type": "PropertyValue", name: "HS Code", value: "08011910" },
     { "@type": "PropertyValue", name: "Origin", value: "Pollachi (Tamil Nadu) & Kerala, India" },
@@ -167,7 +121,7 @@ function CoconutProductPage() {
         </div>
       </nav>
 
-      <header className="bg-gradient-to-br from-[#04152D] via-[#2d2109] to-[#0057B8] text-white py-16 px-4 sm:px-6 lg:px-8">
+      <header className="bg-gradient-to-br from-[#10291D] via-[#2d2109] to-[#173B28] text-white py-16 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-amber-400">
             <ShieldCheck className="h-4 w-4" />
@@ -176,6 +130,9 @@ function CoconutProductPage() {
           <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl max-w-4xl leading-tight">
             Indian Coconut Exporter: Fresh Semi-Husked &amp; Brown Husked Pollachi Coconuts
           </h1>
+          <Link to="/contact" search={{ product: "Mature brown coconuts" }} hash="inquiry" className="sg-button sg-button-on-dark mt-5">
+            Request a Quote <ArrowRight size={17} />
+          </Link>
           <p className="mt-6 text-lg text-slate-200 max-w-3xl leading-relaxed">
             <strong>Sheshaan Global is a CDB-certified exporter of fresh Indian coconuts</strong>, sourcing directly from Pollachi (Tamil Nadu) and Kerala coconut orchards to supply wholesale importers across the Middle East, Europe, and North America.
           </p>
@@ -200,7 +157,7 @@ function CoconutProductPage() {
             <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
               Commercial Coconut Export Specifications
             </h2>
-            <p className="mt-3 text-base text-slate-700 leading-relaxed bg-blue-50/80 border-l-4 border-[#0057B8] p-4 rounded-r-lg">
+            <p className="mt-3 text-base text-slate-700 leading-relaxed bg-blue-50/80 border-l-4 border-[#173B28] p-4 rounded-r-lg">
               <strong>Logistics Snapshot:</strong> Each 40ft High Cube reefer holds ~45,000 semi-husked nuts (28 Metric Tons) packed in 25-nut PP mesh bags. Controlled atmosphere temperatures between +12°C and +14°C maintain freshness during ocean journeys up to 35 days.
             </p>
           </div>

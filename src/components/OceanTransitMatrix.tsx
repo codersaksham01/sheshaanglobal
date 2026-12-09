@@ -242,23 +242,23 @@ export function OceanTransitMatrix() {
 
   const getWhatsAppRouteUrl = (route: TradeRoute) => {
     const text = `Hello Sheshaan Global Export Team,\n\nI am inquiring about freight schedules & pricing for:\n• Corridor: India to ${route.dischargePort} (${route.country})\n• Origin Port: ${route.originPorts[0]}\n• Target Commodity: ${route.primaryCargo.split(",")[0]}\n• Vessel Transit: ${route.transitDays}\n\nPlease share current ocean freight rates and next sailing booking windows.`;
-    return `https://wa.me/918149909546?text=${encodeURIComponent(text)}`;
+    return `https://wa.me/919527600745?text=${encodeURIComponent(text)}`;
   };
 
   return (
-    <div className="rounded-3xl border-2 border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+    <div className="rounded-xl border border-[#E2E5DF] bg-white p-6 sm:p-8">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E5DF] pb-5">
         <div>
-          <span className="inline-block rounded-full bg-[#0057B8]/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#0057B8]">
+          <span className="inline-block rounded border border-[#E2E5DF] bg-[#F7F5EE] px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#987526]">
             Ocean Freight &amp; Port Logistics
           </span>
           <h3 className="mt-2 font-display text-2xl font-bold text-slate-900 sm:text-3xl">
             Port-to-Port Ocean Transit &amp; Route Matrix
           </h3>
           <p className="mt-1 text-sm text-slate-600">
-            Real-world sailing times, weekly vessel frequencies, carrier allocations, and statutory fumigation
-            protocols from India's premier container ports.
+            Real-world sailing times, weekly vessel frequencies, carrier allocations, and statutory
+            fumigation protocols from India's premier container ports.
           </p>
         </div>
         <div className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-slate-700">
@@ -344,7 +344,9 @@ export function OceanTransitMatrix() {
               <div className="mt-4 space-y-2 border-t border-slate-200/80 pt-3 text-xs text-slate-600">
                 <div className="flex items-center justify-between">
                   <span className="text-slate-500">Origin Gateway:</span>
-                  <span className="font-semibold text-slate-800">{route.originPorts.join(" / ")}</span>
+                  <span className="font-semibold text-slate-800">
+                    {route.originPorts.join(" / ")}
+                  </span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-slate-500">Tier-1 Shipping Lines:</span>
@@ -393,7 +395,9 @@ export function OceanTransitMatrix() {
 
       {filteredRoutes.length === 0 && (
         <div className="mt-8 rounded-2xl border border-dashed border-slate-300 p-8 text-center">
-          <p className="text-sm font-semibold text-slate-600">No export lanes matched your query.</p>
+          <p className="text-sm font-semibold text-slate-600">
+            No export lanes matched your query.
+          </p>
           <button
             onClick={() => {
               setActiveRegion("All Regions");

@@ -60,10 +60,10 @@ function LocalizedRoutePage() {
 
   return (
     <article dir={config.dir} lang={config.code} className="min-h-screen bg-white text-slate-900">
-      <header className="bg-[#04152D] text-white border-b border-slate-800 py-14 sm:py-20">
+      <header className="bg-[#10291D] text-white border-b border-slate-800 py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center gap-2.5 text-xs">
-            <span className="rounded-full bg-[#FF8A00] px-3.5 py-1 font-bold text-white">
+            <span className="rounded-full bg-[#806023] px-3.5 py-1 font-bold text-white">
               {config.nativeName} • {config.name}
             </span>
             <span className="rounded-full border border-slate-600 bg-slate-800/80 px-3.5 py-1 font-semibold text-slate-200">
@@ -89,7 +89,7 @@ function LocalizedRoutePage() {
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <RfqModal triggerLabel={config.ctaPrimary} />
             <a
-              href="https://wa.me/918149909546"
+              href={`https://wa.me/919527600745?text=${encodeURIComponent("Hello Sheshaan Global Export Desk,\n\nI am interested in bulk procurement of Indian agricultural commodities. Please share available grades, FOB/CIF pricing and MOQ details.")}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-[#1da851]"
@@ -127,14 +127,14 @@ function LocalizedRoutePage() {
               <tbody className="divide-y divide-slate-200">
                 {PRODUCTS_CATALOG.map((product) => (
                   <tr key={product.sku} className="hover:bg-slate-50">
-                    <td className="px-4 py-3 font-mono font-bold text-[#0057B8]">
+                    <td className="px-4 py-3 font-mono font-bold text-[#173B28]">
                       {product.hsCode}
                     </td>
                     <td className="px-4 py-3 font-bold text-slate-900">
                       <Link
                         to="/products/$category/$slug"
                         params={{ category: product.categorySlug, slug: product.slug }}
-                        className="hover:text-[#0057B8] hover:underline"
+                        className="hover:text-[#173B28] hover:underline"
                       >
                         {product.name}
                       </Link>
@@ -156,9 +156,9 @@ function LocalizedRoutePage() {
             <Link
               key={category.slug}
               to="/products"
-              className="rounded-2xl border border-slate-200 bg-slate-50 p-5 hover:border-[#0057B8] hover:bg-white"
+              className="rounded-2xl border border-slate-200 bg-slate-50 p-5 hover:border-[#173B28] hover:bg-white"
             >
-              <div className="text-xs font-bold text-[#FF8A00]">{category.primaryHsChapter}</div>
+              <div className="text-xs font-bold text-[#806023]">{category.primaryHsChapter}</div>
               <div className="mt-1 font-bold text-slate-900">{category.name}</div>
             </Link>
           ))}
@@ -171,7 +171,7 @@ function LocalizedRoutePage() {
                 key={region.slug}
                 to="/export-to/$region"
                 params={{ region: region.slug }}
-                className="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#0057B8]"
+                className="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#173B28]"
               >
                 {region.flag} {region.shortName}
               </Link>

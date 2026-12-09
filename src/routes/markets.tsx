@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { ArrowRight, Globe2 } from "lucide-react";
 import { BLUE, ORANGE, NAVY, REGIONS } from "@/lib/site";
 import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
@@ -8,29 +8,33 @@ const DESC =
   "Explore Sheshaan Global export market information for international buyers in the UAE, Middle East, Africa and other regions.";
 
 export const Route = createFileRoute("/markets")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESC },
-      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESC },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: `${SITE_URL}/markets` },
-      { property: "og:image", content: DEFAULT_OG_IMAGE },
-    ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/markets` }],
-  }),
+  head: ({ match, matches }) => {
+    if (matches[matches.length - 1]?.routeId !== match.routeId) return {};
+    return {
+      meta: [
+        { title: TITLE },
+        { name: "description", content: DESC },
+        { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
+        { property: "og:title", content: TITLE },
+        { property: "og:description", content: DESC },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: `${SITE_URL}/markets` },
+        { property: "og:image", content: DEFAULT_OG_IMAGE },
+      ],
+      links: [{ rel: "canonical", href: `${SITE_URL}/markets` }],
+    };
+  },
   component: MarketsPage,
 });
 
 function MarketsPage() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  if (pathname !== "/markets" && pathname !== "/markets/") {
+    return <Outlet />;
+  }
   return (
     <main className="bg-white">
-      <section
-        className="px-6 pb-16 pt-28 text-white"
-        style={{ background: `linear-gradient(135deg,${NAVY},#062a55)` }}
-      >
+      <section className="px-6 pb-16 pt-28 text-white" style={{ background: NAVY }}>
         <div className="mx-auto max-w-7xl">
           <nav aria-label="Breadcrumb" className="mb-6 text-xs text-white/65">
             <Link to="/" className="hover:text-white">
@@ -72,7 +76,7 @@ function MarketsPage() {
               key={r.slug}
               to="/export-to/$region"
               params={{ region: r.slug }}
-              className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-[#0057B8]"
+              className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-[#173B28]"
             >
               <div className="flex items-center gap-3">
                 <span className="text-2xl">{r.flag}</span>

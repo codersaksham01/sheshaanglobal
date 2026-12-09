@@ -85,7 +85,6 @@ export function LanguageSwitcher() {
   const [open, setOpen] = useState(false);
   const [firstTime, setFirstTime] = useState(false);
   const [current, setCurrent] = useState<string>("en");
-  const [compact, setCompact] = useState(true);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -104,18 +103,6 @@ export function LanguageSwitcher() {
     }
   }, []);
 
-  // Compact mode after user scrolls — shrinks to icon-only to avoid content overlap
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const onScroll = () => setCompact(window.innerWidth < 640 || window.scrollY > 240);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
 
   const pick = useCallback((code: string) => {
     try {
@@ -168,17 +155,17 @@ export function LanguageSwitcher() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="lang-modal-title"
-            className="notranslate fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-slate-950/60 p-4 backdrop-blur-sm"
+            className="notranslate fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-slate-950/60 p-4"
             translate="no"
             onClick={dismiss}
           >
             <div
-              className="relative my-auto w-full max-w-lg overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl"
+              className="relative my-auto w-full max-w-lg overflow-hidden rounded-md border border-slate-200 bg-white"
               onClick={(e) => e.stopPropagation()}
             >
               <div
                 className="relative px-6 pt-6 pb-4"
-                style={{ background: "linear-gradient(135deg,#0057B8,#003c85)" }}
+                style={{ background: "#173B28" }}
               >
                 <div className="flex items-center gap-3 text-white">
                   <div className="grid h-10 w-10 place-items-center rounded-full bg-white/15">
@@ -215,18 +202,17 @@ export function LanguageSwitcher() {
                         onClick={() => pick(l.code)}
                         className={`flex items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-all ${
                           active
-                            ? "border-[#0057B8] bg-[#0057B8]/5"
-                            : "border-slate-200 bg-white hover:border-[#0057B8]/40 hover:bg-slate-50"
+                            ? "border-[#173B28] bg-[#173B28]/5"
+                            : "border-slate-200 bg-white hover:border-[#173B28]/40 hover:bg-slate-50"
                         }`}
                       >
-                        <span className="text-2xl leading-none">{l.flag}</span>
                         <span className="flex-1">
                           <span className="block text-sm font-semibold text-slate-900">
                             {l.native}
                           </span>
                           <span className="block text-[11px] text-slate-500">{l.name}</span>
                         </span>
-                        {active && <Check className="h-4 w-4 text-[#0057B8]" />}
+                        {active && <Check className="h-4 w-4 text-[#173B28]" />}
                       </button>
                     );
                   })}
@@ -259,12 +245,6 @@ export function LanguageSwitcher() {
         .goog-text-highlight { background: transparent !important; box-shadow: none !important; }
       `}</style>
 
-      {/*
-        Floating language pill.
-        - Sits at bottom-right, cleanly ABOVE the MessageFab (which uses bottom-6 right-6).
-        - Uses safe-area-inset for iOS notch / home indicator.
-        - Shrinks to icon-only after scroll to avoid overlapping content on small screens.
-      */}
       <button
         type="button"
         onClick={() => {
@@ -273,22 +253,11 @@ export function LanguageSwitcher() {
         }}
         aria-label={`Change language — current: ${activeLang.name}`}
         title={`Language: ${activeLang.name}`}
-        className={`notranslate fixed z-[55] inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/95 font-semibold text-slate-700 shadow-lg backdrop-blur transition-all hover:border-[#0057B8] hover:text-[#0057B8] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0057B8]/30 ${
-          compact ? "h-11 w-11 justify-center p-0" : "px-3.5 py-2 text-xs"
-        }`}
-        style={{
-          right: "max(1.75rem, env(safe-area-inset-right))",
-          bottom: `calc(max(1.5rem, env(safe-area-inset-bottom)) + 5.25rem)`,
-        }}
+        className="sg-language notranslate"
         translate="no"
       >
         <Globe className="h-4 w-4 shrink-0" aria-hidden />
-        {!compact && (
-          <>
-            <span className="text-base leading-none">{activeLang.flag}</span>
-            <span className="hidden sm:inline">{activeLang.native}</span>
-          </>
-        )}
+        <span>{activeLang.native}</span>
       </button>
 
       {modalNode}

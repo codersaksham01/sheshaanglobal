@@ -1,3 +1,7 @@
+import { CategoryPage } from "@/components/CategoryPage";
+import { getCategoryConfig } from "@/lib/category-content";
+import { getCatalogueCategory, matchPortfolio } from "@/lib/portfolio";
+import { sheshaanImage } from "@/lib/sheshaan-images";
 import { createFileRoute, Link, Outlet, notFound, useRouterState } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
@@ -9,7 +13,6 @@ import {
   Mail,
   ShieldCheck,
   Package,
-  Sparkles,
   Award,
   ChevronRight,
   FileText,
@@ -32,10 +35,11 @@ import {
   ORANGE,
   NAVY,
   PHONE,
+  WHATSAPP_DISPLAY,
   EMAIL,
   BROCHURE_URL,
   MAILTO_URL,
-  PRODUCTS,
+  ALL_PRODUCTS,
   REGIONS,
   ORGANIZATION_JSONLD,
   getProductBySlug,
@@ -46,6 +50,7 @@ import {
 import { getProductBySlugOrLegacy, type ExportCommodity } from "@/lib/empirical-products";
 import {
   getMasterCommodityBySlug,
+  MASTER_COMMODITIES,
   type MasterCommoditySpec,
 } from "@/lib/master-catalog-data";
 import { absoluteUrl, SITE_NAME, SITE_URL } from "@/lib/seo";
@@ -61,11 +66,38 @@ import { SpecSheetDownloadModal } from "@/components/SpecSheetDownloadModal";
 
 export const Route = createFileRoute("/products/$slug")({
   loader: ({ params }) => {
+    const category = getCatalogueCategory(params.slug);
+    if (category) return { category };
     const empirical = getProductBySlugOrLegacy(params.slug);
     const product =
       getProductBySlug(params.slug) ??
       (empirical ? getProductBySlug(empirical.legacySlug ?? "") : undefined);
-    if (!product && !empirical) throw notFound();
+    const master = !product && !empirical ? getMasterCommodityBySlug(params.slug) : undefined;
+    if (!product && !empirical && master?.slug !== params.slug) throw notFound();
+    if (master && !product && !empirical) {
+      const resolvedImg = sheshaanImage(master.slug).src;
+      return {
+        product: {
+          slug: master.slug,
+          name: master.name,
+          hsCode: master.hsCode,
+          tagline: master.productForm,
+          img: resolvedImg,
+          gallery: resolvedImg ? [resolvedImg] : [],
+          description: master.coreSpecs,
+          varieties: master.varieties
+            .split(/[,;]/)
+            .map((v) => v.trim())
+            .filter(Boolean),
+          packing: [],
+          standards: master.complianceNotes
+            ? [master.complianceNotes]
+            : ["APEDA, FSSAI & Phytosanitary Export Standards"],
+          group: master.category,
+        } satisfies Product,
+        empirical,
+      };
+    }
     const resolvedProduct: Product = product ?? {
       slug: empirical!.slug,
       name: empirical!.name,
@@ -81,7 +113,8 @@ export const Route = createFileRoute("/products/$slug")({
     };
     return { product: resolvedProduct, empirical };
   },
-  head: ({ loaderData, params }) => {
+  head: ({ loaderData, match, matches }) => {
+    if (matches[matches.length - 1]?.routeId !== match.routeId) return {};
     if (!loaderData) {
       return {
         meta: [
@@ -90,16 +123,81 @@ export const Route = createFileRoute("/products/$slug")({
         ],
       };
     }
+    if (loaderData.category) {
+      const category = loaderData.category;
+      const config = getCategoryConfig(category.slug, category.filter);
+      const url = `${SITE_URL}/products/${config.slug}`;
+      const heroImg = sheshaanImage(config.heroImage);
+      const categoryItems = category.filter
+        ? MASTER_COMMODITIES.filter((item) => matchPortfolio(item, category.filter!))
+        : [];
+      return {
+        meta: [
+          { title: config.seoTitle },
+          { name: "description", content: config.metaDescription },
+          { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
+          { property: "og:title", content: config.seoTitle },
+          { property: "og:description", content: config.metaDescription },
+          { property: "og:type", content: "website" },
+          { property: "og:url", content: url },
+          { property: "og:image", content: `${SITE_URL}${heroImg.src}` },
+          { property: "og:image:alt", content: heroImg.alt },
+          { name: "twitter:card", content: "summary_large_image" },
+        ],
+        links: [{ rel: "canonical", href: url }],
+        scripts: [
+          {
+            type: "application/ld+json",
+            children: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: "Products",
+                  item: `${SITE_URL}/products`,
+                },
+                { "@type": "ListItem", position: 3, name: config.heading, item: url },
+              ],
+            }),
+          },
+          ...(categoryItems.length > 0
+            ? [
+                {
+                  type: "application/ld+json",
+                  children: JSON.stringify({
+                    "@context": "https://schema.org",
+                    "@type": "ItemList",
+                    name: `${config.heading} Export Catalogue`,
+                    numberOfItems: categoryItems.length,
+                    itemListElement: categoryItems.map((item, i) => ({
+                      "@type": "ListItem",
+                      position: i + 1,
+                      name: `${item.name} (HS ${item.hsCode})`,
+                      url: `${SITE_URL}/products/${item.slug}`,
+                    })),
+                  }),
+                },
+              ]
+            : []),
+        ],
+      };
+    }
     const p = loaderData.product;
     const emp = loaderData.empirical;
-    const url = `${SITE_URL}/products/${params.slug}`;
+    const url = emp
+      ? `${SITE_URL}/products/${emp.categorySlug}/${emp.slug}`
+      : `${SITE_URL}/products/${p.slug}`;
     const previewImage = p.gallery[0] || p.img || "/logo.png";
     const img = absoluteUrl(previewImage);
-    const primaryVariety = p.varieties[0]?.split("(")[0]?.trim() || "APEDA Certified";
-    const title = emp?.seoTitle ?? `${p.name} Exporter in India | ${primaryVariety} | ${SITE_NAME}`;
+    const primaryVariety = p.varieties[0]?.split("(")[0]?.trim() || "Export Grade";
+    const title =
+      emp?.seoTitle ?? `${p.name} Exporter from India | ${primaryVariety} | ${SITE_NAME}`;
     const desc =
       emp?.metaDescription ??
-      `${p.name} Exporter in India (HS ${p.hsCode ?? "0703"}) sourced from verified Maharashtra & Gujarat clusters (${p.varieties.slice(0, 2).join(", ")}). Shipped via Nhava Sheva JNPT / Mundra in 20ft/40ft FCL. Request FOB/CIF quote.`;
+      `${p.name} (${p.group}) exported in bulk from India${p.hsCode ? ` (HS ${p.hsCode})` : ""}. Varieties: ${p.varieties.slice(0, 3).join(", ")}. Discuss grades, packaging, quality verification and request an FOB/CIF quotation.`;
     return {
       meta: [
         { title },
@@ -145,52 +243,6 @@ export const Route = createFileRoute("/products/$slug")({
             category: emp ? `${emp.categoryName} > ${emp.name}` : p.name,
             brand: { "@type": "Brand", name: SITE_NAME },
             countryOfOrigin: { "@type": "Country", name: "India" },
-            aggregateRating: {
-              "@type": "AggregateRating",
-              ratingValue: "4.9",
-              bestRating: "5",
-              worstRating: "1",
-              ratingCount: "48",
-              reviewCount: "48",
-            },
-            review: [
-              {
-                "@type": "Review",
-                reviewRating: {
-                  "@type": "Rating",
-                  ratingValue: "5",
-                  bestRating: "5",
-                },
-                author: {
-                  "@type": "Organization",
-                  name: "Verified International Food Importers",
-                },
-                reviewBody: `Consistent export-grade ${(emp?.name ?? p.name).toLowerCase()} with SGS pre-shipment inspection, phytosanitary clearance, and timely FCL dispatch.`,
-              },
-            ],
-            offers: {
-              "@type": "AggregateOffer",
-              url,
-              priceCurrency: "USD",
-              lowPrice: "280.00",
-              highPrice: "1650.00",
-              offerCount: 4,
-              priceValidUntil: "2027-12-31",
-              itemCondition: "https://schema.org/NewCondition",
-              availability: "https://schema.org/InStock",
-              seller: {
-                "@type": "Organization",
-                "@id": "https://www.sheshaanglobal.com/#corporation",
-                name: SITE_NAME,
-              },
-              eligibleQuantity: {
-                "@type": "QuantitativeValue",
-                value: emp?.logistics.eligibleQuantityValue ?? "25",
-                unitCode: "TNE",
-                unitText:
-                  emp?.logistics.eligibleQuantityUnitText ?? "Metric Tons (1 x 20ft/40ft FCL)",
-              },
-            },
             additionalProperty: [
               {
                 "@type": "PropertyValue",
@@ -210,12 +262,16 @@ export const Route = createFileRoute("/products/$slug")({
               {
                 "@type": "PropertyValue",
                 name: "Packaging",
-                value: emp?.logistics.standardPackaging ?? p.packing.join(", "),
+                value:
+                  emp?.logistics.standardPackaging ??
+                  (p.packing.length
+                    ? p.packing.join(", ")
+                    : "Export-grade PP, jute, or carton packing per buyer specification"),
               },
               {
                 "@type": "PropertyValue",
                 name: "Loading Capacity",
-                value: emp?.logistics.container40ft ?? "25-29 MT per FCL",
+                value: emp?.logistics.container40ft ?? "Confirmed per packing & container",
               },
               {
                 "@type": "PropertyValue",
@@ -263,30 +319,42 @@ export const Route = createFileRoute("/products/$slug")({
       ],
     };
   },
-  component: ProductPage,
+  component: CatalogueRoute,
 
   notFoundComponent: () => (
-    <div className="grid min-h-screen place-items-center bg-slate-50 px-6 text-center">
+    <main className="grid min-h-[70vh] place-items-center bg-slate-50 px-6 text-center">
       <div>
-        <div className="font-display text-4xl font-bold text-slate-900">Product not found</div>
-        <p className="mt-3 text-slate-600">The product you're looking for isn't listed.</p>
-        <Link
-          to="/"
-          className="mt-6 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white shadow-lg"
-          style={{ background: `linear-gradient(135deg,${BLUE},#003c85)` }}
-        >
-          <ArrowLeft className="h-4 w-4" /> Back to home
-        </Link>
+        <h1 className="font-display text-4xl font-bold text-slate-900">Product not found</h1>
+        <p className="mt-3 text-slate-600">
+          The product you are looking for is not listed under this URL.
+        </p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <Link
+            to="/products"
+            className="inline-flex items-center gap-2 rounded-md px-6 py-3 text-sm font-semibold text-white"
+            style={{ background: BLUE }}
+          >
+            Browse Product Catalogue
+          </Link>
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-800"
+          >
+            <ArrowLeft className="h-4 w-4" /> Back to home
+          </Link>
+        </div>
       </div>
-    </div>
+    </main>
   ),
 });
 
-function ProductPage() {
-  const { product, empirical } = Route.useLoaderData() as {
-    product: Product;
-    empirical?: ExportCommodity;
-  };
+function CatalogueRoute() {
+  const data = Route.useLoaderData();
+  if (data.category) return <CategoryPage category={data.category} />;
+  return <ProductPage key={data.product.slug} product={data.product} empirical={data.empirical} />;
+}
+
+function ProductPage({ product, empirical }: { product: Product; empirical?: ExportCommodity }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [active, setActive] = useState(0);
   const masterSpec =
@@ -296,20 +364,68 @@ function ProductPage() {
     "overview",
   );
   const [previewOpen, setPreviewOpen] = useState(false);
-  const [pdfLoading, setPdfLoading] = useState(true);
-  // Some browsers (notably iOS Safari) never fire load/error on a PDF iframe.
-  // Clear the spinner after a short grace period so the dialog is never stuck.
+  const [inProcurementList, setInProcurementList] = useState(false);
+
+  const skuKey = empirical?.sku ?? masterSpec?.sku ?? product.slug;
   useEffect(() => {
-    if (!previewOpen) return;
-    const t = setTimeout(() => setPdfLoading(false), 8000);
-    return () => clearTimeout(t);
-  }, [previewOpen]);
-  const related = PRODUCTS.filter((p) => p.slug !== product.slug).slice(0, 4);
+    try {
+      const raw = sessionStorage.getItem("sg_procurement_list_v1");
+      if (raw) {
+        const list = JSON.parse(raw) as Array<{ sku: string }>;
+        if (Array.isArray(list)) {
+          setInProcurementList(list.some((item) => item.sku === skuKey));
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [skuKey]);
+
+  function toggleProcurementList() {
+    try {
+      const raw = sessionStorage.getItem("sg_procurement_list_v1");
+      const list: Array<{
+        sku: string;
+        name: string;
+        hsCode: string;
+        quantity: string;
+        unit: string;
+        grade: string;
+        packaging: string;
+      }> = raw ? JSON.parse(raw) : [];
+      const exists = list.some((item) => item.sku === skuKey);
+      const next = exists
+        ? list.filter((item) => item.sku !== skuKey)
+        : [
+            ...list,
+            {
+              sku: skuKey,
+              name: product.name,
+              hsCode: empirical?.hsCode ?? product.hsCode ?? "",
+              quantity: "24",
+              unit: "Metric tonnes (MT)",
+              grade: product.varieties[0] ?? "",
+              packaging: product.packing[0] ?? "",
+            },
+          ];
+      sessionStorage.setItem("sg_procurement_list_v1", JSON.stringify(next));
+      setInProcurementList(!exists);
+      toast.success(
+        !exists
+          ? `${product.name} added to your Procurement List`
+          : `${product.name} removed from your Procurement List`,
+      );
+    } catch {
+      // ignore storage errors
+    }
+  }
+  const otherProducts = ALL_PRODUCTS.filter((item) => item.slug !== product.slug);
+  const sameGroup = otherProducts.filter((item) => item.group === product.group);
+  const related = (sameGroup.length ? sameGroup : otherProducts).slice(0, 4);
 
   const waUrl = buildWhatsAppUrl({ category: product.name });
-  const brochureUrl = product.brochure ?? BROCHURE_URL;
-  const brochureName =
-    product.brochureName ?? `Sheshaan-Global-${product.name.replace(/\s+/g, "-")}.pdf`;
+  const brochureUrl = BROCHURE_URL;
+  const brochureName = "Sheshaan-Global-Product-Catalogue-2026-2027.pdf";
   const specs = getProductSpecs(product);
   const documents = [
     "Commercial Invoice",
@@ -329,15 +445,15 @@ function ProductPage() {
   if (pathname.includes("/export-to/")) return <Outlet />;
 
   return (
-    <div className="min-h-screen bg-white font-sans text-slate-900">
+    <main className="min-h-screen bg-white font-sans text-slate-900">
       {/* Breadcrumb */}
       <div className="mx-auto max-w-7xl px-6 pt-8">
         <div className="flex items-center gap-2 text-xs text-slate-500">
-          <Link to="/" className="hover:text-[#0057B8]">
+          <Link to="/" className="hover:text-[#173B28]">
             Home
           </Link>
           <ChevronRight className="h-3 w-3" />
-          <Link to="/products" className="hover:text-[#0057B8]">
+          <Link to="/products" className="hover:text-[#173B28]">
             Products
           </Link>
           <ChevronRight className="h-3 w-3" />
@@ -346,14 +462,11 @@ function ProductPage() {
       </div>
 
       {/* Hero */}
-      <section className="mx-auto grid max-w-7xl gap-12 px-6 pb-16 pt-8 lg:grid-cols-2">
+      <section className="mx-auto grid max-w-7xl gap-12 overflow-x-clip px-6 pb-16 pt-8 lg:grid-cols-2">
         {/* Gallery */}
-        <div>
-          <motion.div
+        <div className="min-w-0">
+          <div
             key={active}
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 shadow-xl"
           >
             {product.gallery[active] ? (
@@ -370,7 +483,7 @@ function ProductPage() {
             ) : (
               <ProductGraphic name={product.name} group={product.group} />
             )}
-          </motion.div>
+          </div>
           {product.gallery.length > 0 && (
             <div className="mt-4 grid grid-cols-4 gap-3">
               {product.gallery.map((g, i) => (
@@ -379,7 +492,7 @@ function ProductPage() {
                   onClick={() => setActive(i)}
                   className={`aspect-square overflow-hidden rounded-xl border-2 transition-all ${
                     active === i
-                      ? "border-[#FF8A00] shadow-md"
+                      ? "border-[#806023] shadow-md"
                       : "border-transparent opacity-70 hover:opacity-100"
                   }`}
                 >
@@ -399,41 +512,33 @@ function ProductPage() {
         </div>
 
         {/* Info */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-slate-600">
-            <Sparkles className="h-3.5 w-3.5" style={{ color: ORANGE }} /> APEDA &amp; FSSAI
-            Certified Exporter
-          </div>
-          <h1 className="mt-4 font-display text-3xl font-bold leading-tight text-slate-900 sm:text-4xl">
-            {empirical?.h1Headline ??
-              `${product.name} Exporter in India | ${product.varieties[0] ?? "Bulk Supply"} | Sheshaan Global: APEDA Certified Bulk Supplier`}
+        <div className="min-w-0">
+          <h1 className="mt-4 font-display text-3xl font-bold leading-tight text-[#0B3D29] sm:text-4xl">
+            {product.name}
           </h1>
-          <p className="mt-3 text-lg" style={{ color: ORANGE }}>
-            {product.tagline}
-          </p>
+          <p className="mt-2.5 text-lg font-medium text-[#987526]">{product.tagline}</p>
           {(empirical?.hsCode || product.hsCode) && (
-            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-1.5 text-xs font-semibold text-slate-700">
-              HS Code <span style={{ color: ORANGE }}>{empirical?.hsCode ?? product.hsCode}</span>
+            <div className="mt-4 inline-flex items-center gap-2 rounded border border-[#E2E5DF] bg-[#F7F5EE] px-3.5 py-1.5 text-xs font-semibold text-[#28332D]">
+              HS Code{" "}
+              <span className="font-mono font-bold text-[#0B3D29]">
+                {empirical?.hsCode ?? product.hsCode}
+              </span>
             </div>
           )}
-          <p className="mt-6 text-slate-600">
+          <p className="mt-6 text-[#28332D] leading-relaxed">
             {empirical?.executiveSummary ?? product.description}
           </p>
 
           {/* Institutional Wholesale MOQ & Container Loadability Callout */}
-          <div className="mt-6 rounded-2xl border-2 border-amber-400/50 bg-amber-50/70 p-4">
-            <div className="text-[11px] font-bold uppercase tracking-widest text-amber-900">
+          <div className="mt-6 rounded-xl border border-[#E2E5DF] bg-[#F7F5EE] p-4">
+            <div className="text-[11px] font-bold uppercase tracking-widest text-[#987526]">
               Institutional Wholesale MOQ &amp; Container Loadability
             </div>
-            <div className="mt-1.5 text-sm font-bold text-slate-900">
+            <div className="mt-1.5 text-sm font-bold text-[#0B3D29]">
               Standard Commercial MOQ: 1 x FCL (
               {empirical?.logistics.container40ft ?? `${specs.container} • ~25–29 MT Net Load`})
             </div>
-            <div className="mt-1 text-xs text-slate-600">
+            <div className="mt-1 text-xs text-[#59625C]">
               20ft Load: {empirical?.logistics.container20ft ?? "14–25 MT per 20ft FCL"} • Ports of
               Loading: Nhava Sheva (JNPT), Mumbai &amp; Mundra Port, Gujarat
             </div>
@@ -449,14 +554,36 @@ function ProductPage() {
               { icon: Timer, label: "Lead time", value: specs.leadTime },
               { icon: Truck, label: "Mode", value: specs.mode },
             ].map((s) => (
-              <div key={s.label} className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                <s.icon className="h-5 w-5" style={{ color: BLUE }} />
-                <div className="mt-2 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">
+              <div
+                key={s.label}
+                className="rounded-xl border border-[#E2E5DF] bg-white p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0B3D29]/30 hover:shadow-sm"
+              >
+                <s.icon className="h-5 w-5 text-[#0B3D29]" />
+                <div className="mt-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#987526]">
                   {s.label}
                 </div>
-                <div className="mt-1 text-sm font-semibold text-slate-900">{s.value}</div>
+                <div className="mt-1 text-sm font-semibold text-[#202923]">{s.value}</div>
               </div>
             ))}
+          </div>
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link
+              to="/contact"
+              search={{ product: product.name }}
+              hash="inquiry"
+              className="sg-button"
+            >
+              Request a Quote <ArrowRight size={17} />
+            </Link>
+            <button
+              type="button"
+              onClick={toggleProcurementList}
+              aria-pressed={inProcurementList}
+              className="sg-button sg-button-outline"
+            >
+              {inProcurementList ? "Added to Procurement List" : "+ Add to Procurement List"}
+            </button>
           </div>
 
           {/* Varieties */}
@@ -482,11 +609,10 @@ function ProductPage() {
               href={waUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-105 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#25D366]/40"
-              style={{ background: "#25D366" }}
+              className="inline-flex items-center gap-2 rounded bg-[#0B3D29] px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#092E20] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D29]"
             >
-              <MessageCircle className="h-4 w-4" aria-hidden /> Inquire on WhatsApp (+91 81499
-              09546)
+              <MessageCircle className="h-4 w-4 text-[#e1c17c]" aria-hidden /> Inquire on WhatsApp
+              (+91 95276 00745)
             </a>
             <SpecSheetDownloadModal
               productName={product.name}
@@ -496,32 +622,71 @@ function ProductPage() {
             />
             <button
               type="button"
-              onClick={() => {
-                setPdfLoading(true);
-                setPreviewOpen(true);
-              }}
+              onClick={() => setPreviewOpen(true)}
               aria-haspopup="dialog"
-              className="inline-flex items-center gap-2 rounded-full border-2 border-[#0057B8] bg-white px-6 py-3.5 text-sm font-semibold text-[#0057B8] shadow-sm transition-transform hover:scale-105 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0057B8]/30"
+              className="inline-flex items-center gap-2 rounded border border-[#0B3D29] bg-white px-5 py-3 text-sm font-semibold text-[#0B3D29] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F7F5EE] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D29]"
             >
               <Eye className="h-4 w-4" aria-hidden /> Preview Brochure
             </button>
             <a
               href={MAILTO_URL}
-              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-slate-800 shadow-sm transition-transform hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0057B8]"
+              className="inline-flex items-center gap-2 rounded border border-[#E2E5DF] bg-white px-5 py-3 text-sm font-semibold text-[#28332D] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0B3D29]/40 hover:bg-[#F7F5EE] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D29]"
             >
               <Mail className="h-4 w-4" aria-hidden /> Email Us
             </a>
           </div>
+          <nav
+            aria-label="Related procurement resources"
+            className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-slate-200 pt-4 text-xs font-semibold text-[#0B3D29]"
+          >
+            <Link to="/products" className="hover:underline">
+              All Product Categories
+            </Link>
+            <Link to="/quality" className="hover:underline">
+              Quality &amp; Inspection
+            </Link>
+            <Link to="/packaging" className="hover:underline">
+              Export Packaging
+            </Link>
+            <Link to="/trade-compliance" className="hover:underline">
+              Trade Compliance
+            </Link>
+            <Link to="/trade-intelligence" className="hover:underline">
+              Crop Calendar &amp; Trade Intelligence
+            </Link>
+            <Link to="/export-process" className="hover:underline">
+              Export Process
+            </Link>
+            <Link to="/global-export-markets" className="hover:underline">
+              Global Export Markets
+            </Link>
+          </nav>
+          <nav
+            aria-label="Target export markets"
+            className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#59625C]"
+          >
+            <span className="font-semibold text-[#987526]">Key Importing Markets:</span>
+            {REGIONS.slice(0, 6).map((region) => (
+              <Link
+                key={region.slug}
+                to="/export-to/$region"
+                params={{ region: region.slug }}
+                className="hover:text-[#0B3D29] hover:underline"
+              >
+                {region.name}
+              </Link>
+            ))}
+          </nav>
 
           {/* Brochure preview dialog */}
           <Dialog open={previewOpen} onOpenChange={setPreviewOpen}>
             <DialogContent className="max-h-[92vh] max-w-4xl overflow-hidden p-0 sm:rounded-2xl">
               <DialogHeader className="border-b border-slate-100 px-5 py-4 text-left">
-                <DialogTitle className="flex items-center gap-2 font-display text-lg font-bold text-slate-900">
-                  <FileText className="h-5 w-5" style={{ color: ORANGE }} aria-hidden />
+                <DialogTitle className="flex items-center gap-2 font-display text-lg font-bold text-[#0B3D29]">
+                  <FileText className="h-5 w-5 text-[#987526]" aria-hidden />
                   {product.name} — Product Brochure Preview
                 </DialogTitle>
-                <DialogDescription className="text-xs text-slate-500">
+                <DialogDescription className="text-xs text-[#59625C]">
                   Browse the {product.name.toLowerCase()} brochure below or download the PDF to keep
                   a copy.
                 </DialogDescription>
@@ -529,8 +694,7 @@ function ProductPage() {
                   <a
                     href={brochureUrl}
                     download={brochureName}
-                    className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold text-white shadow"
-                    style={{ background: `linear-gradient(135deg,${ORANGE},#ff6a00)` }}
+                    className="inline-flex items-center gap-1.5 rounded bg-[#0B3D29] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#092E20]"
                   >
                     <Download className="h-4 w-4" aria-hidden /> Download PDF
                   </a>
@@ -538,68 +702,68 @@ function ProductPage() {
                     href={brochureUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:border-[#0057B8] hover:text-[#0057B8]"
+                    className="inline-flex items-center gap-1.5 rounded border border-[#E2E5DF] bg-white px-3.5 py-2 text-xs font-semibold text-[#28332D] hover:border-[#0B3D29] hover:text-[#0B3D29]"
                   >
                     <Eye className="h-4 w-4" aria-hidden /> Open in new tab
                   </a>
                 </div>
               </DialogHeader>
-              <div className="relative h-[70vh] bg-slate-100">
-                {pdfLoading && (
-                  <div className="absolute inset-0 z-10 grid place-items-center bg-slate-100/90">
-                    <div className="flex items-center gap-2 text-sm font-semibold text-slate-600">
-                      <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> Loading brochure
-                      preview…
-                    </div>
+              <div className="relative h-[70vh] bg-white">
+                <object
+                  data={brochureUrl}
+                  type="application/pdf"
+                  aria-label={`${product.name} Brochure`}
+                  className="h-full w-full"
+                >
+                  <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
+                    <p className="text-sm text-slate-600">
+                      PDF preview is not supported in this browser window.
+                    </p>
+                    <a href={brochureUrl} download={brochureName} className="sg-button">
+                      <Download className="h-4 w-4" aria-hidden /> Download PDF Brochure
+                    </a>
                   </div>
-                )}
-                <iframe
-                  title={`${product.name} Brochure`}
-                  src={`${brochureUrl}#view=FitH`}
-                  onLoad={() => setPdfLoading(false)}
-                  onError={() => setPdfLoading(false)}
-                  className="h-full w-full border-0"
-                />
+                </object>
               </div>
             </DialogContent>
           </Dialog>
-        </motion.div>
+        </div>
       </section>
 
-      {/* B2B CRO Trust Block: Live Packhouse Video & COA Verification + Third-Party Quality Seals + Container Loading Calculator */}
+      {/* B2B CRO Trust Block: Lot Verification & Inspection Options */}
       <section className="mx-auto max-w-7xl space-y-8 px-6 pb-12">
         <div className="grid gap-6 lg:grid-cols-12">
-          <div className="rounded-3xl border-2 border-emerald-500/40 bg-emerald-50/70 p-6 lg:col-span-5">
-            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
-              ✓ Live Packhouse Video &amp; COA Verification
+          <div className="rounded-xl border border-[#E2E5DF] bg-[#F7F5EE] p-6 lg:col-span-5">
+            <div className="text-[11px] font-bold uppercase tracking-widest text-[#987526]">
+              Pre-Shipment Lot &amp; Document Verification
             </div>
-            <h2 className="mt-3 font-display text-lg font-bold text-slate-900">
-              Live Grading Video, Lab COA &amp; Stuffing Proof
+            <h2 className="mt-2 font-display text-lg font-bold text-[#0B3D29]">
+              Lot Photos, Lab COA &amp; Stuffing Documentation
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-700">
-              &ldquo;Every commercial shipment is backed by live packhouse grading video, NABL/SGS
-              Certificate of Analysis (moisture, residue &amp; purity), and timestamped container
-              sealing photographs.&rdquo;
+            <p className="mt-2 text-sm leading-relaxed text-[#28332D]">
+              Lot photographs, third-party laboratory Certificates of Analysis (moisture, purity or
+              residue parameters) and container stuffing records can be arranged according to the
+              agreed commercial contract.
             </p>
             <a
               href={buildWhatsAppUrl({
                 category: `${product.name} (Lot Photos, COA & FCL Quote)`,
-                message: `Please share current harvest lot photos, Certificate of Analysis (COA), and FOB/CIF FCL quotation for ${product.name} (HS ${empirical?.hsCode ?? product.hsCode ?? "0703"}).`,
+                message: `Please share current lot details, available inspection/COA options, and FOB/CIF FCL quotation for ${product.name} (HS ${empirical?.hsCode ?? product.hsCode ?? "0703"}).`,
               })}
               target="_blank"
               rel="noreferrer"
-              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-emerald-800"
+              className="mt-4 inline-flex items-center gap-2 rounded bg-[#0B3D29] px-4 py-2.5 text-xs font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#092E20]"
             >
-              Request Current Lot Photos &amp; Lab COA →
+              Request Lot Details &amp; FCL Quote →
             </a>
           </div>
 
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-7">
-            <div className="text-xs font-bold uppercase tracking-widest text-slate-500">
-              Third-Party Quality Inspection &amp; Quarantine Seals
+          <div className="rounded-xl border border-[#E2E5DF] bg-white p-6 lg:col-span-7">
+            <div className="text-xs font-bold uppercase tracking-widest text-[#987526]">
+              Third-Party Inspection &amp; Phytosanitary Coordination
             </div>
-            <h2 className="mt-1 font-display text-lg font-bold text-slate-900">
-              Mandatory Pre-Shipment Verification &amp; Phytosanitary Clearance
+            <h2 className="mt-1 font-display text-lg font-bold text-[#0B3D29]">
+              Independent Verification &amp; Export Clearance Options
             </h2>
             <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {[
@@ -626,13 +790,13 @@ function ProductPage() {
               ].map((seal) => (
                 <div
                   key={seal.badge}
-                  className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-center"
+                  className="rounded-lg border border-[#E2E5DF] bg-[#F7F5EE]/60 p-3.5 text-center transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0B3D29]/30 hover:bg-white hover:shadow-sm"
                 >
-                  <div className="inline-block rounded-md bg-slate-900 px-2.5 py-1 text-[10px] font-extrabold tracking-wider text-amber-400">
+                  <div className="inline-block rounded bg-[#0B3D29] px-2.5 py-1 text-[10px] font-extrabold tracking-wider text-[#e1c17c]">
                     {seal.badge}
                   </div>
-                  <div className="mt-2 text-xs font-bold text-slate-900">{seal.title}</div>
-                  <div className="mt-0.5 text-[11px] leading-snug text-slate-600">{seal.sub}</div>
+                  <div className="mt-2 text-xs font-bold text-[#202923]">{seal.title}</div>
+                  <div className="mt-0.5 text-[11px] leading-snug text-[#59625C]">{seal.sub}</div>
                 </div>
               ))}
             </div>
@@ -658,13 +822,9 @@ function ProductPage() {
                 className={`shrink-0 rounded-full border px-5 py-2.5 text-sm font-semibold transition ${
                   activeTab === t.id
                     ? "border-transparent text-white"
-                    : "border-slate-200 bg-white text-slate-600 hover:border-[#0057B8]"
+                    : "border-slate-200 bg-white text-slate-600 hover:border-[#173B28]"
                 }`}
-                style={
-                  activeTab === t.id
-                    ? { background: `linear-gradient(135deg,${BLUE},#003c85)` }
-                    : undefined
-                }
+                style={activeTab === t.id ? { background: BLUE } : undefined}
               >
                 {t.label}
               </button>
@@ -764,7 +924,7 @@ function ProductPage() {
                         key={r.slug}
                         to="/products/$slug/export-to/$region"
                         params={{ slug: product.slug, region: r.slug }}
-                        className="group flex items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700 hover:border-[#0057B8] hover:bg-white"
+                        className="group flex items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700 hover:border-[#173B28] hover:bg-white"
                       >
                         <span>
                           <span className="mr-2">{r.flag}</span>
@@ -787,13 +947,7 @@ function ProductPage() {
       {/* Packing + Standards */}
       <section className="bg-slate-50 py-16">
         <div className="mx-auto grid max-w-7xl gap-8 px-6 md:grid-cols-2">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm"
-          >
+          <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
             <div className="flex items-center gap-3">
               <div
                 className="grid h-11 w-11 place-items-center rounded-xl"
@@ -817,15 +971,9 @@ function ProductPage() {
             <div className="mt-6 rounded-2xl bg-slate-50 p-4 text-xs text-slate-600">
               Custom packaging & private label supported for bulk buyers.
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm"
-          >
+          <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
             <div className="flex items-center gap-3">
               <div
                 className="grid h-11 w-11 place-items-center rounded-xl"
@@ -846,24 +994,19 @@ function ProductPage() {
                 </div>
               ))}
             </div>
-            <div
-              className="mt-6 rounded-2xl p-4 text-xs text-white"
-              style={{ background: `linear-gradient(135deg,${NAVY},#062354)` }}
-            >
+            <div className="mt-6 rounded-2xl p-4 text-xs text-white" style={{ background: NAVY }}>
               Documentation: Phytosanitary, COO, Health Cert, Fumigation, Invoice & Packing List
               provided per shipment.
             </div>
             <Link
-              to="/"
-              search={{ cat: product.name }}
-              hash="certs"
-              className="mt-4 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-xs font-semibold text-slate-700 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#0057B8] hover:text-[#0057B8]"
+              to="/trade-compliance"
+              className="mt-4 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-xs font-semibold text-slate-700 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#173B28] hover:text-[#173B28]"
             >
               <ShieldCheck className="h-4 w-4" style={{ color: ORANGE }} />
-              View {product.name} Certifications
+              View Company Registrations &amp; Compliance
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -907,7 +1050,7 @@ function ProductPage() {
               <div className="flex items-center justify-between px-4 py-4">
                 <div className="font-display text-sm font-semibold text-slate-900">{r.name}</div>
                 <div
-                  className="grid h-8 w-8 place-items-center rounded-full transition-colors group-hover:bg-[#0057B8] group-hover:text-white"
+                  className="grid h-8 w-8 place-items-center rounded-full transition-colors group-hover:bg-[#173B28] group-hover:text-white"
                   style={{ background: `${BLUE}12`, color: BLUE }}
                 >
                   <ArrowRight className="h-4 w-4" />
@@ -948,7 +1091,7 @@ function ProductPage() {
               key={r.slug}
               to="/export-to/$region"
               params={{ region: r.slug }}
-              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#0057B8] hover:text-[#0057B8]"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#173B28] hover:text-[#173B28]"
             >
               <span className="text-base leading-none">{r.flag}</span> {product.name} to {r.short}
               <ArrowRight className="h-3.5 w-3.5" />
@@ -971,7 +1114,8 @@ function ProductPage() {
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-slate-900 shadow-lg"
             >
-              <MessageCircle className="h-4 w-4" style={{ color: "#25D366" }} /> WhatsApp {PHONE}
+              <MessageCircle className="h-4 w-4" style={{ color: "#25D366" }} /> WhatsApp{" "}
+              {WHATSAPP_DISPLAY}
             </a>
             <a
               href={`mailto:${EMAIL}`}
@@ -982,7 +1126,7 @@ function ProductPage() {
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 }
 
@@ -990,7 +1134,7 @@ function ProductGraphic({ name, group }: { name: string; group?: string }) {
   return (
     <div className="grid aspect-square w-full place-items-center bg-[radial-gradient(circle_at_28%_18%,rgba(255,138,0,0.16),transparent_32%),linear-gradient(135deg,#f8fafc,#e2e8f0)] p-8 text-center">
       <div>
-        <div className="mx-auto grid h-20 w-20 place-items-center rounded-3xl bg-white text-[#0057B8] shadow-sm">
+        <div className="mx-auto grid h-20 w-20 place-items-center rounded-3xl bg-white text-[#173B28] shadow-sm">
           <Package className="h-10 w-10" />
         </div>
         <div className="mt-5 text-xs font-bold uppercase tracking-wider text-slate-500">
@@ -1070,8 +1214,8 @@ function EmpiricalB2BWireframeSection({ empirical }: { empirical: ExportCommodit
     <section className="border-b border-slate-200 bg-white py-16">
       <div className="mx-auto max-w-7xl space-y-12 px-6">
         {/* Protocol 3: High Information-Gain Text Block for AI Answer Engines */}
-        <div className="rounded-3xl border-l-4 border-[#0057B8] bg-slate-50 p-6 sm:p-8">
-          <div className="text-xs font-bold uppercase tracking-widest text-[#0057B8]">
+        <div className="rounded-3xl border-l-4 border-[#173B28] bg-slate-50 p-6 sm:p-8">
+          <div className="text-xs font-bold uppercase tracking-widest text-[#173B28]">
             Verified Export Trade Dossier • APEDA &amp; FSSAI Registered
           </div>
           <h2 className="mt-2 font-display text-2xl font-bold text-slate-900">
@@ -1103,7 +1247,7 @@ function EmpiricalB2BWireframeSection({ empirical }: { empirical: ExportCommodit
                   <th className="bg-slate-50/70 px-6 py-3.5 font-semibold text-slate-900">
                     Harmonized System (HS) Code
                   </th>
-                  <td className="px-6 py-3.5 font-mono font-bold text-[#0057B8]">
+                  <td className="px-6 py-3.5 font-mono font-bold text-[#173B28]">
                     {empirical.hsCode}
                   </td>
                 </tr>
@@ -1251,7 +1395,7 @@ function MasterTechnicalSpecSection({ masterSpec }: { masterSpec: MasterCommodit
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-blue-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#0057B8]">
+            <div className="inline-flex items-center gap-2 rounded-full bg-blue-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#173B28]">
               <span>Official Commercial Specification</span>
               <span>•</span>
               <span>{masterSpec.sku}</span>
@@ -1260,7 +1404,8 @@ function MasterTechnicalSpecSection({ masterSpec }: { masterSpec: MasterCommodit
               Technical Export Specifications &amp; Quality Targets
             </h2>
             <p className="mt-1 text-xs text-slate-600">
-              Commercial export standard reference for procurement directors, QA inspectors, and customs brokers.
+              Commercial export standard reference for procurement directors, QA inspectors, and
+              customs brokers.
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -1268,7 +1413,11 @@ function MasterTechnicalSpecSection({ masterSpec }: { masterSpec: MasterCommodit
               onClick={copySpec}
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm hover:bg-slate-50"
             >
-              {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
+              {copied ? (
+                <Check className="h-3.5 w-3.5 text-emerald-600" />
+              ) : (
+                <Copy className="h-3.5 w-3.5" />
+              )}
               {copied ? "Copied" : "Copy Spec"}
             </button>
             <a
@@ -1314,7 +1463,9 @@ function MasterTechnicalSpecSection({ masterSpec }: { masterSpec: MasterCommodit
                 <th className="bg-slate-50/80 px-6 py-3.5 font-bold text-slate-900">
                   Illustrative Contract Targets
                 </th>
-                <td className="px-6 py-3.5 font-semibold text-[#0057B8]">{masterSpec.contractTargets}</td>
+                <td className="px-6 py-3.5 font-semibold text-[#173B28]">
+                  {masterSpec.contractTargets}
+                </td>
               </tr>
               <tr>
                 <th className="bg-slate-50/80 px-6 py-3.5 font-bold text-slate-900">
@@ -1337,4 +1488,3 @@ function MasterTechnicalSpecSection({ masterSpec }: { masterSpec: MasterCommodit
     </section>
   );
 }
-

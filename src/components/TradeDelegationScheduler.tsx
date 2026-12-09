@@ -39,14 +39,16 @@ export const MEETING_MODES: MeetingMode[] = [
     name: "In-Person: Nashik Packhouse & Mandi",
     badge: "Origin Facility",
     description: "Live packhouse inspection, cold store audit & APMC mandi walkthrough.",
-    locationDetails: "Sheshaan Global Export Packhouse, Lasalgaon / Pimpalgaon Belt, Nashik, Maharashtra",
+    locationDetails:
+      "Sheshaan Global Export Packhouse, Lasalgaon / Pimpalgaon Belt, Nashik, Maharashtra",
     icon: MapPin,
   },
   {
     id: "virtual-video",
     name: "Virtual: Video Conference",
     badge: "Google Meet / Zoom",
-    description: "High-level sourcing strategy, live container camera feeds & documentation review.",
+    description:
+      "High-level sourcing strategy, live container camera feeds & documentation review.",
     locationDetails: "Google Meet / Zoom Video Bridge (Link dispatched upon confirmation)",
     icon: Video,
   },
@@ -54,7 +56,8 @@ export const MEETING_MODES: MeetingMode[] = [
     id: "phone-consult",
     name: "Direct Call: Phone / WhatsApp",
     badge: "Voice Call",
-    description: "Quick 20-minute discussion on current mandi pricing and vessel space availability.",
+    description:
+      "Quick 20-minute discussion on current mandi pricing and vessel space availability.",
     locationDetails: "Direct Trade Line (+91 81499 09546)",
     icon: Phone,
   },
@@ -123,8 +126,7 @@ export function TradeDelegationScheduler() {
   const [selectedCommodities, setSelectedCommodities] = useState<string[]>([COMMODITY_OPTIONS[0]]);
   const [notes, setNotes] = useState<string>("");
 
-  const activeMode =
-    MEETING_MODES.find((m) => m.id === selectedModeId) ?? MEETING_MODES[0];
+  const activeMode = MEETING_MODES.find((m) => m.id === selectedModeId) ?? MEETING_MODES[0];
   const activeExec =
     DELEGATION_EXECUTIVES.find((e) => e.id === selectedExecutiveId) ?? DELEGATION_EXECUTIVES[0];
 
@@ -216,9 +218,9 @@ export function TradeDelegationScheduler() {
       "Please confirm the meeting slot and provide meeting coordinates.",
     ].filter(Boolean);
 
-    const url = `https://wa.me/918149909546?text=${encodeURIComponent(lines.join("\n"))}`;
+    const url = `https://wa.me/919527600745?text=${encodeURIComponent(lines.join("\n"))}`;
     window.open(url, "_blank");
-    toast.success("Meeting details forwarded to WhatsApp (+91 81499 09546)!");
+    toast.success("Meeting details forwarded to WhatsApp (+91 95276 00745)!");
   };
 
   const handleEmailBooking = () => {
@@ -248,22 +250,19 @@ export function TradeDelegationScheduler() {
   };
 
   return (
-    <div
-      id="buyer-meetings"
-      className="rounded-3xl border-2 border-slate-200 bg-white p-6 shadow-sm sm:p-8"
-    >
+    <div id="buyer-meetings" className="rounded-xl border border-[#E2E5DF] bg-white p-6 sm:p-8">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E5DF] pb-5">
         <div>
-          <span className="inline-block rounded-full bg-[#0057B8]/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#0057B8]">
+          <span className="inline-block rounded border border-[#E2E5DF] bg-[#F7F5EE] px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#987526]">
             Direct Procurement Consultation
           </span>
           <h3 className="mt-2 font-display text-2xl font-bold text-slate-900 sm:text-3xl">
             Schedule a Buyer Meeting with Our Directors
           </h3>
           <p className="mt-1 text-sm text-slate-600">
-            Book an in-person session at our Mumbai office / Nashik packhouse or an executive video conference
-            with Sheshaan Global founders to discuss long-term export supply contracts.
+            Book an in-person session at our Mumbai office / Nashik packhouse or an executive video
+            conference with Sheshaan Global founders to discuss long-term export supply contracts.
           </p>
         </div>
         <div className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-semibold text-emerald-900">
@@ -380,7 +379,9 @@ export function TradeDelegationScheduler() {
                   />
                 </div>
                 <div>
-                  <span className="text-[11px] font-semibold text-slate-500">Time Slot (IST / GMT+5:30):</span>
+                  <span className="text-[11px] font-semibold text-slate-500">
+                    Time Slot (IST / GMT+5:30):
+                  </span>
                   <select
                     value={selectedSlot}
                     onChange={(e) => setSelectedSlot(e.target.value)}
@@ -500,7 +501,7 @@ export function TradeDelegationScheduler() {
               onClick={handleWhatsAppBooking}
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-md transition hover:bg-emerald-500"
             >
-              <Send className="h-4 w-4" /> Schedule Meeting via WhatsApp (+91 81499 09546)
+              <Send className="h-4 w-4" /> Schedule Meeting via WhatsApp (+91 95276 00745)
             </button>
 
             <div className="grid grid-cols-2 gap-2">

@@ -83,10 +83,12 @@ export const Route = createFileRoute("/products/$slug/export-to/$region")({
     if (!loaderData)
       return { meta: [{ title: "Export page not found" }, { name: "robots", content: "noindex" }] };
     const { product, region, empirical, corridor } = loaderData;
-    const url = `${SITE_URL}/products/${params.slug}/export-to/${params.region}`;
+    const url = empirical
+      ? `${SITE_URL}/products/${empirical.categorySlug}/${empirical.slug}/export-to/${params.region}`
+      : `${SITE_URL}/products/${params.slug}/export-to/${params.region}`;
     const hsCode = empirical?.hsCode ?? product.hsCode ?? "Available";
     const title = `${product.name} Exporter to ${region.short} (HS ${hsCode}) | ${SITE_NAME}`;
-    const desc = `Bulk ${product.name.toLowerCase()} (HS Code ${hsCode}) exporter from India to ${region.ports[0] ?? region.name}. ${empirical ? empirical.logistics.container40ft : "20ft/40ft FCL"}, licensed CHA customs clearance & third-party shipping lines.`;
+    const desc = `Source Indian ${product.name.toLowerCase()} (HS ${hsCode}) for export to ${region.ports[0] ?? region.name}. ${empirical ? empirical.logistics.container40ft : "20ft/40ft FCL"} with phytosanitary, COO & customs documentation.`;
     const img = absoluteUrl(product.img || product.gallery[0] || "/logo.png");
 
     const scripts: Array<{ type: string; children: string }> = [
@@ -173,7 +175,7 @@ function ProductRegionPage() {
     <main className="min-h-screen bg-white text-slate-900">
       <section
         className="relative overflow-hidden px-6 py-20 text-white"
-        style={{ background: `linear-gradient(135deg,${NAVY},#062a55)` }}
+        style={{ background: NAVY }}
       >
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_0.8fr] lg:items-center">
           <div>
@@ -197,7 +199,7 @@ function ProductRegionPage() {
                 <span>{region.flag}</span> India → {region.short} Corridor
               </span>
               {empirical && (
-                <span className="rounded-full bg-[#FF8A00] px-3.5 py-1.5 text-xs font-bold text-white">
+                <span className="rounded-full bg-[#806023] px-3.5 py-1.5 text-xs font-bold text-white">
                   HS Code: {empirical.hsCode}
                 </span>
               )}
@@ -321,7 +323,7 @@ function ProductRegionPage() {
                 key={other.slug}
                 to="/products/$slug/export-to/$region"
                 params={{ slug: product.slug, region: other.slug }}
-                className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-800 hover:border-[#0057B8] hover:text-[#0057B8]"
+                className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-800 hover:border-[#173B28] hover:text-[#173B28]"
               >
                 {other.flag} Export to {other.shortName}
               </Link>

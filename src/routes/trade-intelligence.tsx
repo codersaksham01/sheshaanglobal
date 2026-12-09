@@ -39,6 +39,47 @@ export const Route = createFileRoute("/trade-intelligence")({
           type: "application/ld+json",
           children: JSON.stringify(buildRegulatoryAnnouncementSchema()),
         },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: [
+              {
+                "@type": "Question",
+                name: "How are Indian rice grades and broken percentages specified in bulk export contracts?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "Commercial rice contracts specify variety (1121, 1509, Sugandha, IR64, Sona Masoori, Swarna), processing (Raw, Steam, Creamy Sella, Golden Sella), average grain length, and broken tolerance (typically 1%-2% for Basmati and 5%-25% for non-Basmati grades), shipped in 25kg/50kg PP woven, BOPP, or jute bags.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "What is the difference between Kabuli and Desi chickpea export grading?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "Kabuli chickpeas are graded by seed count per 28.35g ounce (such as 42/44, 44/46, 58/60, 60/62) and diameter (7mm-12mm), whereas Desi chickpeas and split chana dal are evaluated by purity, moisture, admixture and Sortex colour sorting.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "How are Indian cashew kernel grades W180, W240 and W320 classified?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "Whole white cashew kernels are classified under AFI/CEPC counts per pound: W180 (170-180/lb), W240 (220-240/lb), and W320 (300-320/lb), packed in CO2/N2-flushed flexi-pouches or vacuum tins with aflatoxin and moisture verification.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "What testing and sterilization options apply to bulk Indian spice exports?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "Industrial spice procurement evaluates active parameters such as curcumin in turmeric, volatile oil in cumin and cardamom, piperine in black pepper, and ASTA colour in red chillies, supported by ETO-free steam sterilization and accredited EU-MRL / aflatoxin laboratory testing.",
+                },
+              },
+            ],
+          }),
+        },
       ],
     };
   },
@@ -48,74 +89,32 @@ export const Route = createFileRoute("/trade-intelligence")({
 function TradeIntelligenceRouteComponent() {
   return (
     <main className="min-h-screen bg-white text-slate-900">
-      <header className="bg-[#04152D] text-white border-b border-slate-800 py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="rounded-full bg-[#FF8A00] px-4 py-1 text-xs font-bold uppercase tracking-wider text-white">
-            2026 Indian Agribusiness &amp; Customs Advisory Hub
-          </span>
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl leading-tight">
-            Indian Agricultural Export Intelligence: Harvest Seasonality, DGFT Compliance &amp;
-            Licensed CHA Execution
-          </h1>
-          <p className="mt-5 max-w-4xl text-base text-slate-300 leading-relaxed">
-            A procurement intelligence hub for international food importers and wholesale buyers.
-            Review peak harvest windows across all 49 Indian export commodities, statutory
-            APEDA/FSSAI/CDB documentation checklists, and our licensed Customs House Agent (CHA) +
-            third-party shipping line execution protocol.
-          </p>
+      <header className="sg-container sg-section sg-catalogue-intro">
+        <nav className="sg-breadcrumb" aria-label="Breadcrumb">
+          <Link to="/">Home</Link> / Trade Intelligence &amp; Procurement Guides
+        </nav>
+        <h1>Indian Agricultural Trade Intelligence &amp; Procurement Guides</h1>
+        <p>
+          Reference the harvest calendar, commodity grading guides, packing parameters and
+          destination market requirements when preparing a commercial import inquiry.
+        </p>
+        <div className="sg-actions">
+          <Link to="/packaging" className="sg-button sg-button-outline">
+            Bulk Packaging
+          </Link>
+          <Link to="/trade-compliance" className="sg-button sg-button-outline">
+            Trade Documentation
+          </Link>
         </div>
       </header>
-
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-16">
-        <section className="rounded-3xl border border-slate-200 bg-slate-50 p-8">
-          <h2 className="text-2xl font-bold text-slate-900">
-            4-Stage Export Clearance via Licensed CHA &amp; Mainline Ocean Carriers
-          </h2>
-          <p className="mt-2 text-sm text-slate-600">
-            Sheshaan Global executes all customs clearance through licensed Customs House Agents
-            (CHA) at Nhava Sheva (JNPT), Mundra, and Chennai ports and ships via tier-1 third-party
-            container shipping lines (Maersk, MSC, CMA CGM, Hapag-Lloyd, ONE).
-          </p>
-          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-4">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <div className="text-xs font-bold text-[#FF8A00]">STAGE 01</div>
-              <h3 className="mt-1 font-bold text-slate-900">Farm &amp; Packhouse Grading</h3>
-              <p className="mt-2 text-xs text-slate-600">
-                Direct farm-cluster procurement in Maharashtra, Gujarat, Punjab, and Tamil Nadu with
-                Sortex/size calibration.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <div className="text-xs font-bold text-[#FF8A00]">STAGE 02</div>
-              <h3 className="mt-1 font-bold text-slate-900">SGS Lab &amp; Phyto Clearance</h3>
-              <p className="mt-2 text-xs text-slate-600">
-                Third-party SGS/Bureau Veritas inspection for moisture, EU-MRL residue, and Ministry
-                of Agriculture Phytosanitary certification.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <div className="text-xs font-bold text-[#FF8A00]">STAGE 03</div>
-              <h3 className="mt-1 font-bold text-slate-900">Licensed CHA Customs Filing</h3>
-              <p className="mt-2 text-xs text-slate-600">
-                ICEGATE Shipping Bill filing, Let Export Order (LEO) customs clearance, and
-                container sealing by our licensed CHA.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <div className="text-xs font-bold text-[#FF8A00]">STAGE 04</div>
-              <h3 className="mt-1 font-bold text-slate-900">Mainline Vessel Dispatch</h3>
-              <p className="mt-2 text-xs text-slate-600">
-                Direct vessel loading on third-party shipping lines with original/telex Bill of
-                Lading and Chamber-attested COO.
-              </p>
-            </div>
-          </div>
-        </section>
-
+      <div className="sg-container pb-16 space-y-16">
         <section>
           <h2 className="text-2xl font-bold text-slate-900">
             Master 49-Commodity Harvest Seasonality &amp; Container Loadability Matrix
           </h2>
+          <p className="mt-2 text-xs text-slate-500 sm:hidden">
+            Scroll horizontally to view all columns.
+          </p>
           <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
             <table className="min-w-full divide-y divide-slate-200 text-left text-xs sm:text-sm">
               <thead className="bg-slate-900 text-xs font-bold uppercase text-white">
@@ -130,14 +129,14 @@ function TradeIntelligenceRouteComponent() {
               <tbody className="divide-y divide-slate-200">
                 {PRODUCTS_CATALOG.map((product) => (
                   <tr key={product.sku} className="hover:bg-slate-50">
-                    <td className="px-4 py-3 font-mono font-bold text-[#0057B8]">
+                    <td className="px-4 py-3 font-mono font-bold text-[#173B28]">
                       {product.hsCode}
                     </td>
                     <td className="px-4 py-3 font-bold text-slate-900">
                       <Link
                         to="/products/$category/$slug"
                         params={{ category: product.categorySlug, slug: product.slug }}
-                        className="hover:text-[#0057B8] hover:underline"
+                        className="hover:text-[#173B28] hover:underline"
                       >
                         {product.name}
                       </Link>
@@ -156,6 +155,89 @@ function TradeIntelligenceRouteComponent() {
           </div>
         </section>
 
+        <section aria-labelledby="procurement-guides-heading">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#987526]">
+            Commercial Grading &amp; Specification Guides
+          </p>
+          <h2
+            id="procurement-guides-heading"
+            className="mt-2 font-display text-2xl font-bold text-[#0B3D29] sm:text-3xl"
+          >
+            Agricultural Commodity Procurement Reference Guides
+          </h2>
+          <p className="mt-2 max-w-3xl text-sm text-[#59625C]">
+            Concise commercial grading, moisture, residue and packing references for international
+            procurement managers evaluating Indian agricultural shipments. Final contract parameters
+            are confirmed against buyer specifications prior to proforma issuance.
+          </p>
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
+            {[
+              {
+                eyebrow: "Rice Cluster",
+                title: "Indian Rice Grades, Processing & Broken Percentage Guide",
+                body: "Commercial rice contracts specify variety (1121, 1509, Sugandha, IR64, Sona Masoori, Swarna), processing (Raw, Steam, Creamy Sella, Golden Sella), average grain length, and broken tolerance (typically 1%–2% for Basmati and 5%–25% for non-Basmati grades). Bulk lots ship in 25kg/50kg PP woven, BOPP, or jute bags.",
+                links: [
+                  { label: "Explore Rice Category", to: "/products/rice" },
+                  { label: "Basmati Rice Exporter", to: "/products/indian-basmati-rice" },
+                ],
+              },
+              {
+                eyebrow: "Pulses & Legumes Cluster",
+                title: "Kabuli vs. Desi Chickpeas Sizing, Count & Sortex Parameters",
+                body: "Kabuli chickpeas are graded by seed count per 28.35g ounce (e.g., 42/44, 44/46, 58/60, 60/62) and diameter (7mm–12mm), whereas Desi chickpeas and split chana dal are evaluated by purity, moisture, admixture and Sortex colour sorting for flour milling, canning and wholesale packing.",
+                links: [
+                  { label: "Explore Pulses & Legumes", to: "/products/pulses-legumes" },
+                  { label: "Chickpeas Specifications", to: "/products/chickpeas" },
+                ],
+              },
+              {
+                eyebrow: "Nuts & Dry Fruits Cluster",
+                title: "Cashew Kernel Grades (W180, W240, W320) & Transit Packaging",
+                body: "Whole white cashew kernels are classified under AFI/CEPC counts per pound: W180 (170–180/lb), W240 (220–240/lb), and W320 (300–320/lb), alongside splits (WS/LWP/SWP). Ocean shipments utilize CO2/N2-flushed flexi-pouches or vacuum tins with aflatoxin and moisture verification.",
+                links: [
+                  { label: "Explore Nuts & Dry Fruits", to: "/products/dry-fruits-nuts" },
+                  { label: "Request Bulk Quote", to: "/contact" },
+                ],
+              },
+              {
+                eyebrow: "Spices Cluster",
+                title: "Indian Spices Active Compounds, Steam Sterilization & MRL Testing",
+                body: "Industrial spice procurement prioritizes measurable active parameters—curcumin content in turmeric fingers, volatile oil in cumin and green cardamom, piperine in black pepper, and ASTA colour in red chillies—supported by ETO-free steam sterilization and accredited EU-MRL / aflatoxin laboratory testing.",
+                links: [
+                  { label: "Explore Whole & Ground Spices", to: "/products/whole-ground-spices" },
+                  { label: "Quality & Lab Testing", to: "/quality" },
+                ],
+              },
+            ].map((guide) => (
+              <article
+                key={guide.title}
+                className="flex flex-col justify-between rounded-xl border border-[#E2E5DF] bg-[#F7F5EE]/60 p-6 transition-all duration-200 hover:border-[#0B3D29]/30 hover:bg-white hover:shadow-sm"
+              >
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#987526]">
+                    {guide.eyebrow}
+                  </div>
+                  <h3 className="mt-2 font-display text-lg font-bold text-[#0B3D29]">
+                    {guide.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#28332D]">{guide.body}</p>
+                </div>
+                <div className="mt-5 flex flex-wrap gap-3 border-t border-[#E2E5DF] pt-4">
+                  {guide.links.map((item) => (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B3D29] hover:text-[#987526] hover:underline"
+                    >
+                      {item.label} →
+                    </Link>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section>
           <h2 className="text-2xl font-bold text-slate-900">
             Destination Country Customs &amp; Phytosanitary Authorities (16 Trade Lanes)
@@ -166,12 +248,12 @@ function TradeIntelligenceRouteComponent() {
                 key={region.slug}
                 to="/export-to/$region"
                 params={{ region: region.slug }}
-                className="rounded-2xl border border-slate-200 bg-slate-50 p-5 hover:border-[#0057B8] hover:bg-white"
+                className="rounded-2xl border border-slate-200 bg-slate-50 p-5 hover:border-[#173B28] hover:bg-white"
               >
                 <div className="text-sm font-bold text-slate-900">
                   {region.flag} {region.shortName}
                 </div>
-                <div className="mt-1 text-xs font-semibold text-[#0057B8]">
+                <div className="mt-1 text-xs font-semibold text-[#173B28]">
                   {region.dischargePorts[0]}
                 </div>
                 <p className="mt-2 text-xs text-slate-600">{region.importAuthority}</p>

@@ -96,7 +96,7 @@ function ExportToKsaPage() {
         </div>
       </nav>
 
-      <header className="bg-gradient-to-br from-[#04152D] via-[#123824] to-[#0057B8] text-white py-16 px-4 sm:px-6 lg:px-8">
+      <header className="bg-gradient-to-br from-[#10291D] via-[#123824] to-[#173B28] text-white py-16 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-emerald-400">
             <ShieldCheck className="h-4 w-4" />

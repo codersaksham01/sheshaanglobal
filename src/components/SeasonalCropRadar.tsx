@@ -37,11 +37,14 @@ export const CROP_SEASONS: CropSeason[] = [
     category: "Fresh Vegetables",
     hsCode: "07031010",
     growingBelts: "Lasalgaon, Pimpalgaon, Yeola, Sinnar, Kalwan (Nashik District, Maharashtra)",
-    peakWindow: "March to June (New Harvest) • July to October (Temperature-regulated Stored Stocks)",
+    peakWindow:
+      "March to June (New Harvest) • July to October (Temperature-regulated Stored Stocks)",
     moistureContent: "Low Moisture (12.0% – 14.5% Total Soluble Solids Brix)",
     storageLife: "5 to 6 Months Natural Storage Life with 3–4 papery dry outer protective layers",
-    characteristics: "High pyruvic acid pungency (10–14 µmol/g), firm globose shape, unmatched durability during extended sea voyages.",
-    bestDestinationLanes: "Europe (Rotterdam, UK), Far East (Singapore, Malaysia), Middle East (GCC ports)",
+    characteristics:
+      "High pyruvic acid pungency (10–14 µmol/g), firm globose shape, unmatched durability during extended sea voyages.",
+    bestDestinationLanes:
+      "Europe (Rotterdam, UK), Far East (Singapore, Malaysia), Middle East (GCC ports)",
     months: [
       { month: "Jan", status: "off", label: "Late stocks" },
       { month: "Feb", status: "moderate", label: "Early harvest" },
@@ -67,8 +70,10 @@ export const CROP_SEASONS: CropSeason[] = [
     peakWindow: "October to December (Monsoon Harvest)",
     moistureContent: "High Natural Moisture (84% – 86% water content), bright ruby sheen",
     storageLife: "15 to 25 Days Active Life • Immediate Export Required in Reefer Containers",
-    characteristics: "Brilliant purplish-red color, crisp juicy rings, sweet-pungent aroma. Preferred for rapid table consumption.",
-    bestDestinationLanes: "Short-sea GCC corridors: UAE (Jebel Ali 3 days), Oman (3 days), Qatar (4 days)",
+    characteristics:
+      "Brilliant purplish-red color, crisp juicy rings, sweet-pungent aroma. Preferred for rapid table consumption.",
+    bestDestinationLanes:
+      "Short-sea GCC corridors: UAE (Jebel Ali 3 days), Oman (3 days), Qatar (4 days)",
     months: [
       { month: "Jan", status: "off", label: "Season concludes" },
       { month: "Feb", status: "off", label: "Off-season" },
@@ -94,8 +99,10 @@ export const CROP_SEASONS: CropSeason[] = [
     peakWindow: "January to February",
     moistureContent: "Moderate Moisture (11% – 12.5% TSS Brix)",
     storageLife: "30 to 45 Days Storage Capability",
-    characteristics: "Bridge crop connecting Kharif and Rabi cycles. Deep burgundy hue, intermediate firmness.",
-    bestDestinationLanes: "Middle East (Saudi Arabia, UAE, Kuwait), Southeast Asia (Malaysia, Sri Lanka)",
+    characteristics:
+      "Bridge crop connecting Kharif and Rabi cycles. Deep burgundy hue, intermediate firmness.",
+    bestDestinationLanes:
+      "Middle East (Saudi Arabia, UAE, Kuwait), Southeast Asia (Malaysia, Sri Lanka)",
     months: [
       { month: "Jan", status: "peak", label: "Peak harvest" },
       { month: "Feb", status: "peak", label: "Peak harvest" },
@@ -121,7 +128,8 @@ export const CROP_SEASONS: CropSeason[] = [
     peakWindow: "August to March (Continuous Flushes)",
     moistureContent: "Fresh turgid pods (80% moisture), crisp calyx/stem",
     storageLife: "18 to 21 Days under +8°C to +10°C cold chain reefer transit",
-    characteristics: "Length 7cm to 12cm, uniform bright emerald color, 50,000 to 75,000 SHU Scoville heat rating.",
+    characteristics:
+      "Length 7cm to 12cm, uniform bright emerald color, 50,000 to 75,000 SHU Scoville heat rating.",
     bestDestinationLanes: "UAE, Saudi Arabia, Qatar, Kuwait, Oman, UK air/sea",
     months: [
       { month: "Jan", status: "peak", label: "High winter harvest" },
@@ -148,7 +156,8 @@ export const CROP_SEASONS: CropSeason[] = [
     peakWindow: "October to January (Paddy Harvest) • Year-round Aged Rice Milling",
     moistureContent: "Max 12.0% Moisture (Safe Long-term Silo Storage)",
     storageLife: "24 to 36 Months naturally aged in controlled silos",
-    characteristics: "Raw grain length 8.35mm–8.40mm, elongates up to 22mm upon cooking with 2-AP aroma signature.",
+    characteristics:
+      "Raw grain length 8.35mm–8.40mm, elongates up to 22mm upon cooking with 2-AP aroma signature.",
     bestDestinationLanes: "Global: Saudi Arabia (ZATCA), UAE, Iraq, Iran, UK, USA, EU TRACES",
     months: [
       { month: "Jan", status: "peak", label: "New crop milling" },
@@ -175,7 +184,8 @@ export const CROP_SEASONS: CropSeason[] = [
     peakWindow: "Year-Round Supply (Peak Yield: March to July)",
     moistureContent: "High Water Content (minimum 150ml to 250ml sweet coconut water per nut)",
     storageLife: "45 to 60 Days under ventilated reefer transit (+10°C to +12°C)",
-    characteristics: "Weight 550g to 700g per nut, thick brown fibrous shell, crack-free, fresh white endosperm meat.",
+    characteristics:
+      "Weight 550g to 700g per nut, thick brown fibrous shell, crack-free, fresh white endosperm meat.",
     bestDestinationLanes: "Middle East (UAE, Saudi, Oman), Singapore, Malaysia, UK",
     months: [
       { month: "Jan", status: "moderate", label: "Steady supply" },
@@ -202,7 +212,8 @@ export const CROP_SEASONS: CropSeason[] = [
     peakWindow: "February to April (New Crop Arrivals)",
     moistureContent: "Max 8.0% – 9.0% Moisture (Dry Storage)",
     storageLife: "18 to 24 Months in hermetically sealed multi-wall bags",
-    characteristics: "Purity 99.0% to 99.5%, high volatile essential oil content (2.8% to 3.5%), intense aromatic bouquet.",
+    characteristics:
+      "Purity 99.0% to 99.5%, high volatile essential oil content (2.8% to 3.5%), intense aromatic bouquet.",
     bestDestinationLanes: "USA, UK, Europe, UAE, Egypt, Vietnam, China",
     months: [
       { month: "Jan", status: "moderate", label: "Crop maturing" },
@@ -227,23 +238,23 @@ export function SeasonalCropRadar() {
 
   const getWhatsAppCropUrl = (crop: CropSeason) => {
     const text = `Hello Sheshaan Global Mandi Procurement Desk,\n\nI am inquiring about live arrivals and procurement pricing for:\n• Crop: ${crop.name} (HS ${crop.hsCode})\n• Growing Belts: ${crop.growingBelts.split(",")[0]}\n• Target Sourcing Window: Current Month\n\nPlease share current farm-gate / mandi procurement rates and container stuffing availability.`;
-    return `https://wa.me/918149909546?text=${encodeURIComponent(text)}`;
+    return `https://wa.me/919527600745?text=${encodeURIComponent(text)}`;
   };
 
   return (
-    <div className="rounded-3xl border-2 border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+    <div className="rounded-xl border border-[#E2E5DF] bg-white p-6 sm:p-8">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E5DF] pb-5">
         <div>
-          <span className="inline-block rounded-full bg-[#0057B8]/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#0057B8]">
+          <span className="inline-block rounded border border-[#E2E5DF] bg-[#F7F5EE] px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#987526]">
             Farm-to-Port Supply Intelligence
           </span>
           <h3 className="mt-2 font-display text-2xl font-bold text-slate-900 sm:text-3xl">
             Harvest &amp; Mandi Seasonal Availability Radar
           </h3>
           <p className="mt-1 text-sm text-slate-600">
-            Real-time multi-crop harvest calendars, mandi arrival peaks, and storage durability matrices across
-            Nashik, Punjab, Gujarat, and South Indian agricultural belts.
+            Real-time multi-crop harvest calendars, mandi arrival peaks, and storage durability
+            matrices across Nashik, Punjab, Gujarat, and South Indian agricultural belts.
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -298,8 +309,8 @@ export function SeasonalCropRadar() {
                   isPeak
                     ? "border-emerald-300 bg-emerald-50 text-emerald-950 shadow-xs"
                     : isMod
-                    ? "border-amber-200 bg-amber-50 text-amber-950"
-                    : "border-slate-200 bg-white text-slate-400"
+                      ? "border-amber-200 bg-amber-50 text-amber-950"
+                      : "border-slate-200 bg-white text-slate-400"
                 }`}
               >
                 <span className="font-display text-xs font-extrabold uppercase">{m.month}</span>

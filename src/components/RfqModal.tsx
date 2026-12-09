@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { PRODUCTS_CATALOG } from "@/lib/empirical-products";
 
-const WHATSAPP_NUMBER = "918149909546";
+const WHATSAPP_NUMBER = "919527600745";
 const SALES_EMAIL = "info@sheshaanglobal.com";
 
 interface RfqModalProps {
@@ -18,7 +18,7 @@ export function RfqModal({
   defaultCommodityName = "Fresh Red Onion",
   defaultHsCode = "07031010",
   triggerLabel = "Request Instant B2B Export Quote",
-  triggerClassName = "inline-flex shrink-0 whitespace-nowrap items-center justify-center rounded-full bg-[#FF8A00] px-6 py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-[#e07900] focus:outline-none focus:ring-2 focus:ring-[#FF8A00] focus:ring-offset-2",
+  triggerClassName = "inline-flex shrink-0 whitespace-nowrap items-center justify-center rounded-md bg-[#0B3D29] px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#092E20] focus:outline-none focus:ring-2 focus:ring-[#987526] focus:ring-offset-2",
 }: RfqModalProps) {
   // Strictly false on initial render — NEVER opens automatically on page load or timer
   const [isOpen, setIsOpen] = useState(false);
@@ -71,16 +71,16 @@ export function RfqModal({
             role="dialog"
             aria-modal="true"
             aria-labelledby="rfq-modal-title"
-            className="fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-slate-950/75 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-[#092E20]/80 p-4"
             onClick={() => setIsOpen(false)}
           >
             <div
-              className="relative my-auto max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl"
+              className="relative my-auto max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border border-[#E2E5DF] bg-white shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="bg-[#04152D] px-6 py-5 text-white">
+              <div className="bg-[#0B3D29] px-6 py-5 text-white">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-widest text-[#FF8A00]">
+                  <span className="text-xs font-bold uppercase tracking-widest text-[#e1c17c]">
                     APEDA &amp; FSSAI Verified Export Desk
                   </span>
                   <button
@@ -190,7 +190,7 @@ export function RfqModal({
                     onClick={() => setIsOpen(false)}
                     className="inline-flex flex-1 items-center justify-center rounded-full bg-[#25D366] px-5 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#1da851]"
                   >
-                    Send RFQ via WhatsApp (+91 81499 09546)
+                    Send RFQ via WhatsApp (+91 95276 00745)
                   </a>
                   <a
                     href={`mailto:${SALES_EMAIL}?subject=${encodeURIComponent(

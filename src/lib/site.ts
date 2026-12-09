@@ -1,3 +1,4 @@
+import { company } from "./company";
 import prodFruits from "@/assets/prod-fruits.jpg";
 import prodVeg from "@/assets/prod-vegetables.jpg";
 import prodFreshOnions from "@/assets/prod-fresh-onions.jpg";
@@ -127,15 +128,16 @@ import prodWhiteOnion from "@/assets/prod-white-onion.jpg";
 import prodTea from "@/assets/prod-tea.jpg";
 import prodCoffee from "@/assets/prod-coffee.jpg";
 
+export const BLUE = "#173B28";
+export const ORANGE = "#806023";
+export const NAVY = "#10291D";
 
-export const BLUE = "#0057B8";
-export const ORANGE = "#FF8A00";
-export const NAVY = "#04152D";
-
-export const PHONE = "+91 81499 09546";
-export const PHONE_RAW = "918149909546";
-export const EMAIL = "info@sheshaanglobal.com";
-export const BROCHURE_URL = "/catalogue.pdf";
+export const PHONE = company.phone;
+export const PHONE_RAW = company.phoneRaw;
+export const WHATSAPP_NUMBER = company.whatsappRaw;
+export const WHATSAPP_DISPLAY = company.whatsapp;
+export const EMAIL = company.email;
+export const BROCHURE_URL = company.catalogue;
 
 export function buildWhatsAppUrl(opts?: {
   category?: string;
@@ -144,17 +146,34 @@ export function buildWhatsAppUrl(opts?: {
   country?: string;
   message?: string;
 }) {
-  const lines: string[] = ["Hello Sheshaan Global,"];
-  if (opts?.category) lines.push(`I'm interested in *${opts.category}*.`);
-  else lines.push("I'm interested in your agricultural export products.");
-  if (opts?.message?.trim()) lines.push("", opts.message.trim());
+  const lines: string[] = ["Hello Sheshaan Global Export Desk,"];
+  if (opts?.category) {
+    lines.push(
+      "",
+      `I am inquiring regarding bulk export procurement of *${opts.category}* from India.`,
+    );
+  } else {
+    lines.push("", "I am interested in bulk procurement of Indian agricultural commodities.");
+  }
+  if (opts?.message?.trim()) {
+    lines.push("", opts.message.trim());
+  } else {
+    lines.push(
+      "",
+      "Please share:",
+      "• Available export grades & specifications",
+      "• Current FOB / CIF indicative pricing",
+      "• Packaging options & minimum order quantity (MOQ)",
+      "• Estimated dispatch lead time",
+    );
+  }
   const meta: string[] = [];
   if (opts?.name) meta.push(`Name: ${opts.name}`);
   if (opts?.company) meta.push(`Company: ${opts.company}`);
   if (opts?.country) meta.push(`Country: ${opts.country}`);
   if (meta.length) lines.push("", ...meta);
-  lines.push("", "Please share the latest catalogue and pricing.");
-  return `https://wa.me/${PHONE_RAW}?text=${encodeURIComponent(lines.join("\n"))}`;
+  lines.push("", "Looking forward to your response.");
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
 }
 
 export const WHATSAPP_URL = buildWhatsAppUrl();
@@ -291,56 +310,56 @@ export const ORGANIZATION_JSONLD = {
     {
       "@type": "Corporation",
       "@id": "https://www.sheshaanglobal.com/#organization",
-      "name": "Sheshaan Global",
-      "legalName": "Sheshaan Global",
-      "url": "https://www.sheshaanglobal.com/",
-      "logo": "https://www.sheshaanglobal.com/assets/logo.png",
-      "description":
+      name: "Sheshaan Global",
+      legalName: "Sheshaan Global",
+      url: "https://www.sheshaanglobal.com/",
+      logo: "https://www.sheshaanglobal.com/assets/logo.png",
+      description:
         "APEDA and IEC certified Indian agricultural export enterprise supplying fresh produce, Nashik red onions, Basmati rice, spices, pulses, and agro commodities to 25+ countries worldwide.",
-      "foundingDate": "2022",
-      "founder": {
+      foundingDate: "2022",
+      founder: {
         "@type": "Person",
-        "name": "Sana Zeba Bakshi",
-        "jobTitle": "Chief Executive Officer & Founder",
-        "email": "sanazeba@sheshaanglobal.com",
+        name: "Sana Zeba Bakshi",
+        jobTitle: "Chief Executive Officer & Founder",
+        email: "sanazeba@sheshaanglobal.com",
       },
-      "employee": [
+      employee: [
         {
           "@type": "Person",
-          "name": "Juned Barade",
-          "jobTitle": "Chief Operating Officer — Trade Exhibitions & Logistics",
-          "email": "junedbarade@sheshaanglobal.com",
+          name: "Juned Barade",
+          jobTitle: "Chief Operating Officer — Trade Exhibitions & Logistics",
+          email: "junedbarade@sheshaanglobal.com",
         },
         {
           "@type": "Person",
-          "name": "Saksham Singh",
-          "jobTitle": "Managing Director — Business Development & Sourcing",
-          "email": "sakshamsingh@sheshaanglobal.com",
+          name: "Saksham Singh",
+          jobTitle: "Managing Director — Business Development & Sourcing",
+          email: "sakshamsingh@sheshaanglobal.com",
         },
       ],
-      "address": {
+      address: {
         "@type": "PostalAddress",
-        "streetAddress": "Agricultural Export Trade Desk, Camp",
-        "addressLocality": "Pune",
-        "addressRegion": "Maharashtra",
-        "postalCode": "411001",
-        "addressCountry": "IN",
+        streetAddress: "Agricultural Export Trade Desk, Camp",
+        addressLocality: "Pune",
+        addressRegion: "Maharashtra",
+        postalCode: "411001",
+        addressCountry: "IN",
       },
-      "contactPoint": {
+      contactPoint: {
         "@type": "ContactPoint",
-        "telephone": "+91-8149909546",
-        "contactType": "sales",
-        "email": "info@sheshaanglobal.com",
-        "availableLanguage": ["English", "Hindi", "Arabic"],
+        telephone: "+91-8149909546",
+        contactType: "sales",
+        email: "info@sheshaanglobal.com",
+        availableLanguage: ["English", "Hindi", "Arabic"],
       },
-      "knowsAbout": [
+      knowsAbout: [
         "Agricultural Exports from India",
         "Fresh Onion Exporting (HS 07031010)",
         "APEDA Quality Certification",
         "Reefer Container Cold Chain Logistics",
         "FOB and CIF Incoterms Coordination",
       ],
-      "sameAs": [
+      sameAs: [
         "https://www.linkedin.com/company/sheshaan-global/",
         "https://www.instagram.com/sheshaanglobal/",
         "https://www.facebook.com/sheshaanglobal",
@@ -357,90 +376,41 @@ export const FRESH_ONIONS_PRODUCT_JSONLD = {
   "@context": "https://schema.org/",
   "@type": "Product",
   "@id": "https://www.sheshaanglobal.com/products/fresh-onions-exporter-india/#product",
-  "name": "Indian Fresh Red Onions (Nashik Origin)",
-  "image": [
-    "https://www.sheshaanglobal.com/assets/products/fresh-onions.jpg",
-    "https://www.sheshaanglobal.com/assets/prod-onions.jpg",
-  ],
-  "description":
+  name: "Indian Fresh Red Onions (Nashik Origin)",
+  image: ["https://www.sheshaanglobal.com/assets/products/fresh-red-onion-nashik.jpg"],
+  description:
     "Bulk export quality fresh Nashik red onions. Graded 45mm to 65mm in 25kg red mesh bags. Shipped in 40ft reefer containers under cold-chain management from JNPT port to international destinations.",
-  "sku": "SG-IND-ONION-07031010",
-  "mpn": "07031010",
-  "category": "Agricultural Produce > Vegetables > Onions",
-  "brand": {
+  sku: "SG-IND-ONION-07031010",
+  mpn: "07031010",
+  category: "Agricultural Produce > Vegetables > Onions",
+  brand: {
     "@type": "Brand",
-    "name": "Sheshaan Global",
+    name: "Sheshaan Global",
   },
-  "countryOfOrigin": {
+  countryOfOrigin: {
     "@type": "Country",
-    "name": "India",
+    name: "India",
   },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "bestRating": "5",
-    "worstRating": "1",
-    "ratingCount": "48",
-    "reviewCount": "48",
-  },
-  "review": [
-    {
-      "@type": "Review",
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5",
-      },
-      "author": {
-        "@type": "Organization",
-        "name": "Verified International Food Importers",
-      },
-      "reviewBody":
-        "Consistent export-grade fresh Nashik red onions (HS Code 07031010) with APEDA phytosanitary clearance, cold-chain reefer compliance (+2°C to +4°C), and timely FCL dispatch from JNPT Nhava Sheva.",
-    },
-  ],
-  "offers": {
-    "@type": "AggregateOffer",
-    "url": "https://www.sheshaanglobal.com/products/fresh-onions-exporter-india",
-    "priceCurrency": "USD",
-    "lowPrice": "280.00",
-    "highPrice": "480.00",
-    "offerCount": 4,
-    "priceValidUntil": "2027-12-31",
-    "itemCondition": "https://schema.org/NewCondition",
-    "availability": "https://schema.org/InStock",
-    "seller": {
-      "@type": "Organization",
-      "@id": "https://www.sheshaanglobal.com/#organization",
-      "name": "Sheshaan Global",
-    },
-    "eligibleQuantity": {
-      "@type": "QuantitativeValue",
-      "value": "29",
-      "unitCode": "TNE",
-      "unitText": "Metric Tons (1 x 40ft High Cube Reefer Container)",
-    },
-  },
-  "additionalProperty": [
+  additionalProperty: [
     {
       "@type": "PropertyValue",
-      "name": "HS Code",
-      "value": "07031010",
+      name: "HS Code",
+      value: "07031010",
     },
     {
       "@type": "PropertyValue",
-      "name": "Origin",
-      "value": "Nashik / Maharashtra, India",
+      name: "Origin",
+      value: "Nashik / Maharashtra, India",
     },
     {
       "@type": "PropertyValue",
-      "name": "Calibration Sizes",
-      "value": "45-55 mm, 55-65 mm, 60 mm+",
+      name: "Calibration Sizes",
+      value: "45-55 mm, 55-65 mm, 60 mm+",
     },
     {
       "@type": "PropertyValue",
-      "name": "Standard Packing",
-      "value": "5kg, 10kg, 20kg, 25kg Leno Mesh Bags",
+      name: "Standard Packing",
+      value: "5kg, 10kg, 20kg, 25kg Leno Mesh Bags",
     },
   ],
 };
@@ -449,12 +419,12 @@ export function buildFaqPageSchema(faqs: { question: string; answer: string }[])
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": faqs.map((f) => ({
+    mainEntity: faqs.map((f) => ({
       "@type": "Question",
-      "name": f.question,
-      "acceptedAnswer": {
+      name: f.question,
+      acceptedAnswer: {
         "@type": "Answer",
-        "text": f.answer,
+        text: f.answer,
       },
     })),
   };
@@ -1662,7 +1632,13 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "1006",
     g: "grain",
     tagline: "IR64, PR11, Swarna & Sona Masoori",
-    varieties: ["IR64 Parboiled 5%", "PR11/PR14 Raw", "Swarna 5% Broken", "Sona Masoori", "100% Broken"],
+    varieties: [
+      "IR64 Parboiled 5%",
+      "PR11/PR14 Raw",
+      "Swarna 5% Broken",
+      "Sona Masoori",
+      "100% Broken",
+    ],
     brochure: `${B}/sheshaan-basmati-non-basmati-rice.pdf`,
   },
   {
@@ -1671,7 +1647,13 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "1008",
     g: "grain",
     tagline: "Nutrient-dense ancient grains, sortex cleaned",
-    varieties: ["Pearl Millet (Bajra)", "Finger Millet (Ragi)", "Foxtail Millet", "Kodo Millet", "Barnyard Millet"],
+    varieties: [
+      "Pearl Millet (Bajra)",
+      "Finger Millet (Ragi)",
+      "Foxtail Millet",
+      "Kodo Millet",
+      "Barnyard Millet",
+    ],
     brochure: `${B}/sheshaan-pulses-cereals-seeds.pdf`,
   },
   {
@@ -1716,7 +1698,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "0713",
     g: "pulse",
     tagline: "Light-speckled, dark red & Jammu rajma",
-    varieties: ["Light Speckled Kidney Beans", "Dark Red Kidney Beans", "Jammu Red Rajma", "Chitra Rajma"],
+    varieties: [
+      "Light Speckled Kidney Beans",
+      "Dark Red Kidney Beans",
+      "Jammu Red Rajma",
+      "Chitra Rajma",
+    ],
     brochure: `${B}/sheshaan-pulses-cereals-seeds.pdf`,
   },
   {
@@ -1734,7 +1721,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "0909",
     g: "spice",
     tagline: "Aromatic green & bold machine-cleaned fennel",
-    varieties: ["Green Fennel Europe Quality", "Bold Fennel Seeds", "Sortex Cleaned 99%", "Fennel Powder"],
+    varieties: [
+      "Green Fennel Europe Quality",
+      "Bold Fennel Seeds",
+      "Sortex Cleaned 99%",
+      "Fennel Powder",
+    ],
     brochure: `${B}/sheshaan-spices.pdf`,
   },
   {
@@ -1751,7 +1743,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "1204",
     g: "other",
     tagline: "Brown & golden omega-3 rich flaxseeds",
-    varieties: ["Brown Flaxseed 99.5%", "Golden Flaxseed", "Food Grade Cleaned", "Oil Crushing Grade"],
+    varieties: [
+      "Brown Flaxseed 99.5%",
+      "Golden Flaxseed",
+      "Food Grade Cleaned",
+      "Oil Crushing Grade",
+    ],
   },
   {
     slug: "sunflower-seed",
@@ -1759,7 +1756,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "1206",
     g: "other",
     tagline: "Confectionery striped & black oil-crushing seeds",
-    varieties: ["Striped Confectionery Kernel", "Black Oilseed", "Bakery Grade Hulled", "Crushing Grade"],
+    varieties: [
+      "Striped Confectionery Kernel",
+      "Black Oilseed",
+      "Bakery Grade Hulled",
+      "Crushing Grade",
+    ],
   },
   {
     slug: "safflower-seed",
@@ -1799,7 +1801,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "0712",
     g: "vegetable",
     tagline: "Granules, minced, flakes & fine powder",
-    varieties: ["Garlic Flakes / Cloves", "Garlic Granules (40–80 Mesh)", "Garlic Minced", "Garlic Powder (100 Mesh)"],
+    varieties: [
+      "Garlic Flakes / Cloves",
+      "Garlic Granules (40–80 Mesh)",
+      "Garlic Minced",
+      "Garlic Powder (100 Mesh)",
+    ],
   },
   {
     slug: "mango-pulp-puree",
@@ -1807,7 +1814,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "2007",
     g: "fruit",
     tagline: "Aseptic & canned Alphonso, Kesar & Totapuri puree",
-    varieties: ["Alphonso Mango Pulp (Min 16° Brix)", "Totapuri Mango Puree (Min 14° Brix)", "Kesar Mango Pulp", "Frozen Mango Puree"],
+    varieties: [
+      "Alphonso Mango Pulp (Min 16° Brix)",
+      "Totapuri Mango Puree (Min 14° Brix)",
+      "Kesar Mango Pulp",
+      "Frozen Mango Puree",
+    ],
     brochure: `${B}/sheshaan-fresh-fruits.pdf`,
   },
   {
@@ -1816,7 +1828,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "0709",
     g: "vegetable",
     tagline: "Tender PKM-1 fresh drumstick pods",
-    varieties: ["PKM-1 Fresh Pods", "Tender Green Moringa", "Class I Calibrated", "Air-Freight Packed"],
+    varieties: [
+      "PKM-1 Fresh Pods",
+      "Tender Green Moringa",
+      "Class I Calibrated",
+      "Air-Freight Packed",
+    ],
   },
   {
     slug: "psyllium-husk-isabgol",
@@ -1824,7 +1841,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "1211",
     g: "other",
     tagline: "95%, 98% & 99% purity pharmaceutical & food grade husk",
-    varieties: ["Psyllium Husk 99% Purity", "Psyllium Husk 98%", "Psyllium Husk 95%", "Psyllium Seed & Powder"],
+    varieties: [
+      "Psyllium Husk 99% Purity",
+      "Psyllium Husk 98%",
+      "Psyllium Husk 95%",
+      "Psyllium Seed & Powder",
+    ],
   },
   {
     slug: "organic-agri-commodities",
@@ -1832,7 +1854,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "07-12",
     g: "other",
     tagline: "NPOP & USDA-NOP certified organic spices, grains & pulses",
-    varieties: ["Organic Turmeric", "Organic Basmati Rice", "Organic Cumin", "Organic Pulses & Seeds"],
+    varieties: [
+      "Organic Turmeric",
+      "Organic Basmati Rice",
+      "Organic Cumin",
+      "Organic Pulses & Seeds",
+    ],
   },
   {
     slug: "cloves",
@@ -1849,7 +1876,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "0906",
     g: "spice",
     tagline: "Fragrant Ceylon & Cassia whole sticks and rolls",
-    varieties: ["Cassia Quills 8cm-10cm", "Ceylon Alba / C5 Special", "Split Cinnamon", "Cinnamon Powder"],
+    varieties: [
+      "Cassia Quills 8cm-10cm",
+      "Ceylon Alba / C5 Special",
+      "Split Cinnamon",
+      "Cinnamon Powder",
+    ],
     brochure: `${B}/sheshaan-spices.pdf`,
   },
   {
@@ -1858,7 +1890,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "0909",
     g: "spice",
     tagline: "Whole unbroken 8-arm star anise pods with high aroma",
-    varieties: ["Whole Star Anise 8-Arm", "Autumn Star Anise", "Spring Star Anise", "Star Anise Powder"],
+    varieties: [
+      "Whole Star Anise 8-Arm",
+      "Autumn Star Anise",
+      "Spring Star Anise",
+      "Star Anise Powder",
+    ],
     brochure: `${B}/sheshaan-spices.pdf`,
   },
   {
@@ -1876,7 +1913,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "1209",
     g: "other",
     tagline: "Grade AAA hulled green pumpkin seeds & pepitas",
-    varieties: ["Grade AAA Hulled Pepitas", "Shine Skin Pumpkin Seeds", "GWS (Grow Without Skin)", "Roasted Pumpkin Seeds"],
+    varieties: [
+      "Grade AAA Hulled Pepitas",
+      "Shine Skin Pumpkin Seeds",
+      "GWS (Grow Without Skin)",
+      "Roasted Pumpkin Seeds",
+    ],
   },
   {
     slug: "horse-gram",
@@ -1893,7 +1935,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "0713",
     g: "pulse",
     tagline: "Whole polished green moong & yellow split dal",
-    varieties: ["Moong Whole Shiny", "Moong Dal Washed", "Moong Split Chilka", "Organic Green Moong"],
+    varieties: [
+      "Moong Whole Shiny",
+      "Moong Dal Washed",
+      "Moong Split Chilka",
+      "Organic Green Moong",
+    ],
     brochure: `${B}/sheshaan-pulses-cereals-seeds.pdf`,
   },
   {
@@ -1911,7 +1958,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "07133100",
     g: "pulse",
     tagline: "Sortex cleaned 99.9% dehusked split white urad dal",
-    varieties: ["Urad Dal Washed", "Urad Gota (Whole Dehusked)", "Split Chilka (Skin-on)", "Organic Urad"],
+    varieties: [
+      "Urad Dal Washed",
+      "Urad Gota (Whole Dehusked)",
+      "Split Chilka (Skin-on)",
+      "Organic Urad",
+    ],
     brochure: `${B}/sheshaan-pulses-cereals-seeds.pdf`,
   },
   {
@@ -1929,7 +1981,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "07133190",
     g: "pulse",
     tagline: "Shiny green mung beans for sprouting and wholesale export",
-    varieties: ["Shiny Green Moong", "Bold Summer Moong", "Sprouting Grade (>92% Germination)", "Desi Moong"],
+    varieties: [
+      "Shiny Green Moong",
+      "Bold Summer Moong",
+      "Sprouting Grade (>92% Germination)",
+      "Desi Moong",
+    ],
     brochure: `${B}/sheshaan-pulses-cereals-seeds.pdf`,
   },
   {
@@ -1938,7 +1995,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "07132000",
     g: "pulse",
     tagline: "Sortex cleaned golden split desi chickpeas without polish or skin",
-    varieties: ["Sortex Clean 99.9%", "Extra Bold Chana Dal", "Unpolished Natural", "Milling Grade"],
+    varieties: [
+      "Sortex Clean 99.9%",
+      "Extra Bold Chana Dal",
+      "Unpolished Natural",
+      "Milling Grade",
+    ],
     brochure: `${B}/sheshaan-pulses-cereals-seeds.pdf`,
   },
   {
@@ -1956,7 +2018,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "21039040",
     g: "spice",
     tagline: "Tangy Indian street-food seasoning blend with dry mango & black salt",
-    varieties: ["North Indian Chaat Blend", "Chunky Fruit Chaat", "HORECA Bulk Blend", "Retail Shaker Grade"],
+    varieties: [
+      "North Indian Chaat Blend",
+      "Chunky Fruit Chaat",
+      "HORECA Bulk Blend",
+      "Retail Shaker Grade",
+    ],
     brochure: `${B}/sheshaan-spices.pdf`,
   },
   {
@@ -1965,7 +2032,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "09109929",
     g: "spice",
     tagline: "Authentic steam-sterilized Madras aromatic curry spice powder",
-    varieties: ["Madras Mild", "Madras Hot", "Golden Organic Curry Blend", "Industrial Seasoning Grade"],
+    varieties: [
+      "Madras Mild",
+      "Madras Hot",
+      "Golden Organic Curry Blend",
+      "Industrial Seasoning Grade",
+    ],
     brochure: `${B}/sheshaan-spices.pdf`,
   },
   {
@@ -1974,7 +2046,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "09103030",
     g: "spice",
     tagline: "High-curcumin (3.5%–5.5%) pulverized golden turmeric rhizome",
-    varieties: ["Salem Finger Powder", "Nizamabad Bulb Powder", "Alleppey Grade", "Organic Certified Haldi"],
+    varieties: [
+      "Salem Finger Powder",
+      "Nizamabad Bulb Powder",
+      "Alleppey Grade",
+      "Organic Certified Haldi",
+    ],
     brochure: `${B}/sheshaan-spices.pdf`,
   },
   {
@@ -1983,7 +2060,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "09109990",
     g: "spice",
     tagline: "Natural souring agent ground from unripe green mango slices",
-    varieties: ["Desi Raw Amchur", "Grade A Light Cream", "Ultra-Fine 80 Mesh", "Organic Dried Amchur"],
+    varieties: [
+      "Desi Raw Amchur",
+      "Grade A Light Cream",
+      "Ultra-Fine 80 Mesh",
+      "Organic Dried Amchur",
+    ],
     brochure: `${B}/sheshaan-spices.pdf`,
   },
   {
@@ -1992,7 +2074,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "12089000",
     g: "other",
     tagline: "Cold-milled brown flaxseed powder high in ALA Omega-3 & lignans",
-    varieties: ["Full-Fat Brown Flax Powder", "Golden Flaxseed Meal", "Defatted Protein Meal", "Bakery Grade"],
+    varieties: [
+      "Full-Fat Brown Flax Powder",
+      "Golden Flaxseed Meal",
+      "Defatted Protein Meal",
+      "Bakery Grade",
+    ],
     brochure: `${B}/sheshaan-pulses-cereals-seeds.pdf`,
   },
   {
@@ -2001,7 +2088,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "21033000",
     g: "spice",
     tagline: "Finely ground yellow mustard flour for condiments & sauces",
-    varieties: ["De-oiled Mustard Flour", "Full-Fat Mustard Powder", "Hot Pungency", "Mild Condiment Grade"],
+    varieties: [
+      "De-oiled Mustard Flour",
+      "Full-Fat Mustard Powder",
+      "Hot Pungency",
+      "Mild Condiment Grade",
+    ],
     brochure: `${B}/sheshaan-spices.pdf`,
   },
   {
@@ -2010,7 +2102,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "09109912",
     g: "spice",
     tagline: "Aromatic bittersweet ground fenugreek seed powder (60–80 mesh)",
-    varieties: ["Rajasthan Desi Methi Powder", "Kasuri Methi Seed Ground", "Saponin-Standardized", "Food Grade"],
+    varieties: [
+      "Rajasthan Desi Methi Powder",
+      "Kasuri Methi Seed Ground",
+      "Saponin-Standardized",
+      "Food Grade",
+    ],
     brochure: `${B}/sheshaan-spices.pdf`,
   },
   {
@@ -2019,7 +2116,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "09109990",
     g: "spice",
     tagline: "Traditional roasted 70:30 coriander and cumin spice blend",
-    varieties: ["Traditional 70:30 Blend", "Gujarat Special Roast", "Commercial HORECA Pack", "Steam Sterilized"],
+    varieties: [
+      "Traditional 70:30 Blend",
+      "Gujarat Special Roast",
+      "Commercial HORECA Pack",
+      "Steam Sterilized",
+    ],
     brochure: `${B}/sheshaan-spices.pdf`,
   },
   {
@@ -2028,7 +2130,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "09093200",
     g: "spice",
     tagline: "Pure Sortex cumin seed powder with high volatile oil (2.5%+)",
-    varieties: ["Europe Quality 100% Sortex Base", "Roasted Jeera Powder", "Singapore Quality", "Organic Cumin Powder"],
+    varieties: [
+      "Europe Quality 100% Sortex Base",
+      "Roasted Jeera Powder",
+      "Singapore Quality",
+      "Organic Cumin Powder",
+    ],
     brochure: `${B}/sheshaan-spices.pdf`,
   },
   {
@@ -2037,7 +2144,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "09092200",
     g: "spice",
     tagline: "Bright greenish-gold freshly milled coriander seed powder",
-    varieties: ["Eagle Quality Ground", "Scooter Quality", "Super Green Dhania Powder", "Steam Treated"],
+    varieties: [
+      "Eagle Quality Ground",
+      "Scooter Quality",
+      "Super Green Dhania Powder",
+      "Steam Treated",
+    ],
     brochure: `${B}/sheshaan-spices.pdf`,
   },
   {
@@ -2046,7 +2158,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "09042211",
     g: "spice",
     tagline: "Pure stemless chilli powder calibrated for ASTA color & SHU heat",
-    varieties: ["Teja S17 Extra Hot", "Byadgi High Color Low Heat", "Guntur Sannam", "Kashmiri Mild"],
+    varieties: [
+      "Teja S17 Extra Hot",
+      "Byadgi High Color Low Heat",
+      "Guntur Sannam",
+      "Kashmiri Mild",
+    ],
     brochure: `${B}/sheshaan-spices.pdf`,
   },
   {
@@ -2055,7 +2172,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "08134090",
     g: "fruit",
     tagline: "Sun-dried seedless Indian gooseberry slices rich in natural Vitamin C",
-    varieties: ["Seedless Sukha Amla Slices", "Deseeded Ribbons", "Wild Forest Amla", "Organic Dried Amla"],
+    varieties: [
+      "Seedless Sukha Amla Slices",
+      "Deseeded Ribbons",
+      "Wild Forest Amla",
+      "Organic Dried Amla",
+    ],
     brochure: `${B}/sheshaan-fresh-fruits.pdf`,
   },
   {
@@ -2073,7 +2195,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "10089090",
     g: "grain",
     tagline: "Certified gluten-free nutrient-dense ancient amaranth grains",
-    varieties: ["Sortex Clean 99.8%", "Popping Grade Ramdana", "Organic Amaranth", "Gluten-Free Food Grade"],
+    varieties: [
+      "Sortex Clean 99.8%",
+      "Popping Grade Ramdana",
+      "Organic Amaranth",
+      "Gluten-Free Food Grade",
+    ],
     brochure: `${B}/sheshaan-pulses-cereals-seeds.pdf`,
   },
   {
@@ -2082,7 +2209,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "12099990",
     g: "spice",
     tagline: "High-swelling (30ml/g) jet black edible sweet basil seeds",
-    varieties: ["Sortex Cleaned 99.8%", "Desi Sabja Beverage Grade", "Machine Cleaned 99%", "Falooda Special"],
+    varieties: [
+      "Sortex Cleaned 99.8%",
+      "Desi Sabja Beverage Grade",
+      "Machine Cleaned 99%",
+      "Falooda Special",
+    ],
     brochure: `${B}/sheshaan-spices.pdf`,
   },
   {
@@ -2091,7 +2223,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "10085000",
     g: "grain",
     tagline: "Triple-washed saponin-free white royal quinoa grain",
-    varieties: ["White Royal Quinoa", "Saponin-Free Grade A", "Certified Organic", "Non-GMO Verified"],
+    varieties: [
+      "White Royal Quinoa",
+      "Saponin-Free Grade A",
+      "Certified Organic",
+      "Non-GMO Verified",
+    ],
     brochure: `${B}/sheshaan-pulses-cereals-seeds.pdf`,
   },
   {
@@ -2109,7 +2246,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "12119029",
     g: "spice",
     tagline: "Citral-rich dehydrated lemongrass tea cuts and culinary stalks",
-    varieties: ["Tea Bag Cut (TBC 1–3mm)", "Culinary Cut (5–10mm)", "Whole Dried Stalks", "High-Citral Blend"],
+    varieties: [
+      "Tea Bag Cut (TBC 1–3mm)",
+      "Culinary Cut (5–10mm)",
+      "Whole Dried Stalks",
+      "High-Citral Blend",
+    ],
     brochure: `${B}/sheshaan-spices.pdf`,
   },
   {
@@ -2126,7 +2268,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "12119099",
     g: "other",
     tagline: "Crisp shade-dried green leaves with 10%+ Steviol Glycosides",
-    varieties: ["Grade A Whole Green Leaf", "High Reb-A Selection", "Crushed Herbal Cut", "Organic Stevia"],
+    varieties: [
+      "Grade A Whole Green Leaf",
+      "High Reb-A Selection",
+      "Crushed Herbal Cut",
+      "Organic Stevia",
+    ],
   },
   {
     slug: "dried-tulsi",
@@ -2134,7 +2281,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "12119099",
     g: "spice",
     tagline: "Aromatic eugenol-rich whole and cut holy basil leaves",
-    varieties: ["Rama Tulsi (Green)", "Krishna Tulsi (Purple)", "Vana Tulsi (Forest)", "Organic Tea Cut"],
+    varieties: [
+      "Rama Tulsi (Green)",
+      "Krishna Tulsi (Purple)",
+      "Vana Tulsi (Forest)",
+      "Organic Tea Cut",
+    ],
     brochure: `${B}/sheshaan-spices.pdf`,
   },
   {
@@ -2143,7 +2295,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "12119099",
     g: "other",
     tagline: "Peeled creamy-white tuberous roots with high saponin content",
-    varieties: ["Peeled White Roots 10-20cm", "Yellow Roots", "Shatavari Micronized Powder", "Organic Certified"],
+    varieties: [
+      "Peeled White Roots 10-20cm",
+      "Yellow Roots",
+      "Shatavari Micronized Powder",
+      "Organic Certified",
+    ],
   },
   {
     slug: "neem-leaves",
@@ -2151,7 +2308,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "12119099",
     g: "other",
     tagline: "Shade-dried dark green neem foliage with preserved bitter triterpenes",
-    varieties: ["Whole Dried Leaf", "Kibbled Tea Cut", "Fine Neem Powder (100 Mesh)", "Organic Farm Sourced"],
+    varieties: [
+      "Whole Dried Leaf",
+      "Kibbled Tea Cut",
+      "Fine Neem Powder (100 Mesh)",
+      "Organic Farm Sourced",
+    ],
   },
   {
     slug: "sage-leaves",
@@ -2159,7 +2321,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "12119099",
     g: "spice",
     tagline: "Aromatic whole dried and rubbed velvety sage leaves",
-    varieties: ["Rubbed Sage No. 1", "Whole Dried Leaf", "Culinary Cut (2-4mm)", "Essential Oil Grade"],
+    varieties: [
+      "Rubbed Sage No. 1",
+      "Whole Dried Leaf",
+      "Culinary Cut (2-4mm)",
+      "Essential Oil Grade",
+    ],
     brochure: `${B}/sheshaan-spices.pdf`,
   },
   {
@@ -2168,7 +2335,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "07129090",
     g: "spice",
     tagline: "Vivid emerald-green dehydrated parsley flakes (2–4mm)",
-    varieties: ["Grade A Bright Green Flakes", "Fine Granules", "Parsley Herb Powder", "Curly / Flat Blend"],
+    varieties: [
+      "Grade A Bright Green Flakes",
+      "Fine Granules",
+      "Parsley Herb Powder",
+      "Curly / Flat Blend",
+    ],
     brochure: `${B}/sheshaan-spices.pdf`,
   },
   {
@@ -2186,7 +2358,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "12119099",
     g: "spice",
     tagline: "High-volatile oil piney dried rosemary needle leaves",
-    varieties: ["Whole Needle Select", "Cut Rosemary (2-3mm)", "Ground Rosemary Powder", "High Altitude Crop"],
+    varieties: [
+      "Whole Needle Select",
+      "Cut Rosemary (2-3mm)",
+      "Ground Rosemary Powder",
+      "High Altitude Crop",
+    ],
     brochure: `${B}/sheshaan-spices.pdf`,
   },
   {
@@ -2195,7 +2372,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "12119099",
     g: "spice",
     tagline: "Fresh culinary rosemary sprigs air-freighted under cold chain",
-    varieties: ["Class 1 Fresh Sprigs (10-15cm)", "Bunch Pack", "Clamshell Pack", "Culinary Selection"],
+    varieties: [
+      "Class 1 Fresh Sprigs (10-15cm)",
+      "Bunch Pack",
+      "Clamshell Pack",
+      "Culinary Selection",
+    ],
   },
   {
     slug: "galangal",
@@ -2203,7 +2385,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "09109919",
     g: "spice",
     tagline: "Sharp camphoraceous dried and fresh rhizomes of Alpinia galanga",
-    varieties: ["Dried Slices 3-5mm", "Whole Dried Rhizomes", "Fresh Galangal", "Powdered Galangal"],
+    varieties: [
+      "Dried Slices 3-5mm",
+      "Whole Dried Rhizomes",
+      "Fresh Galangal",
+      "Powdered Galangal",
+    ],
     brochure: `${B}/sheshaan-spices.pdf`,
   },
   {
@@ -2212,7 +2399,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "12119032",
     g: "other",
     tagline: "99% and 98% purity white translucent mucilage fiber husk",
-    varieties: ["99% Super Clean White", "98% Food Grade", "95% Commercial", "Psyllium Husk Powder"],
+    varieties: [
+      "99% Super Clean White",
+      "98% Food Grade",
+      "95% Commercial",
+      "Psyllium Husk Powder",
+    ],
   },
   {
     slug: "ashwagandha",
@@ -2220,7 +2412,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "12119099",
     g: "other",
     tagline: "Starchy brittle Withania somnifera roots with 2.0%+ Withanolides",
-    varieties: ["Grade A Thick Roots (>10mm)", "Medium Nagori Roots", "Micro-pulverized 80 Mesh", "Organic Certified"],
+    varieties: [
+      "Grade A Thick Roots (>10mm)",
+      "Medium Nagori Roots",
+      "Micro-pulverized 80 Mesh",
+      "Organic Certified",
+    ],
   },
   {
     slug: "caraway-seeds",
@@ -2228,7 +2425,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "09096119",
     g: "spice",
     tagline: "Carvone-rich dark brown crescent caraway seeds, Sortex 99.8%",
-    varieties: ["Sortex Cleaned 99.8%", "Machine Cleaned 99%", "Desi Shah Jeera", "Extra Bold Selection"],
+    varieties: [
+      "Sortex Cleaned 99.8%",
+      "Machine Cleaned 99%",
+      "Desi Shah Jeera",
+      "Extra Bold Selection",
+    ],
     brochure: `${B}/sheshaan-spices.pdf`,
   },
   {
@@ -2237,7 +2439,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "09082100",
     g: "spice",
     tagline: "Unbroken golden-amber whole reticulated nutmeg aril blades",
-    varieties: ["Whole Golden Blades", "FAQ Reddish-Yellow Mace", "Fine Ground Mace", "Western Ghats Origin"],
+    varieties: [
+      "Whole Golden Blades",
+      "FAQ Reddish-Yellow Mace",
+      "Fine Ground Mace",
+      "Western Ghats Origin",
+    ],
     brochure: `${B}/sheshaan-spices.pdf`,
   },
   {
@@ -2246,7 +2453,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "09109913",
     g: "spice",
     tagline: "Triple-veined aromatic Indian laurel / tejpatta whole cured leaves",
-    varieties: ["Grade 1 Selected Whole Leaf (10-15cm)", "Standard Cleaned", "Tea Cut Bay Leaves", "Organic Tejpatta"],
+    varieties: [
+      "Grade 1 Selected Whole Leaf (10-15cm)",
+      "Standard Cleaned",
+      "Tea Cut Bay Leaves",
+      "Organic Tejpatta",
+    ],
     brochure: `${B}/sheshaan-spices.pdf`,
   },
   {
@@ -2255,7 +2467,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "07129090",
     g: "spice",
     tagline: "Nagaur-origin intensely fragrant crispy shade-dried green leaves",
-    varieties: ["Grade A Royal Nagaur Kasuri", "Machine Cleaned Export Leaf", "Sortex Cleaned", "Kasuri Methi Flakes"],
+    varieties: [
+      "Grade A Royal Nagaur Kasuri",
+      "Machine Cleaned Export Leaf",
+      "Sortex Cleaned",
+      "Kasuri Methi Flakes",
+    ],
     brochure: `${B}/sheshaan-spices.pdf`,
   },
   {
@@ -2264,7 +2481,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "12075010",
     g: "spice",
     tagline: "Bold uniform creamy-yellow sortex cleaned mustard seeds (2.0–2.5mm)",
-    varieties: ["Sortex Cleaned 99.5%", "Machine Cleaned 99%", "Micro-Cleaned 99.9%", "High Oil Grade"],
+    varieties: [
+      "Sortex Cleaned 99.5%",
+      "Machine Cleaned 99%",
+      "Micro-Cleaned 99.9%",
+      "High Oil Grade",
+    ],
     brochure: `${B}/sheshaan-spices.pdf`,
   },
   {
@@ -2273,7 +2495,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "09081100",
     g: "spice",
     tagline: "Sound unwrinkled whole Myristica fragrans kernels (80/85 count)",
-    varieties: ["ABCD Whole Sound 80/85 Count", "110 Count", "With Shell Nutmeg", "Shelled Kernels"],
+    varieties: [
+      "ABCD Whole Sound 80/85 Count",
+      "110 Count",
+      "With Shell Nutmeg",
+      "Shelled Kernels",
+    ],
     brochure: `${B}/sheshaan-spices.pdf`,
   },
   {
@@ -2282,7 +2509,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "12077090",
     g: "nut",
     tagline: "Hulled flat oval creamy-white magaz kernels for bakery & sweets",
-    varieties: ["Grade AAA Bold White Kernels", "Grade AA Medium", "Confectionery Sortex", "Desi Tarbooz Magaz"],
+    varieties: [
+      "Grade AAA Bold White Kernels",
+      "Grade AA Medium",
+      "Confectionery Sortex",
+      "Desi Tarbooz Magaz",
+    ],
   },
   {
     slug: "celery-seeds",
@@ -2290,7 +2522,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "09109915",
     g: "spice",
     tagline: "High-volatile oil (2.5%+) minute aromatic celery seeds, Sortex 99.5%",
-    varieties: ["Sortex Cleaned 99.5%", "Machine Cleaned 99%", "Distillation Grade", "Punjab Ajmod"],
+    varieties: [
+      "Sortex Cleaned 99.5%",
+      "Machine Cleaned 99%",
+      "Distillation Grade",
+      "Punjab Ajmod",
+    ],
     brochure: `${B}/sheshaan-spices.pdf`,
   },
   {
@@ -2299,7 +2536,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "09109911",
     g: "spice",
     tagline: "Winged oval brown dill seeds rich in carvone and limonene oils",
-    varieties: ["European Grade Sortex 99.8%", "Machine Cleaned 99%", "Desi Suva Seeds", "Oil Distillation Grade"],
+    varieties: [
+      "European Grade Sortex 99.8%",
+      "Machine Cleaned 99%",
+      "Desi Suva Seeds",
+      "Oil Distillation Grade",
+    ],
     brochure: `${B}/sheshaan-spices.pdf`,
   },
   {
@@ -2308,7 +2550,12 @@ const CATALOG_SEEDS: CatalogSeed[] = [
     hs: "12073000",
     g: "other",
     tagline: "High oil content (48%–50%) Gujarat crushing grade castor seeds",
-    varieties: ["High Oil Crushing Grade (49%+)", "FAQ Export Grade", "GCH-7 Hybrid", "Machine Cleaned"],
+    varieties: [
+      "High Oil Crushing Grade (49%+)",
+      "FAQ Export Grade",
+      "GCH-7 Hybrid",
+      "Machine Cleaned",
+    ],
   },
 ];
 
@@ -2328,8 +2575,8 @@ export const CATALOG: Product[] = CATALOG_SEEDS.map((c) => {
     varieties: c.varieties,
     packing: GROUP_PACKING[c.g],
     standards: GROUP_STANDARDS[c.g],
-    brochure: c.brochure ?? BROCHURE_URL,
-    brochureName: `Sheshaan-Global-${c.name.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "")}.pdf`,
+    brochure: BROCHURE_URL,
+    brochureName: "Sheshaan-Global-Product-Catalogue-2026-2027.pdf",
     group: GROUP_LABEL[c.g],
   };
 });
@@ -2343,6 +2590,10 @@ const SITE_SLUG_ALIASES: Record<string, string> = {
   spices: "spices-masalas",
   "grains-pulses": "pulses-lentils",
   "dry-fruits": "dry-fruits-nuts",
+  "kabuli-chickpeas": "chickpeas",
+  "kabuli-chana": "chickpeas",
+  "red-onions": "fresh-onions",
+  turmeric: "turmeric-finger-powder-exporter-india",
   "basmati-rice": "premium-rice",
   "1121-basmati-rice": "premium-rice",
   "1121-basmati-rice-exporter-india": "premium-rice",
@@ -2358,54 +2609,54 @@ const SITE_SLUG_ALIASES: Record<string, string> = {
   "cumin-seeds-jeera-exporter-india": "cumin",
   "durum-wheat": "durum-wheat",
   "non-basmati-rice": "non-basmati-rice",
-  "millets": "millets",
+  millets: "millets",
   "sorghum-jowar": "sorghum-jowar",
   "wheat-flour-atta-maida": "wheat-flour-atta-maida",
   "wheat-flour": "wheat-flour-atta-maida",
-  "atta": "wheat-flour-atta-maida",
-  "maida": "wheat-flour-atta-maida",
-  "semolina": "wheat-flour-atta-maida",
+  atta: "wheat-flour-atta-maida",
+  maida: "wheat-flour-atta-maida",
+  semolina: "wheat-flour-atta-maida",
   "desi-chana": "desi-chana",
-  "chana": "desi-chana",
+  chana: "desi-chana",
   "peas-green-yellow": "peas-green-yellow",
   "green-peas": "peas-green-yellow",
   "yellow-peas": "peas-green-yellow",
   "kidney-beans-rajma": "kidney-beans-rajma",
-  "rajma": "kidney-beans-rajma",
+  rajma: "kidney-beans-rajma",
   "lobia-cowpea": "lobia-cowpea",
-  "cowpea": "lobia-cowpea",
-  "lobia": "lobia-cowpea",
+  cowpea: "lobia-cowpea",
+  lobia: "lobia-cowpea",
   "fennel-seeds": "fennel-seeds",
-  "fennel": "fennel-seeds",
-  "saunf": "fennel-seeds",
+  fennel: "fennel-seeds",
+  saunf: "fennel-seeds",
   "castor-seed": "castor-seed",
-  "castor": "castor-seed",
+  castor: "castor-seed",
   "flaxseed-linseed": "flaxseed-linseed",
-  "flaxseed": "flaxseed-linseed",
-  "linseed": "flaxseed-linseed",
+  flaxseed: "flaxseed-linseed",
+  linseed: "flaxseed-linseed",
   "sunflower-seed": "sunflower-seed",
-  "sunflower": "sunflower-seed",
+  sunflower: "sunflower-seed",
   "safflower-seed": "safflower-seed",
-  "safflower": "safflower-seed",
-  "copra": "copra",
+  safflower: "safflower-seed",
+  copra: "copra",
   "dried-coconut": "copra",
   "niger-seed": "niger-seed",
-  "niger": "niger-seed",
-  "ramtil": "niger-seed",
+  niger: "niger-seed",
+  ramtil: "niger-seed",
   "sesame-seed": "sesame-seed",
-  "sesame": "sesame-seed",
-  "til": "sesame-seed",
+  sesame: "sesame-seed",
+  til: "sesame-seed",
   "dehydrated-garlic": "dehydrated-garlic",
   "mango-pulp-puree": "mango-pulp-puree",
   "mango-pulp": "mango-pulp-puree",
   "mango-puree": "mango-pulp-puree",
   "drumstick-moringa": "drumstick-moringa",
-  "moringa": "drumstick-moringa",
+  moringa: "drumstick-moringa",
   "psyllium-husk-isabgol": "psyllium-husk-isabgol",
   "isabgol-husk": "psyllium-husk",
-  "isabgol": "psyllium-husk",
+  isabgol: "psyllium-husk",
   "organic-agri-commodities": "organic-agri-commodities",
-  "organic": "organic-agri-commodities",
+  organic: "organic-agri-commodities",
   cloves: "cloves",
   laung: "cloves",
   cinnamon: "cinnamon",
@@ -3277,7 +3528,14 @@ export const REGIONS: Region[] = [
     short: "Bangladesh",
     flag: "🇧🇩",
     ports: ["Chittagong Port", "Mongla Port", "Benapole Land Customs"],
-    topProducts: ["fresh-onions", "premium-rice", "wheat", "spices-masalas", "pulses-lentils", "ginger"],
+    topProducts: [
+      "fresh-onions",
+      "premium-rice",
+      "wheat",
+      "spices-masalas",
+      "pulses-lentils",
+      "ginger",
+    ],
     incoterms: ["FOB Kolkata", "CIF Chittagong", "CPT Benapole", "CFR Mongla"],
     transitDays: "5–9 days sea / 2–4 days overland",
     keywords: [
@@ -3447,7 +3705,14 @@ export const REGIONS: Region[] = [
     short: "Canada",
     flag: "🇨🇦",
     ports: ["Vancouver", "Toronto", "Montreal"],
-    topProducts: ["premium-rice", "spices-masalas", "pulses-lentils", "dry-fruits-nuts", "cashew", "turmeric"],
+    topProducts: [
+      "premium-rice",
+      "spices-masalas",
+      "pulses-lentils",
+      "dry-fruits-nuts",
+      "cashew",
+      "turmeric",
+    ],
     incoterms: ["FOB Nhava Sheva", "CIF Vancouver", "CIF Montreal", "DDP Canada"],
     transitDays: "28–40 days to Canada",
     keywords: [
@@ -3574,15 +3839,11 @@ export function getRegionBySlug(slug: string) {
 }
 
 // Generic product-level FAQs (falls back per-product on the product page)
-export function faqsForProduct(
-  name: string,
-  varieties: string[],
-  countries = "25+ countries",
-): { q: string; a: string }[] {
+export function faqsForProduct(name: string, varieties: string[]): { q: string; a: string }[] {
   return [
     {
       q: `Where does Sheshaan Global export ${name} from?`,
-      a: `Our ${name.toLowerCase()} is sourced from origin regions across India, graded, packed and shipped from Nhava Sheva (JNPT) and Mundra ports to ${countries} worldwide.`,
+      a: `Our ${name.toLowerCase()} is sourced from origin regions across India, graded, packed and shipped through the loading port agreed for the order.`,
     },
     {
       q: `How do I plan a ${name} shipment?`,
@@ -3594,7 +3855,7 @@ export function faqsForProduct(
     },
     {
       q: `What certifications and documents come with each ${name} shipment?`,
-      a: `Every ${name.toLowerCase()} consignment ships with Commercial Invoice, Packing List, Certificate of Origin, Phytosanitary Certificate, Fumigation Certificate and Bill of Lading. APEDA, FSSAI and product-specific certifications are on file.`,
+      a: `We confirm the documents applicable to ${name.toLowerCase()} with the buyer, based on the destination and contract.`,
     },
     {
       q: `How do I request pricing for ${name}?`,

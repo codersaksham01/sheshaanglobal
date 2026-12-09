@@ -79,7 +79,6 @@ export const Route = createFileRoute("/export-to/$region")({
             description: r.hero,
             offers: {
               "@type": "Offer",
-              availability: "https://schema.org/InStock",
               url,
               priceSpecification: {
                 "@type": "PriceSpecification",
@@ -131,7 +130,7 @@ export const Route = createFileRoute("/export-to/$region")({
         <Link
           to="/"
           className="mt-6 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white shadow-lg"
-          style={{ background: `linear-gradient(135deg,${BLUE},#003c85)` }}
+          style={{ background: BLUE }}
         >
           Back to home
         </Link>
@@ -156,7 +155,7 @@ function RegionPage() {
       {/* Breadcrumb */}
       <div className="mx-auto max-w-7xl px-6 pt-8">
         <div className="flex items-center gap-2 text-xs text-slate-500">
-          <Link to="/" className="hover:text-[#0057B8]">
+          <Link to="/" className="hover:text-[#173B28]">
             Home
           </Link>
           <ChevronRight className="h-3 w-3" />
@@ -195,7 +194,7 @@ function RegionPage() {
               href={BROCHURE_URL}
               download="Sheshaan-Global-Catalogue.pdf"
               className="inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-105"
-              style={{ background: `linear-gradient(135deg,${ORANGE},#ff6a00)` }}
+              style={{ background: ORANGE }}
             >
               <Download className="h-4 w-4" /> Download Catalogue
             </a>
@@ -365,7 +364,7 @@ function RegionPage() {
             </div>
             <div
               className="mt-6 rounded-2xl p-4 text-xs text-white"
-              style={{ background: `linear-gradient(135deg,${NAVY},#062354)` }}
+              style={{ background: NAVY }}
             >
               Docs per shipment: Commercial Invoice • Packing List • Certificate of Origin •
               Phytosanitary Certificate • Fumigation Certificate • Bill of Lading • Health
@@ -403,7 +402,7 @@ function RegionPage() {
                 key={r.slug}
                 to="/export-to/$region"
                 params={{ region: r.slug }}
-                className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#0057B8] hover:text-[#0057B8]"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#173B28] hover:text-[#173B28]"
               >
                 <span className="text-base leading-none">{r.flag}</span> Export to {r.short}
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -416,7 +415,7 @@ function RegionPage() {
       {/* Footer CTA */}
       <section
         className="py-16 text-white"
-        style={{ background: `linear-gradient(135deg,${NAVY},#062354)` }}
+        style={{ background: NAVY }}
       >
         <div className="mx-auto max-w-5xl px-6 text-center">
           <h2 className="font-display text-3xl font-bold sm:text-4xl">

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Boxes, Package, Tags, Warehouse } from "lucide-react";
-import { BLUE, ORANGE, NAVY } from "@/lib/site";
+import { ArrowRight, Boxes, MessageCircle, Package, Tags, Warehouse } from "lucide-react";
+import { BLUE, ORANGE, NAVY, buildWhatsAppUrl } from "@/lib/site";
 import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
 
 const TITLE = "Export Packaging Options - Bulk and Private Label | Sheshaan Global";
@@ -49,10 +49,7 @@ function PackagingPage() {
   ];
   return (
     <main className="bg-white">
-      <section
-        className="px-6 pb-16 pt-28 text-white"
-        style={{ background: `linear-gradient(135deg,${NAVY},#062a55)` }}
-      >
+      <section className="px-6 pb-16 pt-28 text-white" style={{ background: NAVY }}>
         <div className="mx-auto max-w-7xl">
           <nav aria-label="Breadcrumb" className="mb-6 text-xs text-white/65">
             <Link to="/" className="hover:text-white">
@@ -65,6 +62,28 @@ function PackagingPage() {
             Export packaging for bulk agricultural shipments
           </h1>
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-white/78">{DESC}</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link
+              to="/contact"
+              hash="inquiry"
+              className="inline-flex items-center gap-2 rounded-md px-5 py-3 text-sm font-semibold text-white"
+              style={{ background: "#987526" }}
+            >
+              Discuss Packaging Options <ArrowRight className="h-4 w-4" />
+            </Link>
+            <a
+              href={buildWhatsAppUrl({
+                category: "Export Packaging & Private Labelling",
+                message:
+                  "I would like to discuss bulk packaging formats, bag weights or private-label options for my agricultural import order.",
+              })}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-md border border-white/30 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10"
+            >
+              <MessageCircle className="h-4 w-4" /> WhatsApp Packaging Desk
+            </a>
+          </div>
         </div>
       </section>
       <section className="mx-auto max-w-7xl px-6 py-16">

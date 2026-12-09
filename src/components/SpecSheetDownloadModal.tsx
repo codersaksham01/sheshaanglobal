@@ -18,7 +18,7 @@ interface SpecSheetDownloadModalProps {
   variant?: "primary" | "header" | "outline";
 }
 
-const WHATSAPP_DESK = "918149909546";
+const WHATSAPP_DESK = "919527600745";
 
 export function SpecSheetDownloadModal({
   productName: rawProductName,
@@ -87,23 +87,23 @@ export function SpecSheetDownloadModal({
 
   const buttonClasses =
     variant === "header"
-      ? "inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-xs font-bold text-amber-800 transition hover:bg-amber-500 hover:text-slate-950"
+      ? "inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-md border border-[#987526]/40 bg-[#F7F5EE] px-4 py-2.5 text-xs font-bold text-[#0B3D29] transition hover:bg-[#987526] hover:text-white"
       : variant === "outline"
-        ? "inline-flex shrink-0 whitespace-nowrap items-center justify-center gap-2 rounded-full border-2 border-[#0057B8] bg-white px-6 py-3.5 text-sm font-semibold text-[#0057B8] shadow-sm transition hover:bg-slate-50"
-        : "inline-flex shrink-0 whitespace-nowrap items-center justify-center gap-2 rounded-full bg-[#FF8A00] px-6 py-3.5 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-105";
+        ? "inline-flex shrink-0 whitespace-nowrap items-center justify-center gap-2 rounded-md border border-[#0B3D29] bg-white px-5 py-3 text-sm font-semibold text-[#0B3D29] transition hover:bg-[#F7F5EE]"
+        : "inline-flex shrink-0 whitespace-nowrap items-center justify-center gap-2 rounded-md bg-[#0B3D29] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#092E20]";
 
   const modalContent =
     isOpen && typeof document !== "undefined"
       ? createPortal(
           <div
-            className="fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-slate-950/75 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-[#092E20]/80 p-4"
             role="dialog"
             aria-modal="true"
             aria-labelledby="spec-sheet-modal-title"
             onClick={() => setIsOpen(false)}
           >
             <div
-              className="relative my-auto max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl border border-slate-200 bg-white p-6 text-slate-900 shadow-2xl sm:p-7"
+              className="relative my-auto max-h-[90vh] w-full max-w-md overflow-y-auto rounded-xl border border-[#E2E5DF] bg-white p-6 text-[#202923] shadow-2xl sm:p-7"
               onClick={(e) => e.stopPropagation()}
             >
               <button
@@ -115,8 +115,8 @@ export function SpecSheetDownloadModal({
                 ✕
               </button>
 
-              <div className="inline-flex items-center gap-2 rounded-full bg-amber-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-900">
-                Instant PDF Spec Sheet + 24/7 Speed-to-Lead
+              <div className="inline-flex items-center gap-2 rounded bg-[#F7F5EE] border border-[#E2E5DF] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#987526]">
+                Technical Specification PDF
               </div>
               <h3
                 id="spec-sheet-modal-title"
@@ -144,7 +144,7 @@ export function SpecSheetDownloadModal({
                     value={buyerName}
                     onChange={(e) => setBuyerName(e.target.value)}
                     placeholder="e.g., Ahmed Al-Mansoor — Al Maya Trading LLC"
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0057B8] focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0B3D29] focus:outline-none"
                   />
                 </div>
 
@@ -162,7 +162,7 @@ export function SpecSheetDownloadModal({
                     value={buyerWhatsApp}
                     onChange={(e) => setBuyerWhatsApp(e.target.value)}
                     placeholder="e.g., +971 50 123 4567"
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0057B8] focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0B3D29] focus:outline-none"
                   />
                 </div>
 
@@ -179,7 +179,7 @@ export function SpecSheetDownloadModal({
                     onChange={(e) =>
                       setExecutiveContact(e.target.value as "Saksham Singh" | "Sana Zeba Bakshi")
                     }
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0057B8] focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0B3D29] focus:outline-none"
                   >
                     <option value="Saksham Singh">
                       Saksham Singh (Business Development &amp; Export Desk)

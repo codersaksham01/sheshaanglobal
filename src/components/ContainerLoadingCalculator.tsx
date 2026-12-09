@@ -36,7 +36,8 @@ export const COMMODITY_CATALOG: CommodityOption[] = [
     tempRange: "+2°C to +4°C",
     ventilation: "25 CBM/hr",
     humidity: "65% – 70% RH",
-    notes: "Requires continuous dehumidified airflow to prevent root shoot germination and fungal skin spoilage.",
+    notes:
+      "Requires continuous dehumidified airflow to prevent root shoot germination and fungal skin spoilage.",
     default20Mt: 14,
     default40Mt: 29,
   },
@@ -49,7 +50,8 @@ export const COMMODITY_CATALOG: CommodityOption[] = [
     tempRange: "+8°C to +10°C",
     ventilation: "15 CBM/hr",
     humidity: "85% – 90% RH",
-    notes: "Requires pre-cooled cold chain with corrugated CFB ventilated cartons to maintain stem greenness.",
+    notes:
+      "Requires pre-cooled cold chain with corrugated CFB ventilated cartons to maintain stem greenness.",
     default20Mt: 8,
     default40Mt: 14,
   },
@@ -62,7 +64,8 @@ export const COMMODITY_CATALOG: CommodityOption[] = [
     tempRange: "Ambient Dry Storage",
     ventilation: "Closed (Dry FCL)",
     humidity: "< 60% Ambient RH",
-    notes: "Dry container lined with heavy kraft paper and 4x calcium chloride container desiccants.",
+    notes:
+      "Dry container lined with heavy kraft paper and 4x calcium chloride container desiccants.",
     default20Mt: 26,
     default40Mt: 28,
   },
@@ -75,7 +78,8 @@ export const COMMODITY_CATALOG: CommodityOption[] = [
     tempRange: "+10°C to +12°C",
     ventilation: "20 CBM/hr",
     humidity: "70% – 75% RH",
-    notes: "Packed in 25-nut PP mesh bags (~13-14 kg/bag). Fumigated with Aluminium Phosphide prior to sea transit.",
+    notes:
+      "Packed in 25-nut PP mesh bags (~13-14 kg/bag). Fumigated with Aluminium Phosphide prior to sea transit.",
     default20Mt: 12,
     default40Mt: 26.5,
   },
@@ -88,7 +92,8 @@ export const COMMODITY_CATALOG: CommodityOption[] = [
     tempRange: "Ambient Dry Storage",
     ventilation: "Closed (Moisture Controlled)",
     humidity: "< 55% Ambient RH",
-    notes: "Multi-wall paper bags or PP bags with inner poly liners. Mandatory Phytosanitary and Fumigation docs.",
+    notes:
+      "Multi-wall paper bags or PP bags with inner poly liners. Mandatory Phytosanitary and Fumigation docs.",
     default20Mt: 20,
     default40Mt: 26,
   },
@@ -101,7 +106,8 @@ export const COMMODITY_CATALOG: CommodityOption[] = [
     tempRange: "Ambient Dry Storage",
     ventilation: "Closed (Dry FCL)",
     humidity: "< 65% Ambient RH",
-    notes: "High bulk density commodity. Loaded up to maximum permissible container gross payload limits.",
+    notes:
+      "High bulk density commodity. Loaded up to maximum permissible container gross payload limits.",
     default20Mt: 25,
     default40Mt: 27,
   },
@@ -191,9 +197,7 @@ export function ContainerLoadingCalculator({
     ? activeCommodity.name
     : productName || "Fresh Red Onions (Nashik Origin)";
 
-  const activeHsCode = selectableCommodity
-    ? activeCommodity.hsCode
-    : hsCode || "07031010";
+  const activeHsCode = selectableCommodity ? activeCommodity.hsCode : hsCode || "07031010";
 
   const isFreshReefer = useMemo(() => {
     if (selectableCommodity) return activeCommodity.isReefer;
@@ -272,7 +276,8 @@ export function ContainerLoadingCalculator({
           temp: "Ambient Dry (Standard Non-Reefer)",
           vent: "Closed / Non-ventilated",
           humidity: "< 60% Ambient RH",
-          notes: "Dry container stuffed with kraft lining and desiccants to maintain dry moisture barrier.",
+          notes:
+            "Dry container stuffed with kraft lining and desiccants to maintain dry moisture barrier.",
         };
       }
       return {
@@ -289,14 +294,16 @@ export function ContainerLoadingCalculator({
           temp: "+8°C to +10°C (Pre-cooled)",
           vent: "15 CBM/hr",
           humidity: "85% – 90% RH",
-          notes: "High humidity required to preserve green pedicel turgidity and avoid dehydration.",
+          notes:
+            "High humidity required to preserve green pedicel turgidity and avoid dehydration.",
         };
       }
       return {
         temp: "+2°C to +4°C (Continuous Reefer)",
         vent: "25 CBM/hr (Continuous Flow)",
         humidity: "65% – 70% RH (Dehumidified)",
-        notes: "Air circulation floor vents must remain unobstructed to prevent condensation and black mold.",
+        notes:
+          "Air circulation floor vents must remain unobstructed to prevent condensation and black mold.",
       };
     }
 
@@ -324,7 +331,7 @@ export function ContainerLoadingCalculator({
       "",
       "Please provide FOB Nhava Sheva / CIF pricing and container vessel schedule.",
     ];
-    return `https://wa.me/918149909546?text=${encodeURIComponent(lines.join("\n"))}`;
+    return `https://wa.me/919527600745?text=${encodeURIComponent(lines.join("\n"))}`;
   }, [
     activeName,
     activeHsCode,
@@ -385,27 +392,35 @@ export function ContainerLoadingCalculator({
     <div className="rounded-3xl border-2 border-slate-200 bg-slate-50 p-6 shadow-sm sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-5">
         <div>
-          <span className="inline-block rounded-full bg-[#0057B8]/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#0057B8]">
+          <span className="inline-block rounded bg-[#F7F5EE] border border-[#E2E5DF] px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#987526]">
             Interactive B2B Procurement Utility
           </span>
           <h3 className="mt-2 font-display text-2xl font-bold text-slate-900">
             Container Loading &amp; Packing Spec Calculator
           </h3>
           <p className="mt-1 text-sm text-slate-600">
-            Calculate accurate net metric tons (MT), total bag/carton counts, pallet stuffing configs,
-            and cold-chain reefer telemetry settings.
+            Calculate accurate net metric tons (MT), total bag/carton counts, pallet stuffing
+            configs,{" "}
+            {isFreshReefer
+              ? "and cold-chain reefer telemetry settings."
+              : "and dry cargo moisture protection settings."}
           </p>
         </div>
         <div className="flex items-center gap-2">
           <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-semibold text-emerald-900">
-            HS Code: <span className="font-mono font-bold">{activeHsCode}</span> • CHA &amp; APEDA Verified
+            HS Code: <span className="font-mono font-bold">{activeHsCode}</span> • CHA &amp; APEDA
+            Verified
           </div>
           <button
             onClick={copySpecsToClipboard}
             className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 shadow-sm transition hover:bg-slate-100"
             title="Copy specifications to clipboard"
           >
-            {copied ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4 text-slate-500" />}
+            {copied ? (
+              <Check className="h-4 w-4 text-emerald-600" />
+            ) : (
+              <Copy className="h-4 w-4 text-slate-500" />
+            )}
             <span>{copied ? "Copied" : "Copy Specs"}</span>
           </button>
         </div>
@@ -425,7 +440,7 @@ export function ContainerLoadingCalculator({
                 id="calc-commodity-select"
                 value={selectedCommodityId}
                 onChange={(e) => handleCommodityChange(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-900 focus:border-[#0057B8] focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-900 focus:border-[#0B3D29] focus:outline-none"
               >
                 {COMMODITY_CATALOG.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -447,7 +462,7 @@ export function ContainerLoadingCalculator({
               id="calc-container-type"
               value={containerType}
               onChange={(e) => setContainerType(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-900 focus:border-[#0057B8] focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-900 focus:border-[#0B3D29] focus:outline-none"
             >
               {CONTAINER_TYPE_OPTIONS.map((opt) => (
                 <option key={opt.id} value={opt.id}>
@@ -469,12 +484,14 @@ export function ContainerLoadingCalculator({
                   onClick={() => setStuffingStyle(style.id)}
                   className={`flex flex-col rounded-xl border p-3 text-left transition ${
                     stuffingStyle === style.id
-                      ? "border-[#0057B8] bg-[#0057B8]/5 ring-2 ring-[#0057B8]/20"
+                      ? "border-[#0B3D29] bg-[#0B3D29]/5 ring-2 ring-[#0B3D29]/20"
                       : "border-slate-300 bg-white hover:bg-slate-50"
                   }`}
                 >
                   <div className="flex items-center gap-2">
-                    <Boxes className={`h-4 w-4 ${stuffingStyle === style.id ? "text-[#0057B8]" : "text-slate-400"}`} />
+                    <Boxes
+                      className={`h-4 w-4 ${stuffingStyle === style.id ? "text-[#0B3D29]" : "text-slate-400"}`}
+                    />
                     <span className="text-xs font-bold text-slate-900">{style.name}</span>
                   </div>
                   <span className="mt-1 text-[11px] text-slate-500 leading-snug">{style.desc}</span>
@@ -494,7 +511,7 @@ export function ContainerLoadingCalculator({
               id="calc-bag-weight"
               value={bagWeightKg}
               onChange={(e) => setBagWeightKg(Number(e.target.value))}
-              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-900 focus:border-[#0057B8] focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-900 focus:border-[#0B3D29] focus:outline-none"
             >
               {BAG_WEIGHT_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -515,7 +532,7 @@ export function ContainerLoadingCalculator({
               id="calc-fcl-count"
               value={fclCount}
               onChange={(e) => setFclCount(Number(e.target.value))}
-              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-900 focus:border-[#0057B8] focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-900 focus:border-[#0B3D29] focus:outline-none"
             >
               {[1, 2, 3, 4, 5, 10, 20].map((n) => (
                 <option key={n} value={n}>
@@ -536,7 +553,7 @@ export function ContainerLoadingCalculator({
               id="calc-incoterm"
               value={incoterm}
               onChange={(e) => setIncoterm(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-900 focus:border-[#0057B8] focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-900 focus:border-[#0B3D29] focus:outline-none"
             >
               {INCOTERM_OPTIONS.map((term) => (
                 <option key={term} value={term}>
@@ -559,36 +576,36 @@ export function ContainerLoadingCalculator({
               value={destinationPort}
               onChange={(e) => setDestinationPort(e.target.value)}
               placeholder="e.g., Jebel Ali, Dammam, Rotterdam"
-              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 focus:border-[#0057B8] focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 focus:border-[#0B3D29] focus:outline-none"
             />
           </div>
         </div>
 
         {/* Output Panel */}
-        <div className="flex flex-col justify-between rounded-2xl bg-[#04152D] p-6 text-white lg:col-span-5 shadow-lg">
+        <div className="flex flex-col justify-between rounded-xl bg-[#092E20] p-6 text-white lg:col-span-5">
           <div>
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#FF8A00]">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#e1c17c]">
                 Computed Stuffing Output
               </span>
-              <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold text-emerald-400">
+              <span className="rounded bg-[#987526]/25 px-2.5 py-0.5 text-[10px] font-bold text-[#e1c17c]">
                 {stuffingStyle === "palletized" ? "20 Pallets" : "Floor Loose"}
               </span>
             </div>
 
             <div className="mt-4 grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-white/10 p-3.5 backdrop-blur-sm">
+              <div className="rounded-lg border border-white/15 bg-white/10 p-3.5">
                 <div className="text-[11px] uppercase tracking-wider text-slate-300">
                   Net Metric Tons
                 </div>
                 <div className="mt-1 text-2xl font-extrabold text-white">{totalMetricTons} MT</div>
                 <div className="mt-0.5 text-[11px] text-slate-300">~{totalLbs} lbs payload</div>
               </div>
-              <div className="rounded-xl bg-white/10 p-3.5 backdrop-blur-sm">
+              <div className="rounded-lg border border-white/15 bg-white/10 p-3.5">
                 <div className="text-[11px] uppercase tracking-wider text-slate-300">
                   Total Bag / Box Count
                 </div>
-                <div className="mt-1 text-2xl font-extrabold text-emerald-400">
+                <div className="mt-1 text-2xl font-extrabold text-[#e1c17c]">
                   {totalBags.toLocaleString("en-US")}
                 </div>
                 <div className="mt-0.5 text-[11px] text-slate-300">
@@ -600,7 +617,10 @@ export function ContainerLoadingCalculator({
             {/* Reefer / Cargo Telemetry Settings Box */}
             <div className="mt-4 rounded-xl border border-white/15 bg-white/5 p-3.5 text-xs">
               <div className="flex items-center gap-1.5 font-bold uppercase tracking-wider text-amber-300">
-                <ThermometerSnowflake className="h-3.5 w-3.5" /> Recommended Cold Chain Telemetry
+                <ThermometerSnowflake className="h-3.5 w-3.5" />{" "}
+                {isFreshReefer
+                  ? "Recommended Cold Chain Telemetry"
+                  : "Recommended Dry Cargo & Moisture Control"}
               </div>
               <div className="mt-2.5 grid grid-cols-3 gap-2 text-center">
                 <div className="rounded-lg bg-black/30 p-2">
@@ -613,16 +633,16 @@ export function ContainerLoadingCalculator({
                 </div>
                 <div className="rounded-lg bg-black/30 p-2">
                   <div className="text-[10px] text-slate-400">Target RH</div>
-                  <div className="mt-0.5 font-bold text-white text-[11px]">{telemetry.humidity}</div>
+                  <div className="mt-0.5 font-bold text-white text-[11px]">
+                    {telemetry.humidity}
+                  </div>
                 </div>
               </div>
-              <p className="mt-2 text-[11px] leading-relaxed text-slate-300">
-                {telemetry.notes}
-              </p>
+              <p className="mt-2 text-[11px] leading-relaxed text-slate-300">{telemetry.notes}</p>
             </div>
 
-            <div className="mt-3 flex items-center gap-2 text-[11px] text-slate-400">
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+            <div className="mt-3 flex items-center gap-2 text-[11px] text-slate-300">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#e1c17c] shrink-0" />
               <span>VGM certified at JNPT / Mundra via authorized CHA &amp; carrier lines.</span>
             </div>
           </div>
@@ -632,9 +652,9 @@ export function ContainerLoadingCalculator({
               href={whatsappRfqUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-center text-sm font-bold text-white shadow-md transition hover:bg-emerald-500"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#987526] px-5 py-3 text-center text-sm font-bold text-white transition hover:bg-[#7d601e]"
             >
-              Export Calculation to WhatsApp RFQ (+91 81499 09546)
+              Export Calculation to WhatsApp RFQ (+91 95276 00745)
             </a>
             <a
               href={emailRfqUrl}

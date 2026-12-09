@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
+import { getCatalogueCategory, portfolio } from "@/lib/portfolio";
 import { ALL_PRODUCTS, REGIONS } from "@/lib/site";
-import { CATEGORIES, PRODUCTS_CATALOG } from "@/lib/empirical-products";
+import { getProductBySlugOrLegacy, PRODUCTS_CATALOG } from "@/lib/empirical-products";
+import { MASTER_COMMODITIES } from "@/lib/master-catalog-data";
 import { EXPORT_CORRIDOR_LANES } from "../../data/corridors";
 import { absoluteUrl, SITE_UPDATED, SITE_URL } from "@/lib/seo";
 
@@ -38,7 +40,6 @@ function buildSitemapXml(): string {
     { path: "/contact", changefreq: "yearly", priority: "0.7" },
     { path: "/products", changefreq: "weekly", priority: "0.95" },
     { path: "/more-info", changefreq: "yearly", priority: "0.6" },
-    { path: "/company-policies", changefreq: "yearly", priority: "0.5" },
     { path: "/export-process", changefreq: "monthly", priority: "0.75" },
     { path: "/quality", changefreq: "monthly", priority: "0.7" },
     { path: "/packaging", changefreq: "monthly", priority: "0.7" },
@@ -52,7 +53,7 @@ function buildSitemapXml(): string {
       changefreq: "weekly" as const,
       priority: "0.92",
     })),
-    ...CATEGORIES.map((c) => ({
+    ...portfolio.map((c) => ({
       path: `/products/${c.slug}`,
       changefreq: "weekly" as const,
       priority: "0.9",
@@ -78,10 +79,17 @@ function buildSitemapXml(): string {
       changefreq: "monthly" as const,
       priority: "0.9",
     })),
-    ...ALL_PRODUCTS.map((p) => ({
+    ...ALL_PRODUCTS.filter(
+      (p) => !getCatalogueCategory(p.slug) && !getProductBySlugOrLegacy(p.slug),
+    ).map((p) => ({
       path: `/products/${p.slug}`,
       changefreq: "monthly" as const,
       priority: "0.8",
+    })),
+    ...MASTER_COMMODITIES.filter((m) => !getProductBySlugOrLegacy(m.slug)).map((m) => ({
+      path: `/products/${m.slug}`,
+      changefreq: "weekly" as const,
+      priority: "0.88",
     })),
   ];
 

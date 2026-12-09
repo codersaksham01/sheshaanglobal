@@ -294,7 +294,7 @@ function CategoryProductRegionExportPage() {
                   slug: empirical?.slug ?? product.slug,
                   region: other.slug,
                 }}
-                className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-800 hover:border-[#0057B8] hover:text-[#0057B8]"
+                className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-800 hover:border-[#173B28] hover:text-[#173B28]"
               >
                 {other.flag} Export to {other.shortName}
               </Link>

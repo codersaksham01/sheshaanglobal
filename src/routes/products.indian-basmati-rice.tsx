@@ -43,52 +43,6 @@ const PRODUCT_JSONLD = {
   "category": "Agricultural Produce > Grains > Basmati Rice",
   "brand": { "@type": "Brand", "name": "Sheshaan Global" },
   "countryOfOrigin": { "@type": "Country", "name": "India" },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "5.0",
-    "bestRating": "5",
-    "worstRating": "1",
-    "ratingCount": "54",
-    "reviewCount": "54",
-  },
-  "review": [
-    {
-      "@type": "Review",
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5",
-      },
-      "author": {
-        "@type": "Organization",
-        "name": "Verified Global Grain Distributors",
-      },
-      "reviewBody":
-        "Extra-long 1121 Steam and Golden Sella Basmati rice with exceptional elongation, authentic aroma, Sortex cleaning, and fumigated 20ft FCL delivery via Mundra Port.",
-    },
-  ],
-  "offers": {
-    "@type": "AggregateOffer",
-    "url": CANONICAL_URL,
-    "priceCurrency": "USD",
-    "lowPrice": "880.00",
-    "highPrice": "1420.00",
-    "offerCount": 4,
-    "priceValidUntil": "2027-12-31",
-    "itemCondition": "https://schema.org/NewCondition",
-    "availability": "https://schema.org/InStock",
-    "seller": {
-      "@type": "Organization",
-      "@id": "https://www.sheshaanglobal.com/#organization",
-      "name": "Sheshaan Global",
-    },
-    "eligibleQuantity": {
-      "@type": "QuantitativeValue",
-      "value": "25",
-      "unitCode": "TNE",
-      "unitText": "Metric Tons (1 x 20ft Heavy FCL)",
-    },
-  },
   "additionalProperty": [
     { "@type": "PropertyValue", name: "HS Code", value: "10063020" },
     { "@type": "PropertyValue", name: "Origin", value: "Haryana / Punjab / Uttar Pradesh, India" },
@@ -178,7 +132,7 @@ function BasmatiRicePage() {
         </div>
       </nav>
 
-      <header className="bg-gradient-to-br from-[#04152D] via-[#211a0d] to-[#0057B8] text-white py-16 px-4 sm:px-6 lg:px-8">
+      <header className="bg-gradient-to-br from-[#10291D] via-[#211a0d] to-[#173B28] text-white py-16 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-amber-400">
             <ShieldCheck className="h-4 w-4" />
@@ -187,6 +141,9 @@ function BasmatiRicePage() {
           <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl max-w-4xl leading-tight">
             Indian Basmati Rice Exporter: 1121, 1509, Sugandha &amp; Parboiled Sella
           </h1>
+          <Link to="/contact" search={{ product: "Indian Basmati rice" }} hash="inquiry" className="sg-button sg-button-on-dark mt-5">
+            Request a Quote <ArrowRight size={17} />
+          </Link>
           <p className="mt-6 text-lg text-slate-200 max-w-3xl leading-relaxed">
             <strong>Sheshaan Global is a trusted Indian exporter of premium aged Basmati rice</strong>, supplying 1121 Steam, Golden Sella, Creamy Sella, and 1509 varieties to wholesale food importers across Saudi Arabia, UAE, Iraq, UK, and North America.
           </p>
@@ -211,7 +168,7 @@ function BasmatiRicePage() {
             <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
               Commercial Basmati Rice Export Parameters
             </h2>
-            <p className="mt-3 text-base text-slate-700 leading-relaxed bg-blue-50/80 border-l-4 border-[#0057B8] p-4 rounded-r-lg">
+            <p className="mt-3 text-base text-slate-700 leading-relaxed bg-blue-50/80 border-l-4 border-[#173B28] p-4 rounded-r-lg">
               <strong>Export Logistics Summary:</strong> Basmati rice is loaded into 20ft dry containers carrying 25 to 26 Metric Tons in 25kg or 50kg BOPP bags, dispatched through Mundra Port and JNPT Nhava Sheva with comprehensive SGS pre-shipment quality and weight inspection.
             </p>
           </div>

@@ -781,7 +781,7 @@ function MoreInfoPage() {
             </p>
             <div
               className="rounded-xl p-4 text-white shadow-sm"
-              style={{ background: `linear-gradient(135deg,${NAVY},#062a55)` }}
+              style={{ background: NAVY }}
             >
               <div className="text-xs font-semibold uppercase tracking-wider text-white/70">
                 Formula for Fastest Response:
@@ -1192,7 +1192,7 @@ function MoreInfoPage() {
               <div className="flex items-start gap-3">
                 <div
                   className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white"
-                  style={{ background: `linear-gradient(135deg,${BLUE},#003c85)` }}
+                  style={{ background: BLUE }}
                 >
                   <MapPin className="h-5 w-5" />
                 </div>
@@ -1398,7 +1398,7 @@ function MoreInfoPage() {
             <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
               <div
                 className="px-5 py-3.5 text-white"
-                style={{ background: `linear-gradient(135deg,${NAVY},#062a55)` }}
+                style={{ background: NAVY }}
               >
                 <div className="font-display text-sm font-bold">SHESHAAN GLOBAL</div>
                 <div className="text-xs text-amber-300">Agricultural Commodity Exporter</div>
@@ -1478,7 +1478,7 @@ function MoreInfoPage() {
             {/* Founder Commitment Box */}
             <div
               className="relative overflow-hidden rounded-2xl p-6 text-white shadow-lg"
-              style={{ background: `linear-gradient(135deg,${NAVY},#062a55)` }}
+              style={{ background: NAVY }}
             >
               <div
                 className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full opacity-20 blur-2xl"
@@ -1507,7 +1507,7 @@ function MoreInfoPage() {
                   </div>
                   <div
                     className="flex h-10 w-10 items-center justify-center rounded-full text-xs font-bold text-white shadow-md"
-                    style={{ background: `linear-gradient(135deg,${ORANGE},#ff6a00)` }}
+                    style={{ background: ORANGE }}
                   >
                     SG
                   </div>
@@ -1552,7 +1552,7 @@ function MoreInfoPage() {
       {/* Hero Section */}
       <section
         className="relative overflow-hidden pb-16 pt-28"
-        style={{ background: `linear-gradient(135deg,${NAVY},#062a55)` }}
+        style={{ background: NAVY }}
       >
         <div
           className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full opacity-25 blur-3xl"
@@ -1649,7 +1649,7 @@ function MoreInfoPage() {
               <div className="flex items-center justify-between">
                 <div
                   className="flex h-11 w-11 items-center justify-center rounded-xl text-white shadow-sm"
-                  style={{ background: `linear-gradient(135deg,${BLUE},#003c85)` }}
+                  style={{ background: BLUE }}
                 >
                   <t.Icon className="h-5 w-5" />
                 </div>
@@ -1796,7 +1796,7 @@ function MoreInfoPage() {
                   <div className="flex items-center gap-3">
                     <span
                       className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-bold text-white shadow-sm"
-                      style={{ background: `linear-gradient(135deg,${NAVY},#062a55)` }}
+                      style={{ background: NAVY }}
                     >
                       {sec.num < 10 ? `0${sec.num}` : sec.num}
                     </span>
@@ -1829,13 +1829,13 @@ function MoreInfoPage() {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6, ease }}
           className="mt-14 overflow-hidden rounded-2xl border border-transparent p-8 text-white shadow-[0_16px_44px_rgba(4,21,45,0.22)]"
-          style={{ background: `linear-gradient(135deg,${NAVY},#062a55)` }}
+          style={{ background: NAVY }}
         >
           <div className="flex flex-wrap items-center justify-between gap-6">
             <div className="max-w-2xl">
               <div
                 className="flex h-12 w-12 items-center justify-center rounded-xl shadow-md"
-                style={{ background: `linear-gradient(135deg,${ORANGE},#ff6a00)` }}
+                style={{ background: ORANGE }}
               >
                 <ShieldCheck className="h-6 w-6 text-white" />
               </div>
@@ -1850,7 +1850,7 @@ function MoreInfoPage() {
             <Link
               to="/company-policies"
               className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-105"
-              style={{ background: `linear-gradient(135deg,${ORANGE},#ff6a00)` }}
+              style={{ background: ORANGE }}
             >
               Open Company & Policies <ArrowRight className="h-4 w-4" />
             </Link>
@@ -1883,7 +1883,7 @@ function MoreInfoPage() {
           <Link
             to="/contact"
             className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white shadow-md transition-transform hover:scale-105"
-            style={{ background: `linear-gradient(135deg,${BLUE},#003c85)` }}
+            style={{ background: BLUE }}
           >
             Send an RFQ inquiry <ArrowRight className="h-4 w-4" />
           </Link>

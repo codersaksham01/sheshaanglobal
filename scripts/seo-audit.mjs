@@ -24,37 +24,41 @@ for (const file of routeFiles) {
   const source = readFileSync(file, "utf8");
   const rel = relative(root, file);
   if (!source.includes("createFileRoute")) continue;
-  if (rel.includes("README")) continue;
+  if (rel.includes("README") || rel.includes("sitemap")) continue;
 
-  if (
-    !source.includes('rel: "canonical"') &&
-    !source.includes("rel: 'canonical'") &&
-    !rel.includes("sitemap")
-  ) {
+  const hasCanonical = source.includes('rel: "canonical"') || source.includes("rel: 'canonical'");
+  if (!hasCanonical) {
     issues.push(`${rel}: missing canonical link`);
   }
-  if (
-    !source.includes('name: "description"') &&
-    !source.includes("name: 'description'") &&
-    !rel.includes("sitemap")
-  ) {
+
+  const hasDescription =
+    source.includes('name: "description"') || source.includes("name: 'description'");
+  if (!hasDescription) {
     issues.push(`${rel}: missing meta description`);
   }
-  if (!source.includes("{ title:") && !source.includes("const TITLE") && !rel.includes("sitemap")) {
+
+  const hasTitle =
+    /\{\s*title\b/.test(source) ||
+    /const\s+(?:TITLE|title)\s*=/.test(source) ||
+    source.includes("seoTitle");
+  if (!hasTitle) {
     issues.push(`${rel}: missing title metadata`);
   }
 
-  const titleMatch = source.match(/const TITLE = ["`]([^"`]+)["`]/);
+  const titleMatch = source.match(/const\s+(?:TITLE|title)\s*=\s*["`]([^"`]+)["`]/);
   if (titleMatch) {
-    const previous = titles.get(titleMatch[1]);
+    const key = titleMatch[1].trim().toLowerCase();
+    const previous = titles.get(key);
     if (previous) issues.push(`${rel}: duplicate title also in ${previous}`);
-    titles.set(titleMatch[1], rel);
+    titles.set(key, rel);
   }
-  const descMatch = source.match(/const DESC =\s*["`]([^"`]+)["`]/);
+
+  const descMatch = source.match(/const\s+(?:DESC|DESCRIPTION|description|desc)\s*=\s*["`]([^"`]+)["`]/);
   if (descMatch) {
-    const previous = descriptions.get(descMatch[1]);
+    const key = descMatch[1].trim().toLowerCase();
+    const previous = descriptions.get(key);
     if (previous) issues.push(`${rel}: duplicate description also in ${previous}`);
-    descriptions.set(descMatch[1], rel);
+    descriptions.set(key, rel);
   }
 
   for (const jsonld of source.matchAll(/JSON\.stringify\((\{[\s\S]*?\})\)/g)) {
@@ -67,6 +71,11 @@ for (const file of routeFiles) {
 const robots = readFileSync(join(root, "public", "robots.txt"), "utf8");
 if (!robots.includes("Sitemap:")) issues.push("public/robots.txt: missing Sitemap directive");
 if (/Disallow:\s*\/\s*$/m.test(robots)) issues.push("public/robots.txt: blocks the full site");
+
+const sitemapTs = readFileSync(join(root, "src", "routes", "sitemap[.]xml.ts"), "utf8");
+if (sitemapTs.includes('"/company-policies"')) {
+  issues.push("src/routes/sitemap[.]xml.ts: includes noindex route /company-policies");
+}
 
 if (issues.length) {
   console.error("SEO audit found issues:");

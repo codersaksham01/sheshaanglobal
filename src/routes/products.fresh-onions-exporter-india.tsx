@@ -158,15 +158,18 @@ function FreshOnionsProductPage() {
       </nav>
 
       {/* Hero Header */}
-      <header className="relative bg-gradient-to-br from-[#04152D] via-[#07244C] to-[#0057B8] text-white py-16 px-4 sm:px-6 lg:px-8">
+      <header className="relative bg-gradient-to-br from-[#10291D] via-[#07244C] to-[#173B28] text-white py-16 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-orange-400/30 bg-orange-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#FF8A00]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-orange-400/30 bg-orange-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#806023]">
             <ShieldCheck className="h-4 w-4" />
             APEDA RCMC & NPPO Phytosanitary Certified
           </div>
           <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl max-w-4xl leading-tight">
             APEDA-Certified Fresh Onion Exporter in India: Premium Nashik Red & Garwa Onions
           </h1>
+          <Link to="/contact" search={{ product: "Fresh Nashik red onions" }} hash="inquiry" className="sg-button sg-button-on-dark mt-5">
+            Request a Quote <ArrowRight size={17} />
+          </Link>
 
           {/* GEO Declarative Definition Paragraph */}
           <p className="mt-6 text-lg sm:text-xl text-slate-200 max-w-3xl leading-relaxed">
@@ -181,7 +184,7 @@ function FreshOnionsProductPage() {
               className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#25D366]/20 transition hover:bg-[#1fae53]"
             >
               <Phone className="h-4 w-4" />
-              Request Instant Quote via WhatsApp (+91 81499 09546)
+              Request Instant Quote via WhatsApp (+91 95276 00745)
             </a>
             <a
               href="#procurement-specifications"
@@ -223,7 +226,7 @@ function FreshOnionsProductPage() {
               Commercial Export Specifications & Cold-Chain Parameters
             </h2>
             {/* GEO Direct Answer Paragraph */}
-            <p className="mt-3 text-base text-slate-700 leading-relaxed bg-blue-50/80 border-l-4 border-[#0057B8] p-4 rounded-r-lg">
+            <p className="mt-3 text-base text-slate-700 leading-relaxed bg-blue-50/80 border-l-4 border-[#173B28] p-4 rounded-r-lg">
               <strong>Direct Procurement Overview:</strong> A standard 40ft High Cube reefer container holds 28 to 29 Metric Tons of fresh onions packed in 25kg red leno mesh bags under an automated temperature setting of +2°C to +4°C, 65–70% relative humidity, and 25–30 CBM/hr continuous fresh air exchange. Shipments depart directly from JNPT (Nhava Sheva) and Mundra Port with rapid 3–4 day transit to Jebel Ali and 21–24 days to Felixstowe/Rotterdam.
             </p>
           </div>
@@ -332,7 +335,7 @@ function FreshOnionsProductPage() {
         {/* Section: Agricultural Context & E-E-A-T Sourcing Cycles */}
         <section className="rounded-3xl border border-slate-200 bg-white p-8 sm:p-10 shadow-sm">
           <div className="max-w-3xl">
-            <div className="text-xs font-bold uppercase tracking-widest text-[#FF8A00]">
+            <div className="text-xs font-bold uppercase tracking-widest text-[#806023]">
               Agronomic Science &amp; Seasonal Quality Control
             </div>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
@@ -406,7 +409,7 @@ function FreshOnionsProductPage() {
         {/* Section: Packhouse Workflow & Quality Assurance */}
         <section className="space-y-6">
           <div className="max-w-3xl">
-            <div className="text-xs font-bold uppercase tracking-widest text-[#0057B8]">
+            <div className="text-xs font-bold uppercase tracking-widest text-[#173B28]">
               Standard Operating Procedure
             </div>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
@@ -446,7 +449,7 @@ function FreshOnionsProductPage() {
               },
             ].map((s) => (
               <div key={s.step} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                <span className="font-mono text-2xl font-extrabold text-[#0057B8]">{s.step}</span>
+                <span className="font-mono text-2xl font-extrabold text-[#173B28]">{s.step}</span>
                 <h4 className="mt-2 text-sm font-bold text-slate-900">{s.title}</h4>
                 <p className="mt-2 text-xs text-slate-600 leading-relaxed">{s.desc}</p>
               </div>
@@ -455,9 +458,9 @@ function FreshOnionsProductPage() {
         </section>
 
         {/* Section: Trade Corridors Matrix */}
-        <section className="rounded-3xl bg-[#04152D] text-white p-8 sm:p-10">
+        <section className="rounded-3xl bg-[#10291D] text-white p-8 sm:p-10">
           <div className="max-w-3xl">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#FF8A00]">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#806023]">
               Global Destination Corridors
             </span>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
@@ -501,7 +504,7 @@ function FreshOnionsProductPage() {
             ].map((c) => (
               <div key={c.lane} className="rounded-2xl border border-white/10 bg-white/5 p-5 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between text-xs text-[#FF8A00] font-bold">
+                  <div className="flex items-center justify-between text-xs text-[#806023] font-bold">
                     <span>{c.transit}</span>
                     <span>{c.freq}</span>
                   </div>
@@ -520,9 +523,9 @@ function FreshOnionsProductPage() {
         </section>
 
         {/* Section: Interactive RFQ Builder */}
-        <section className="rounded-3xl border-2 border-[#0057B8]/20 bg-gradient-to-br from-white to-blue-50/50 p-8 sm:p-10 shadow-md">
+        <section className="rounded-3xl border-2 border-[#173B28]/20 bg-gradient-to-br from-white to-blue-50/50 p-8 sm:p-10 shadow-md">
           <div className="max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#0057B8]">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#173B28]">
               Commercial Trade Desk
             </span>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
@@ -630,7 +633,7 @@ function FreshOnionsProductPage() {
         {/* Section: Frequently Asked Questions (FAQ) */}
         <section className="space-y-6">
           <div className="max-w-3xl">
-            <div className="text-xs font-bold uppercase tracking-widest text-[#FF8A00]">
+            <div className="text-xs font-bold uppercase tracking-widest text-[#806023]">
               Institutional FAQ
             </div>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">

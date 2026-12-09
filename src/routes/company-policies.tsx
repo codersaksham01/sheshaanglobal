@@ -7,7 +7,7 @@ import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
 
 const TITLE = "About, Quality Control, Sample & Privacy Policy | Sheshaan Global";
 const DESC =
-  "Detailed company profile, quality control process, sample policy and privacy policy of Sheshaan Global, an Indian agricultural exporter shipping to 25+ countries.";
+  "Detailed company profile, quality control process, sample policy and privacy policy of Sheshaan Global, an Indian agricultural commodities merchant exporter.";
 
 export const Route = createFileRoute("/company-policies")({
   head: () => ({
@@ -38,7 +38,7 @@ const SECTIONS = [
     Icon: Building2,
     title: "About Us",
     body: [
-      "Sheshaan Global is an India-based agricultural export house supplying fresh produce, grains, pulses, spices and coconut products to buyers across the Middle East, Europe, the United Kingdom, the United States and Asia.",
+      "Sheshaan Global is an India-based agricultural export house supplying fresh produce, grains, pulses, spices and coconut products to international buyers.",
       "Our current focus categories are onions and fresh green chillies, followed by basmati and non-basmati rice and coconut products. Alongside these, we handle a wide catalogue of more than 40 commodities with verified HS codes.",
       "We are a GST-registered exporter holding an Importer-Exporter Code (IEC), with APEDA and Coconut Development Board registrations, and we support Spices Board compliant documentation.",
       "We work directly with farmer networks and vetted packhouses in Maharashtra, Gujarat and Tamil Nadu, which lets us keep pricing competitive while retaining control over grading, packing and dispatch timelines.",
@@ -71,6 +71,16 @@ const SECTIONS = [
     ],
   },
   {
+    id: "terms-of-use",
+    Icon: Building2,
+    title: "Terms of Use",
+    body: [
+      "Use the website and catalogue to review products and prepare a trade inquiry. Product examples and specifications are reference information. Confirm the applicable grade, packaging and destination requirements with the export desk.",
+      "Submitting an inquiry starts a quotation review. Product availability, pricing, payment terms, delivery and documents are confirmed for the proposed order in the commercial offer and order confirmation.",
+      `Questions about product information or a quotation can be sent to ${EMAIL}.`,
+    ],
+  },
+  {
     id: "privacy-policy",
     Icon: Lock,
     title: "Privacy Policy",
@@ -88,10 +98,7 @@ const SECTIONS = [
 function CompanyPoliciesPage() {
   return (
     <main className="bg-white">
-      <section
-        className="relative overflow-hidden pb-14 pt-28"
-        style={{ background: `linear-gradient(135deg,${NAVY},#062a55)` }}
-      >
+      <section className="relative overflow-hidden pb-14 pt-28" style={{ background: NAVY }}>
         <div
           className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full opacity-25 blur-3xl"
           style={{ background: ORANGE }}
@@ -108,18 +115,9 @@ function CompanyPoliciesPage() {
             <span className="px-2">/</span>
             <span className="text-white/90">Company & Policies</span>
           </nav>
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease }}
-          >
-            <img
-              src={logo}
-              alt="Sheshaan Global logo"
-              className="h-16 w-16 object-contain sg-float"
-            />
-            <h1 className="mt-5 max-w-3xl font-display text-4xl font-bold leading-tight text-white md:text-5xl">
-              Company, Quality & <span style={{ color: ORANGE }}>Policies</span>
+          <div>
+            <h1 className="max-w-3xl font-display text-4xl font-bold leading-tight text-white md:text-5xl">
+              Company, Quality &amp; Policies
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/75">
               About Sheshaan Global, our quality control process, sample policy and privacy policy.
@@ -135,25 +133,21 @@ function CompanyPoliciesPage() {
                 </a>
               ))}
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       <section className="mx-auto max-w-4xl px-6 py-16">
         <div className="space-y-12">
-          {SECTIONS.map((s, i) => (
-            <motion.article
+          {SECTIONS.map((s) => (
+            <article
               key={s.id}
               id={s.id}
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, delay: Math.min(i, 3) * 0.05, ease }}
               className="rounded-2xl border border-slate-200 bg-white p-8 shadow-[0_6px_30px_rgba(4,21,45,0.06)]"
             >
               <div
                 className="flex h-12 w-12 items-center justify-center rounded-xl text-white"
-                style={{ background: `linear-gradient(135deg,${BLUE},#003c85)` }}
+                style={{ background: BLUE }}
               >
                 <s.Icon className="h-5 w-5" />
               </div>
@@ -184,7 +178,7 @@ function CompanyPoliciesPage() {
                   ))}
                 </ol>
               )}
-            </motion.article>
+            </article>
           ))}
         </div>
 
@@ -205,7 +199,7 @@ function CompanyPoliciesPage() {
             <Link
               to="/contact"
               className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-105"
-              style={{ background: `linear-gradient(135deg,${BLUE},#003c85)` }}
+              style={{ background: BLUE }}
             >
               Contact us
             </Link>

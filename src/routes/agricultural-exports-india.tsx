@@ -26,13 +26,13 @@ import { SITE_NAME, SITE_URL } from "@/lib/seo";
 const CANONICAL_URL = `${SITE_URL}/agricultural-exports-india`;
 const TITLE = "Agriculture Exporter in India | APEDA Certified Agro Commodities — Sheshaan Global";
 const DESCRIPTION =
-  "APEDA & IEC certified agricultural produce exporter in India. Bulk supplier of fresh Nashik red onions, Basmati rice, green chillies, Pollachi coconuts, whole spices & pulses. FCL shipping via JNPT & Mundra to 25+ countries worldwide.";
+  "Indian agricultural commodities merchant exporter supplying bulk rice, pulses, spices, onions, green chillies and coconuts to international buyers.";
 
 const PILLAR_FAQS = [
   {
     question: "What makes Sheshaan Global a leading agricultural exporter in India?",
     answer:
-      "Sheshaan Global is an APEDA, FSSAI, and Coconut Development Board (CDB) certified export enterprise based in Maharashtra, India. We manage direct farm-cluster sourcing in Nashik, Gujarat, Punjab, and Tamil Nadu, operating institutional packhouses, pre-cooling cold chains, and FCL reefer shipping directly through JNPT Nhava Sheva and Mundra ports to 25+ countries.",
+      "Sheshaan Global is an agricultural merchant exporter based in Maharashtra, India. We source through producer and processing partners and coordinate packing, documentation and dispatch for agreed export orders.",
   },
   {
     question: "Which agricultural commodities does Sheshaan Global export?",
@@ -108,9 +108,9 @@ function AgriculturalExportsIndiaPage() {
       </nav>
 
       {/* Hero Header */}
-      <header className="bg-gradient-to-br from-[#04152D] via-[#072552] to-[#0057B8] text-white py-20 px-4 sm:px-6 lg:px-8">
+      <header className="bg-gradient-to-br from-[#10291D] via-[#072552] to-[#173B28] text-white py-20 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-orange-400/30 bg-orange-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#FF8A00]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-orange-400/30 bg-orange-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#806023]">
             <ShieldCheck className="h-4 w-4" />
             National APEDA • DGFT IEC • FSSAI Central License
           </div>
@@ -120,7 +120,7 @@ function AgriculturalExportsIndiaPage() {
 
           {/* GEO Declarative Definition */}
           <p className="mt-6 text-lg sm:text-xl text-slate-200 max-w-3xl leading-relaxed">
-            <strong>Sheshaan Global is a premier APEDA-certified Indian exporter of agricultural commodities</strong>, supplying wholesale food distributors, hypermarket chains, and institutional importers across 25+ countries worldwide with direct farm-gate procurement and controlled-atmosphere ocean freight.
+            <strong>Sheshaan Global is an Indian merchant exporter of agricultural commodities</strong>, supplying wholesale distributors, food manufacturers and importers according to buyer-agreed specifications.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-4">
@@ -170,7 +170,7 @@ function AgriculturalExportsIndiaPage() {
         {/* Core Agricultural Categories Hub */}
         <section>
           <div className="max-w-3xl">
-            <div className="text-xs font-bold uppercase tracking-widest text-[#0057B8]">Core Product Pillars</div>
+            <div className="text-xs font-bold uppercase tracking-widest text-[#173B28]">Core Product Pillars</div>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
               India's Premier Export Commodities
             </h2>
@@ -235,7 +235,7 @@ function AgriculturalExportsIndiaPage() {
                 </div>
                 <Link
                   to={p.link}
-                  className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-[#0057B8] hover:text-[#FF8A00]"
+                  className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-[#173B28] hover:text-[#806023]"
                 >
                   View Procurement Specifications →
                 </Link>
@@ -245,9 +245,9 @@ function AgriculturalExportsIndiaPage() {
         </section>
 
         {/* Global Trade Corridors Silo */}
-        <section className="rounded-3xl bg-[#04152D] text-white p-8 sm:p-10">
+        <section className="rounded-3xl bg-[#10291D] text-white p-8 sm:p-10">
           <div className="max-w-3xl">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#FF8A00]">High-Intent Trade Corridors</span>
+            <span className="text-xs font-bold uppercase tracking-widest text-[#806023]">High-Intent Trade Corridors</span>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
               Scheduled Gateway Sea Freight &amp; Customs Lanes
             </h2>
@@ -268,7 +268,7 @@ function AgriculturalExportsIndiaPage() {
                 to={c.link}
                 className="rounded-2xl border border-white/10 bg-white/5 p-5 hover:bg-white/10 transition"
               >
-                <span className="text-xs font-bold text-[#FF8A00]">{c.time} Transit</span>
+                <span className="text-xs font-bold text-[#806023]">{c.time} Transit</span>
                 <h4 className="mt-2 text-sm font-bold text-white">{c.name}</h4>
                 <span className="mt-4 inline-block text-xs text-blue-300">View Corridor Requirements →</span>
               </Link>

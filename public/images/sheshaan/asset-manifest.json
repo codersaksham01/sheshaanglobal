@@ -1,0 +1,168 @@
+[
+  {
+    "file": "hero/hero-agricultural-commodities.webp",
+    "width": 1672,
+    "height": 941,
+    "usage": "Primary hero; preserve full image composition, right aligned, no zoom.",
+    "alt": "Rice, pulses, spices and fresh produce beside an agricultural field"
+  },
+  {
+    "file": "hero/hero-alternate.webp",
+    "width": 1672,
+    "height": 941,
+    "usage": "Alternative hero background",
+    "alt": "Indian grains and spices arranged beside a rice field"
+  },
+  {
+    "file": "hero/hero-wide.webp",
+    "width": 1536,
+    "height": 350,
+    "usage": "Extra-wide shallow hero alternative",
+    "alt": "Agricultural commodities arranged beside a field at sunrise"
+  },
+  {
+    "file": "products/rice.webp",
+    "width": 539,
+    "height": 358,
+    "usage": "Product category card",
+    "alt": "Rice grains and paddy stalks"
+  },
+  {
+    "file": "products/pulses-legumes.webp",
+    "width": 539,
+    "height": 358,
+    "usage": "Product category card",
+    "alt": "Chickpeas, yellow split pulses and mung beans"
+  },
+  {
+    "file": "products/spices.webp",
+    "width": 539,
+    "height": 358,
+    "usage": "Product category card",
+    "alt": "Turmeric, cumin, coriander, chilli and black pepper"
+  },
+  {
+    "file": "products/fruits-vegetables.webp",
+    "width": 539,
+    "height": 358,
+    "usage": "Product category card",
+    "alt": "Onions, garlic, tomatoes, potatoes and ginger"
+  },
+  {
+    "file": "products/nuts-dry-fruits.webp",
+    "width": 539,
+    "height": 358,
+    "usage": "Product category card",
+    "alt": "Cashews, almonds and golden raisins"
+  },
+  {
+    "file": "products/grains-cereals.webp",
+    "width": 539,
+    "height": 358,
+    "usage": "Product category card",
+    "alt": "Wheat, maize and millet"
+  },
+  {
+    "file": "products/oilseeds.webp",
+    "width": 539,
+    "height": 358,
+    "usage": "Product category card",
+    "alt": "Sesame seeds and soybeans"
+  },
+  {
+    "file": "products/other-commodities.webp",
+    "width": 539,
+    "height": 358,
+    "usage": "Product category card",
+    "alt": "Jaggery blocks and sugarcane"
+  },
+  {
+    "file": "company/sourcing-market.webp",
+    "width": 424,
+    "height": 153,
+    "usage": "About / sourcing section; illustrative scene",
+    "alt": "Workers sorting red onions in an agricultural market"
+  },
+  {
+    "file": "company/sourcing-partnership.webp",
+    "width": 412,
+    "height": 180,
+    "usage": "Alternative sourcing illustration, not actual staff",
+    "alt": "Illustrative interaction between agricultural market participants"
+  },
+  {
+    "file": "company/quality-inspection.webp",
+    "width": 367,
+    "height": 180,
+    "usage": "Quality assurance section; illustrative third-party laboratory scene",
+    "alt": "Technician examining food samples in a laboratory"
+  },
+  {
+    "file": "company/commodity-testing.webp",
+    "width": 349,
+    "height": 155,
+    "usage": "Alternative quality image",
+    "alt": "Gloved hands examining grain samples"
+  },
+  {
+    "file": "company/warehouse-storage.webp",
+    "width": 382,
+    "height": 132,
+    "usage": "Export capabilities; illustrative warehouse",
+    "alt": "Stacked agricultural commodity sacks in a warehouse"
+  },
+  {
+    "file": "company/bulk-packaging.webp",
+    "width": 363,
+    "height": 180,
+    "usage": "Packaging capabilities",
+    "alt": "Palletized bulk white sacks in a warehouse"
+  },
+  {
+    "file": "company/carton-packaging.webp",
+    "width": 331,
+    "height": 132,
+    "usage": "Packaging capability detail",
+    "alt": "Wrapped cartons stacked on pallets"
+  },
+  {
+    "file": "resources/market-insights.webp",
+    "width": 290,
+    "height": 117,
+    "usage": "Market insights article",
+    "alt": "Ripening rice stalks"
+  },
+  {
+    "file": "resources/packaging-guide.webp",
+    "width": 258,
+    "height": 116,
+    "usage": "Bulk packaging article",
+    "alt": "Large bulk packaging bags"
+  },
+  {
+    "file": "resources/documentation-guide.webp",
+    "width": 176,
+    "height": 91,
+    "usage": "Documentation article thumbnail only",
+    "alt": "Illustrative export paperwork on a desk"
+  },
+  {
+    "file": "resources/trade-compliance.webp",
+    "width": 256,
+    "height": 116,
+    "usage": "Trade compliance article only",
+    "alt": "Shipping containers at a terminal"
+  },
+  {
+    "file": "backgrounds/quotation-field.webp",
+    "width": 705,
+    "height": 270,
+    "usage": "RFQ landscape background; use as illustrative photograph",
+    "alt": "Open agricultural field in warm morning light"
+  },
+  {
+    "file": "graphics/global-markets-map.svg",
+    "usage": "Global markets illustration; India origin only, no claimed export destinations",
+    "alt": "World map with India marked"
+  }
+]

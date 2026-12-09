@@ -98,19 +98,19 @@ export function MetricCurrencyConverter() {
   };
 
   return (
-    <div className="rounded-3xl border-2 border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+    <div className="rounded-xl border border-[#E2E5DF] bg-white p-6 sm:p-8">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E5DF] pb-5">
         <div>
-          <span className="inline-block rounded-full bg-[#0057B8]/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#0057B8]">
+          <span className="inline-block rounded border border-[#E2E5DF] bg-[#F7F5EE] px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#987526]">
             Trade Procurement Utility
           </span>
           <h3 className="mt-2 font-display text-2xl font-bold text-slate-900 sm:text-3xl">
             Agricultural Metric &amp; Currency Quick-Converter
           </h3>
           <p className="mt-1 text-sm text-slate-600">
-            Instant bidirectional unit conversions between Metric Tons, Kilograms, Quintals, US Pounds, and
-            export bag counts with multi-currency reference pricing.
+            Instant bidirectional unit conversions between Metric Tons, Kilograms, Quintals, US
+            Pounds, and export bag counts with multi-currency reference pricing.
           </p>
         </div>
         <button
@@ -133,7 +133,9 @@ export function MetricCurrencyConverter() {
 
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="rounded-xl border border-slate-300 bg-slate-50 p-3">
-              <label className="text-[11px] font-bold uppercase text-slate-500">Metric Tons (MT)</label>
+              <label className="text-[11px] font-bold uppercase text-slate-500">
+                Metric Tons (MT)
+              </label>
               <input
                 type="number"
                 step="0.01"
@@ -146,7 +148,9 @@ export function MetricCurrencyConverter() {
             </div>
 
             <div className="rounded-xl border border-slate-300 bg-slate-50 p-3">
-              <label className="text-[11px] font-bold uppercase text-slate-500">Kilograms (KG)</label>
+              <label className="text-[11px] font-bold uppercase text-slate-500">
+                Kilograms (KG)
+              </label>
               <input
                 type="number"
                 step="1"
@@ -159,7 +163,9 @@ export function MetricCurrencyConverter() {
             </div>
 
             <div className="rounded-xl border border-slate-300 bg-slate-50 p-3">
-              <label className="text-[11px] font-bold uppercase text-slate-500">Indian Quintals</label>
+              <label className="text-[11px] font-bold uppercase text-slate-500">
+                Indian Quintals
+              </label>
               <input
                 type="number"
                 step="0.1"
@@ -172,7 +178,9 @@ export function MetricCurrencyConverter() {
             </div>
 
             <div className="rounded-xl border border-slate-300 bg-slate-50 p-3">
-              <label className="text-[11px] font-bold uppercase text-slate-500">US Pounds (LBS)</label>
+              <label className="text-[11px] font-bold uppercase text-slate-500">
+                US Pounds (LBS)
+              </label>
               <input
                 type="number"
                 step="1"
@@ -185,7 +193,9 @@ export function MetricCurrencyConverter() {
             </div>
 
             <div className="rounded-xl border border-slate-300 bg-slate-50 p-3">
-              <label className="text-[11px] font-bold uppercase text-slate-500">25 KG Export Bags</label>
+              <label className="text-[11px] font-bold uppercase text-slate-500">
+                25 KG Export Bags
+              </label>
               <input
                 type="number"
                 step="1"
@@ -198,7 +208,9 @@ export function MetricCurrencyConverter() {
             </div>
 
             <div className="rounded-xl border border-slate-300 bg-slate-50 p-3">
-              <label className="text-[11px] font-bold uppercase text-slate-500">50 KG Bulk Bags</label>
+              <label className="text-[11px] font-bold uppercase text-slate-500">
+                50 KG Bulk Bags
+              </label>
               <input
                 type="number"
                 step="1"
@@ -322,13 +334,13 @@ export function MetricCurrencyConverter() {
             </div>
 
             <p className="mt-3 text-[11px] leading-relaxed text-slate-400">
-              * Benchmark rates provided for procurement modeling. Actual commercial proforma invoices
-              executed under irrevocable LC at bank spot rate.
+              * Benchmark rates provided for procurement modeling. Actual commercial proforma
+              invoices executed under irrevocable LC at bank spot rate.
             </p>
           </div>
 
           <a
-            href={`https://wa.me/918149909546?text=${encodeURIComponent(
+            href={`https://wa.me/919527600745?text=${encodeURIComponent(
               `Hello Sheshaan Global,\nI used your Currency & Unit Converter:\n• Target Volume: ${metricTons} MT (~${bags25kg} bags of 25kg)\n• Benchmark Reference: ${activeCurr.symbol} ${convertedPricePerMt}/MT (${activeCurr.code})\n\nPlease share today's official firm quote.`,
             )}`}
             target="_blank"

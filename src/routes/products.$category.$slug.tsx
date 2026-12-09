@@ -1,4 +1,5 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+import { createFileRoute, Link, Outlet, notFound, useRouterState } from "@tanstack/react-router";
 import { getProductByCategoryAndSlug, getProductsByCategory } from "@/lib/empirical-products";
 import {
   buildB2BFaqs,
@@ -12,7 +13,7 @@ import { RfqModal } from "../../components/RfqModal";
 import { ContainerLoadingCalculator } from "@/components/ContainerLoadingCalculator";
 import { SpecSheetDownloadModal } from "@/components/SpecSheetDownloadModal";
 
-const WHATSAPP_NUMBER = "918149909546";
+const WHATSAPP_NUMBER = "919527600745";
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export const Route = createFileRoute("/products/$category/$slug")({
@@ -21,7 +22,8 @@ export const Route = createFileRoute("/products/$category/$slug")({
     if (!product) throw notFound();
     return { product };
   },
-  head: ({ loaderData }) => {
+  head: ({ loaderData, match, matches }) => {
+    if (matches[matches.length - 1]?.routeId !== match.routeId) return {};
     if (!loaderData) {
       return {
         meta: [
@@ -83,7 +85,9 @@ export const Route = createFileRoute("/products/$category/$slug")({
 });
 
 function CommodityCategorySlugPage() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { product } = Route.useLoaderData();
+  if (pathname.includes("/export-to/")) return <Outlet />;
   const sisterProducts = getProductsByCategory(product.categorySlug).filter(
     (p) => p.slug !== product.slug,
   );
@@ -104,8 +108,8 @@ function CommodityCategorySlugPage() {
   )}`;
 
   return (
-    <article className="min-h-screen bg-white text-slate-900">
-      <header className="bg-[#04152D] text-white border-b border-slate-800">
+    <main className="min-h-screen bg-white text-slate-900">
+      <header className="bg-[#10291D] text-white border-b border-slate-800">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="mb-6 text-xs font-medium text-slate-400">
             <ol className="flex flex-wrap items-center space-x-2">
@@ -123,26 +127,18 @@ function CommodityCategorySlugPage() {
               <li>/</li>
               <li className="text-slate-300">{product.categoryName}</li>
               <li>/</li>
-              <li className="text-[#FF8A00] font-semibold">{product.name}</li>
+              <li className="text-[#806023] font-semibold">{product.name}</li>
             </ol>
           </nav>
 
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-8">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="rounded-full bg-[#FF8A00] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
-                  HS Code: {product.hsCode}
-                </span>
-                <span className="rounded-full border border-slate-600 bg-slate-800/80 px-3.5 py-1 text-xs font-semibold text-slate-200">
-                  SKU: {product.sku}
-                </span>
-                <span className="rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-300">
-                  Origin: {product.originCluster}
-                </span>
-              </div>
+              <p className="text-sm text-slate-200">
+                HS {product.hsCode} · SKU {product.sku} · {product.originCluster}
+              </p>
 
               <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl leading-tight">
-                {product.h1Headline}
+                {product.name}
               </h1>
 
               <p className="mt-5 text-base text-slate-300 leading-relaxed">
@@ -182,6 +178,14 @@ function CommodityCategorySlugPage() {
                   hsCode={product.hsCode}
                   buttonLabel="Download Technical Export Spec Sheet (PDF)"
                 />
+                <Link
+                  to="/contact"
+                  search={{ product: product.name }}
+                  hash="inquiry"
+                  className="sg-button"
+                >
+                  Request a Quote <ArrowRight size={17} />
+                </Link>
                 <RfqModal
                   defaultCommodityName={product.name}
                   defaultHsCode={product.hsCode}
@@ -193,7 +197,7 @@ function CommodityCategorySlugPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-[#1da851]"
                 >
-                  WhatsApp Trade Desk (+91 81499 09546)
+                  WhatsApp Trade Desk (+91 95276 00745)
                 </a>
                 <a
                   href={directEmailQuoteUrl}
@@ -206,8 +210,15 @@ function CommodityCategorySlugPage() {
 
             <div className="lg:col-span-4">
               <div className="rounded-2xl border border-slate-700 bg-slate-900/90 p-6 shadow-2xl">
-                <h2 className="text-xs font-bold uppercase tracking-widest text-[#FF8A00]">
-                  FCL Procurement Snapshot
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="mb-5 aspect-video w-full object-cover"
+                  width="640"
+                  height="360"
+                />
+                <h2 className="text-xs font-bold uppercase tracking-widest text-[#806023]">
+                  Key Specifications
                 </h2>
                 <dl className="mt-4 space-y-3 text-sm divide-y divide-slate-800">
                   <div className="pt-2 flex justify-between gap-4">
@@ -255,9 +266,8 @@ function CommodityCategorySlugPage() {
               Live Grading Video, Lab COA &amp; Stuffing Proof
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-700">
-              &ldquo;Every commercial shipment is backed by live packhouse grading video, NABL/SGS
-              Certificate of Analysis (moisture, residue &amp; purity), and timestamped container
-              sealing photographs.&rdquo;
+              &ldquo;Buyers can specify lot photographs, inspection reports and a certificate of
+              analysis when requesting a quotation.&rdquo;
             </p>
             <a
               href={lotInspectionWhatsAppUrl}
@@ -320,9 +330,9 @@ function CommodityCategorySlugPage() {
           container20ftText={product.logistics.container20ft}
           container40ftText={product.logistics.container40ft}
         />
-        <section className="rounded-2xl border-l-4 border-[#0057B8] bg-slate-50 p-6 sm:p-8 shadow-sm">
+        <section className="rounded-2xl border-l-4 border-[#173B28] bg-slate-50 p-6 sm:p-8 shadow-sm">
           <div className="flex items-center justify-between flex-wrap gap-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#0057B8]">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#173B28]">
               Verified Export Trade Dossier • APEDA &amp; FSSAI Registered
             </span>
             <span className="text-xs font-mono text-slate-500">
@@ -362,7 +372,7 @@ function CommodityCategorySlugPage() {
                   <th className="px-6 py-4 font-semibold text-slate-900 bg-slate-50/60">
                     Harmonized System (HS) Code
                   </th>
-                  <td className="px-6 py-4 font-mono font-bold text-[#0057B8]">{product.hsCode}</td>
+                  <td className="px-6 py-4 font-mono font-bold text-[#173B28]">{product.hsCode}</td>
                 </tr>
                 <tr>
                   <th className="px-6 py-4 font-semibold text-slate-900 bg-slate-50/60">
@@ -427,7 +437,7 @@ function CommodityCategorySlugPage() {
           </h2>
           <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#0057B8]">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#173B28]">
                 Standard Packaging
               </div>
               <p className="mt-2 text-base font-bold text-slate-900">
@@ -435,7 +445,7 @@ function CommodityCategorySlugPage() {
               </p>
             </div>
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#0057B8]">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#173B28]">
                 20ft FCL Stuffing
               </div>
               <p className="mt-2 text-base font-bold text-slate-900">
@@ -443,7 +453,7 @@ function CommodityCategorySlugPage() {
               </p>
             </div>
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#FF8A00]">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#806023]">
                 40ft High Cube Capacity
               </div>
               <p className="mt-2 text-base font-bold text-slate-900">
@@ -521,9 +531,9 @@ function CommodityCategorySlugPage() {
                 key={related.sku}
                 to="/products/$category/$slug"
                 params={{ category: related.categorySlug, slug: related.slug }}
-                className="rounded-xl border border-slate-200 bg-slate-50 p-4 transition hover:border-[#0057B8] hover:bg-white hover:shadow-sm"
+                className="rounded-xl border border-slate-200 bg-slate-50 p-4 transition hover:border-[#173B28] hover:bg-white hover:shadow-sm"
               >
-                <div className="text-xs font-mono font-bold text-[#FF8A00]">
+                <div className="text-xs font-mono font-bold text-[#806023]">
                   HS {related.hsCode}
                 </div>
                 <div className="mt-1 font-bold text-slate-900">{related.name}</div>
@@ -533,6 +543,6 @@ function CommodityCategorySlugPage() {
           </div>
         </section>
       </div>
-    </article>
+    </main>
   );
 }

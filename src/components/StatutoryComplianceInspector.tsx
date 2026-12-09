@@ -50,7 +50,8 @@ export const STATUTORY_DOCS: StatutoryDoc[] = [
     validityStatus: "Active & Lifetime Validated",
     verificationPortal: "apeda.gov.in/apedawebsite/membership",
     portalUrl: "https://apeda.gov.in",
-    scopeOfExport: "Fresh Nashik Red Onions, Green Chillies, Basmati Rice, Fresh Fruits, Vegetables & Agro-Commodities",
+    scopeOfExport:
+      "Fresh Nashik Red Onions, Green Chillies, Basmati Rice, Fresh Fruits, Vegetables & Agro-Commodities",
     keyComplianceDetails: [
       "Authorized Indian agricultural exporter to 25+ global destinations",
       "Mandatory export inspection accreditation for consignments loaded at JNPT & Mundra",
@@ -70,7 +71,8 @@ export const STATUTORY_DOCS: StatutoryDoc[] = [
     validityStatus: "Active & Annual DGFT System Validated",
     verificationPortal: "dgft.gov.in/CP/?opt=view-iec",
     portalUrl: "https://www.dgft.gov.in",
-    scopeOfExport: "All Commercial Agricultural Produce, Horticultural Crops, Cereals & Spices across All Indian Ports",
+    scopeOfExport:
+      "All Commercial Agricultural Produce, Horticultural Crops, Cereals & Spices across All Indian Ports",
     keyComplianceDetails: [
       "Single master foreign trade identity linked to Reserve Bank of India (RBI) EDPMS portal",
       "Enables authorized Customs EDI automated clearance at Nhava Sheva (INNSA1) and Mundra (INMUN1)",
@@ -90,7 +92,8 @@ export const STATUTORY_DOCS: StatutoryDoc[] = [
     validityStatus: "Active Central Export License",
     verificationPortal: "foscos.fssai.gov.in",
     portalUrl: "https://foscos.fssai.gov.in",
-    scopeOfExport: "Wholesale Merchant Exporter of Edible Agricultural Produce, Whole Spices, Grains, Coconuts & Pulses",
+    scopeOfExport:
+      "Wholesale Merchant Exporter of Edible Agricultural Produce, Whole Spices, Grains, Coconuts & Pulses",
     keyComplianceDetails: [
       "Stringent adherence to FSS (Food Products Standards & Food Additives) Regulations",
       "Compliance with CODEX Alimentarius Maximum Residue Limits (MRLs) for export consignments",
@@ -110,7 +113,8 @@ export const STATUTORY_DOCS: StatutoryDoc[] = [
     validityStatus: "Active Certified Exporter",
     verificationPortal: "coconutboard.gov.in",
     portalUrl: "https://www.coconutboard.gov.in",
-    scopeOfExport: "Commercial Export of Fresh Semi-Husked Brown Coconuts, Copra & Value-Added Coconut Derivatives",
+    scopeOfExport:
+      "Commercial Export of Fresh Semi-Husked Brown Coconuts, Copra & Value-Added Coconut Derivatives",
     keyComplianceDetails: [
       "Exclusive statutory accreditation for direct containerized coconut export from South Indian belts",
       "Quality assurance benchmarks: Minimum 550g-700g weight per nut, high water volume, 0% fungal mold",
@@ -130,7 +134,8 @@ export const STATUTORY_DOCS: StatutoryDoc[] = [
     validityStatus: "Active Registered Taxpayer",
     verificationPortal: "services.gst.gov.in/services/searchtp",
     portalUrl: "https://www.gst.gov.in",
-    scopeOfExport: "Authorized Merchant Exporter under Letter of Undertaking (LUT) for Zero-Rated Exports",
+    scopeOfExport:
+      "Authorized Merchant Exporter under Letter of Undertaking (LUT) for Zero-Rated Exports",
     keyComplianceDetails: [
       "Regular filing status with 100% tax compliance rating on GST portal",
       "Export invoices issued under statutory GST LUT without payment of IGST (Zero-Rated Supply)",
@@ -150,7 +155,8 @@ export const STATUTORY_DOCS: StatutoryDoc[] = [
     validityStatus: "Issued Per-Consignment Prior to Vessel Loading",
     verificationPortal: "plantquarantineindia.nic.in",
     portalUrl: "https://plantquarantineindia.nic.in",
-    scopeOfExport: "Official Govt certification that consignments are inspected and found substantially free from pests",
+    scopeOfExport:
+      "Official Govt certification that consignments are inspected and found substantially free from pests",
     keyComplianceDetails: [
       "Issued by Plant Quarantine Station (PQS) Nhava Sheva (JNPT) / Mundra dock terminal",
       "Complies with destination country plant quarantine legislation (EU TRACES, SFDA, MoCCAE, DEFRA)",
@@ -170,7 +176,8 @@ export const STATUTORY_DOCS: StatutoryDoc[] = [
     validityStatus: "Digitally Authenticated QR-Coded Document",
     verificationPortal: "coo.dgft.gov.in",
     portalUrl: "https://coo.dgft.gov.in",
-    scopeOfExport: "Conclusive legal proof of 100% Indian Geographic Origin for international trade duties",
+    scopeOfExport:
+      "Conclusive legal proof of 100% Indian Geographic Origin for international trade duties",
     keyComplianceDetails: [
       "Issued through DGFT Common Digital Platform with embedded verifiable QR-code",
       "Satisfies UAE, Saudi, European, and Asian customs origin verification requirements",
@@ -190,23 +197,23 @@ export function StatutoryComplianceInspector() {
 
   const handleRequestAttestation = (doc: StatutoryDoc) => {
     const text = `Hello Sheshaan Global Compliance Desk,\n\nI am conducting trade diligence and request an attested copy for bank Letter of Credit (L/C) verification:\n• Document: ${doc.name}\n• Authority: ${doc.issuingAuthority}\n• Registration/Ref: ${doc.regNumber}\n\nPlease email or send the attested PDF copy.`;
-    window.open(`https://wa.me/918149909546?text=${encodeURIComponent(text)}`, "_blank");
+    window.open(`https://wa.me/919527600745?text=${encodeURIComponent(text)}`, "_blank");
   };
 
   return (
-    <div className="rounded-3xl border-2 border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+    <div className="rounded-xl border border-[#E2E5DF] bg-white p-6 sm:p-8">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E5DF] pb-5">
         <div>
-          <span className="inline-block rounded-full bg-[#0057B8]/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#0057B8]">
+          <span className="inline-block rounded border border-[#E2E5DF] bg-[#F7F5EE] px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#987526]">
             Statutory &amp; Trade Compliance
           </span>
           <h3 className="mt-2 font-display text-2xl font-bold text-slate-900 sm:text-3xl">
             Interactive Statutory Document &amp; Certificate Inspector
           </h3>
           <p className="mt-1 text-sm text-slate-600">
-            Verify our government registrations, commodity export licenses, and quarantine credentials directly
-            against official Indian regulatory registries.
+            Verify our government registrations, commodity export licenses, and quarantine
+            credentials directly against official Indian regulatory registries.
           </p>
         </div>
         <div className="flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-semibold text-emerald-900">
@@ -273,7 +280,8 @@ export function StatutoryComplianceInspector() {
                   {activeDoc.name}
                 </h4>
                 <div className="mt-1 text-xs text-slate-600">
-                  Issued by <span className="font-semibold text-slate-800">{activeDoc.issuingAuthority}</span>
+                  Issued by{" "}
+                  <span className="font-semibold text-slate-800">{activeDoc.issuingAuthority}</span>
                 </div>
               </div>
 

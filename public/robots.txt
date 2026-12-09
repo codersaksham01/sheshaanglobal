@@ -26,3 +26,4 @@ User-agent: Bingbot
 Allow: /
 
 Sitemap: https://www.sheshaanglobal.com/sitemap.xml
+Sitemap: https://www.sheshaanglobal.com/sitemap-index.xml

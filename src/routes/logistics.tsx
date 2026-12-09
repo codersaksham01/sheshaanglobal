@@ -51,7 +51,7 @@ function LogisticsPage() {
     <main className="bg-white">
       <section
         className="px-6 pb-16 pt-28 text-white"
-        style={{ background: `linear-gradient(135deg,${NAVY},#062a55)` }}
+        style={{ background: NAVY }}
       >
         <div className="mx-auto max-w-7xl">
           <nav aria-label="Breadcrumb" className="mb-6 text-xs text-white/65">

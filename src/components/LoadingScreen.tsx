@@ -1,12 +1,11 @@
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 import logo from "@/assets/logo.png";
-import { BLUE, ORANGE, NAVY } from "@/lib/site";
 
 const BOT_USER_AGENT_PATTERN =
   /Googlebot|Bingbot|GPTBot|PerplexityBot|ClaudeBot|OAI-SearchBot|ChatGPT-User|anthropic-ai|CCBot|Applebot|Slurp|DuckDuckBot|Baiduspider|YandexBot|facebookexternalhit|LinkedInBot|Twitterbot|HeadlessChrome|Lighthouse|Chrome-Lighthouse|PageSpeed|PTST|GTmetrix|bot|crawler|spider/i;
 
-const SPLASH_SESSION_KEY = "sg_preloader_bypassed_v2";
+const SPLASH_SESSION_KEY = "sg_preloader_shown_v3";
 
 export function isAutomatedCrawlerOrRepeatSession(): boolean {
   if (typeof window === "undefined" || typeof navigator === "undefined") {
@@ -17,10 +16,7 @@ export function isAutomatedCrawlerOrRepeatSession(): boolean {
     return true;
   }
   try {
-    if (
-      window.sessionStorage.getItem(SPLASH_SESSION_KEY) === "1" ||
-      window.localStorage.getItem(SPLASH_SESSION_KEY) === "1"
-    ) {
+    if (window.sessionStorage.getItem(SPLASH_SESSION_KEY) === "1") {
       return true;
     }
   } catch {
@@ -30,14 +26,13 @@ export function isAutomatedCrawlerOrRepeatSession(): boolean {
 }
 
 /**
- * Search-crawler-safe launch screen.
- * - Server-rendered HTML defaults to `visible = false` so Googlebot, Bingbot,
- *   GPTBot, PerplexityBot, and ClaudeBot parse the full hero DOM immediately
- *   with zero LCP/FCP splash delay.
- * - Bypasses immediately for all search/AI crawler user-agents, WebDriver/Lighthouse
- *   audits, reduced-motion preferences, and repeat human sessions.
+ * Corporate editorial launch screen for Sheshaan Global.
+ * - Server-rendered HTML defaults to `visible = false` so search/AI crawlers
+ *   parse the full hero DOM immediately with zero LCP/FCP splash delay.
+ * - Bypasses immediately for crawlers, WebDriver/Lighthouse, reduced-motion,
+ *   and repeat navigations within the same browser session.
  */
-export function LoadingScreen({ minMs = 450 }: { minMs?: number }) {
+export function LoadingScreen({ minMs = 750 }: { minMs?: number }) {
   const [visible, setVisible] = useState(false);
   const reduced = useReducedMotion();
 
@@ -49,7 +44,6 @@ export function LoadingScreen({ minMs = 450 }: { minMs?: number }) {
 
     try {
       window.sessionStorage.setItem(SPLASH_SESSION_KEY, "1");
-      window.localStorage.setItem(SPLASH_SESSION_KEY, "1");
     } catch {
       // ignore storage quota errors
     }
@@ -61,17 +55,20 @@ export function LoadingScreen({ minMs = 450 }: { minMs?: number }) {
       const wait = Math.max(0, minMs - (performance.now() - start));
       hideTimer = setTimeout(() => setVisible(false), wait);
     };
-    if (document.readyState === "complete") finish();
-    else window.addEventListener("load", finish, { once: true });
-    const failsafe = setTimeout(() => setVisible(false), Math.max(minMs, 1500));
+
+    if (document.readyState === "complete") {
+      finish();
+    } else {
+      window.addEventListener("load", finish, { once: true });
+    }
+
+    const failsafe = setTimeout(() => setVisible(false), Math.max(minMs, 1800));
     return () => {
       window.removeEventListener("load", finish);
       if (hideTimer) clearTimeout(hideTimer);
       clearTimeout(failsafe);
     };
   }, [minMs, reduced]);
-
-  if (!visible) return null;
 
   return (
     <AnimatePresence>
@@ -81,10 +78,12 @@ export function LoadingScreen({ minMs = 450 }: { minMs?: number }) {
           aria-live="polite"
           aria-label="Loading Sheshaan Global"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[100] grid place-items-center"
-          style={{ background: `radial-gradient(ellipse at center, #072b5a 0%, ${NAVY} 70%)` }}
+          exit={{ opacity: 0, y: -12 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-[120] grid place-items-center px-6"
+          style={{
+            background: "radial-gradient(ellipse at center, #0B3D29 0%, #092E20 68%, #061F15 100%)",
+          }}
         >
           <div className="flex flex-col items-center gap-6 text-white">
             <div className="relative grid h-32 w-32 place-items-center">
@@ -92,49 +91,61 @@ export function LoadingScreen({ minMs = 450 }: { minMs?: number }) {
                 <>
                   <motion.span
                     aria-hidden
-                    initial={{ scale: 0.7, opacity: 0.6 }}
-                    animate={{ scale: 1.4, opacity: 0 }}
-                    transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut" }}
+                    initial={{ scale: 0.78, opacity: 0.55 }}
+                    animate={{ scale: 1.45, opacity: 0 }}
+                    transition={{ duration: 1.7, repeat: Infinity, ease: "easeOut" }}
                     className="absolute inset-0 rounded-full"
-                    style={{ background: `radial-gradient(circle,${ORANGE}55,transparent 70%)` }}
+                    style={{
+                      background:
+                        "radial-gradient(circle, rgba(225, 193, 124, 0.35), transparent 70%)",
+                    }}
                   />
                   <motion.span
                     aria-hidden
                     animate={{ rotate: 360 }}
-                    transition={{ duration: 3.2, repeat: Infinity, ease: "linear" }}
-                    className="absolute inset-0 rounded-full border-2 border-dashed"
-                    style={{ borderColor: `${ORANGE}55` }}
+                    transition={{ duration: 7, repeat: Infinity, ease: "linear" }}
+                    className="absolute inset-1 rounded-full border border-dashed border-[#e1c17c]/55"
+                  />
+                  <motion.span
+                    aria-hidden
+                    animate={{ rotate: -360 }}
+                    transition={{ duration: 11, repeat: Infinity, ease: "linear" }}
+                    className="absolute inset-3 rounded-full border border-[#987526]/40"
                   />
                 </>
               )}
-              <motion.img
-                src={logo}
-                alt="Sheshaan Global"
-                className="relative h-20 w-20 rounded-full bg-white/95 p-2 shadow-2xl"
-                initial={{ scale: 0.9, opacity: 0 }}
+              <motion.div
+                initial={{ scale: 0.88, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              />
-            </div>
-            <div className="text-center">
-              <div
-                className="font-display text-2xl font-bold tracking-tight"
-                style={{ color: "#fff" }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                className="relative grid h-20 w-20 place-items-center rounded-full border border-[#e1c17c]/40 bg-[#F7F5EE] p-2.5 shadow-2xl"
               >
-                SHESHAAN <span style={{ color: ORANGE }}>GLOBAL</span>
-              </div>
-              <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.3em] text-white/70">
-                Exporting Goodness Worldwide
-              </div>
+                <img src={logo} alt="Sheshaan Global" className="h-full w-full object-contain" />
+              </motion.div>
             </div>
-            <div className="mt-2 h-1 w-48 overflow-hidden rounded-full bg-white/10">
+
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="text-center"
+            >
+              <div className="font-serif text-2xl font-bold tracking-tight text-white">
+                SHESHAAN <span className="text-[#e1c17c]">GLOBAL</span>
+              </div>
+              <div className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#F7F5EE]/75">
+                Indian Agricultural Commodity Merchant Exporter
+              </div>
+            </motion.div>
+
+            <div className="mt-1 h-[3px] w-52 overflow-hidden rounded-full bg-white/10">
               <motion.div
                 initial={{ x: "-100%" }}
                 animate={{ x: "100%" }}
-                transition={{ duration: 1.0, repeat: Infinity, ease: "easeInOut" }}
+                transition={{ duration: 1.05, repeat: Infinity, ease: "easeInOut" }}
                 className="h-full w-1/2 rounded-full"
                 style={{
-                  background: `linear-gradient(90deg, transparent, ${ORANGE}, ${BLUE}, transparent)`,
+                  background: "linear-gradient(90deg, transparent, #987526, #e1c17c, transparent)",
                 }}
               />
             </div>

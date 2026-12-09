@@ -39,52 +39,6 @@ const PRODUCT_JSONLD = {
   "category": "Agricultural Produce > Spices & Herbs",
   "brand": { "@type": "Brand", "name": "Sheshaan Global" },
   "countryOfOrigin": { "@type": "Country", "name": "India" },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "bestRating": "5",
-    "worstRating": "1",
-    "ratingCount": "45",
-    "reviewCount": "45",
-  },
-  "review": [
-    {
-      "@type": "Review",
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5",
-      },
-      "author": {
-        "@type": "Organization",
-        "name": "Verified Spice & Food Manufacturers",
-      },
-      "reviewBody":
-        "High curcumin Salem turmeric and Unjha machine-cleaned cumin with ASTA standards compliance, steam sterilization, and reliable vacuum packaging.",
-    },
-  ],
-  "offers": {
-    "@type": "AggregateOffer",
-    "url": CANONICAL_URL,
-    "priceCurrency": "USD",
-    "lowPrice": "1450.00",
-    "highPrice": "3850.00",
-    "offerCount": 4,
-    "priceValidUntil": "2027-12-31",
-    "itemCondition": "https://schema.org/NewCondition",
-    "availability": "https://schema.org/InStock",
-    "seller": {
-      "@type": "Organization",
-      "@id": "https://www.sheshaanglobal.com/#organization",
-      "name": "Sheshaan Global",
-    },
-    "eligibleQuantity": {
-      "@type": "QuantitativeValue",
-      "value": "18",
-      "unitCode": "TNE",
-      "unitText": "Metric Tons (1 x 20ft FCL)",
-    },
-  },
   "additionalProperty": [
     { "@type": "PropertyValue", name: "HS Codes", value: "090931 (Cumin), 091030 (Turmeric), 090421 (Chilli), 090921 (Coriander)" },
     { "@type": "PropertyValue", name: "Quality Standards", value: "Machine Cleaned (99%), Sortex Cleaned (99.5%), ETO-Free / Steam Sterilized" },
@@ -166,15 +120,18 @@ function SpicesProductPage() {
         </div>
       </nav>
 
-      <header className="bg-gradient-to-br from-[#04152D] via-[#331804] to-[#0057B8] text-white py-16 px-4 sm:px-6 lg:px-8">
+      <header className="bg-gradient-to-br from-[#10291D] via-[#331804] to-[#173B28] text-white py-16 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-orange-400/30 bg-orange-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#FF8A00]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-orange-400/30 bg-orange-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#806023]">
             <ShieldCheck className="h-4 w-4" />
             Spices Board of India Registered • ASTA &amp; EU-MRL Compliant
           </div>
           <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl max-w-4xl leading-tight">
             Indian Spices Exporter: Premium Whole &amp; Ground Cumin, Turmeric, Chilli &amp; Coriander
           </h1>
+          <Link to="/contact" search={{ product: "Whole & ground spices" }} hash="inquiry" className="sg-button sg-button-on-dark mt-5">
+            Request a Quote <ArrowRight size={17} />
+          </Link>
           <p className="mt-6 text-lg text-slate-200 max-w-3xl leading-relaxed">
             <strong>Sheshaan Global is an authorized exporter of premium Indian spices</strong>, supplying food manufacturers, packaging brands, and wholesale spice merchants across the GCC, Europe, the USA, and Asia.
           </p>
@@ -199,7 +156,7 @@ function SpicesProductPage() {
             <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
               Commercial Spices Export Portfolio
             </h2>
-            <p className="mt-3 text-base text-slate-700 leading-relaxed bg-blue-50/80 border-l-4 border-[#0057B8] p-4 rounded-r-lg">
+            <p className="mt-3 text-base text-slate-700 leading-relaxed bg-blue-50/80 border-l-4 border-[#173B28] p-4 rounded-r-lg">
               <strong>Quality Guarantee:</strong> All spice consignments are machine cleaned or sortex graded to 99.5% purity with steam sterilization options, packed in nitrogen-flushed or moisture-barrier sacks to maintain volatile oil content during transit.
             </p>
           </div>
