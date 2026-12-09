@@ -6,7 +6,7 @@
   "no_bundle": true,
   "assets": {
     "binding": "ASSETS",
-    "directory": "public"
+    "directory": ".output/public"
   },
   "rules": [
     { "type": "ESModule", "globs": ["**/*.mjs", "**/*.js"] }
