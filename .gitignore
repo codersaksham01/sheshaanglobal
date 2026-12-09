@@ -25,6 +25,9 @@ global-roots-express (1).zip
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars
+.env
+.env.*
+!.env.example
 
 # Editor directories and files
 .vscode/*
