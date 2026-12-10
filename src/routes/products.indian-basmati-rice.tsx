@@ -22,27 +22,35 @@ import {
   buildWhatsAppUrl,
 } from "@/lib/site";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
+import { company } from "@/lib/company";
 
 const CANONICAL_URL = `${SITE_URL}/products/indian-basmati-rice`;
-const TITLE = "Indian Basmati Rice Exporter | 1121 & 1509 Bulk Supplier — Sheshaan Global";
+const OG_IMAGE = `${SITE_URL}/assets/products/basmati-rice-1121.jpg`;
+const TITLE = "Indian Basmati Rice Exporter | 1121 & 1509 Aged Grain | Sheshaan Global";
 const DESCRIPTION =
-  "APEDA-certified Indian Basmati rice exporter. Premium 1121, 1509, Sugandha and Sharbati varieties. Steam, Sella (Parboiled) & Raw. Aged 2+ years, 8.35mm+ grain length. Shipped in 20ft FCL (25-26 MT) via Mundra & JNPT.";
+  "Indian basmati rice exporter: 1121, 1509, Sugandha lines, steam, sella & raw. 12-24 month aged crop, 8.35mm AGL, double sortexed. 25-26 MT per 20ft FCL via Mundra & JNPT. IEC & GST registered.";
 
 const PRODUCT_JSONLD = {
-  "@context": "https://schema.org/",
+  "@context": "https://schema.org",
   "@type": "Product",
-  "@id": "https://www.sheshaanglobal.com/products/indian-basmati-rice/#product",
-  "name": "Indian Aged Basmati Rice (1121 & 1509 Varieties)",
-  "image": [
-    "https://www.sheshaanglobal.com/assets/prod-rice.jpg",
-  ],
+  "@id": `${CANONICAL_URL}#product`,
+  name: "Indian Aged Basmati Rice (1121 & 1509 Varieties)",
+  image: [OG_IMAGE],
   "description":
     "Sortex-cleaned 100% pure aged Indian Basmati rice. Extra-long grain (8.35mm+), aromatic, 2+ years aged. Packed in 5kg, 10kg, 20kg, 25kg, and 50kg BOPP / non-woven bags. Shipped globally in 20ft FCL containers.",
   "sku": "SG-IND-RICE-10063020",
   "mpn": "10063020",
-  "category": "Agricultural Produce > Grains > Basmati Rice",
-  "brand": { "@type": "Brand", "name": "Sheshaan Global" },
+  "category": "Grains > Basmati Rice",
+  "brand": { "@type": "Brand", "name": SITE_NAME },
   "countryOfOrigin": { "@type": "Country", "name": "India" },
+  "offers": {
+    "@type": "Offer",
+    priceCurrency: "INR",
+    price: 0,
+    availability: "https://schema.org/InStock",
+    url: CANONICAL_URL,
+    seller: { "@id": `${SITE_URL}/#corporation` },
+  },
   "additionalProperty": [
     { "@type": "PropertyValue", name: "HS Code", value: "10063020" },
     { "@type": "PropertyValue", name: "Origin", value: "Haryana / Punjab / Uttar Pradesh, India" },

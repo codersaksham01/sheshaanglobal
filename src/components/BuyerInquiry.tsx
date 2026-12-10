@@ -159,6 +159,9 @@ export function BuyerInquiry({
                 {PRODUCTS.map((item) => (
                   <option key={item.slug} value={item.name} />
                 ))}
+                <option value="Grains & Cereals (Wheat, Maize, Millets)" />
+                <option value="Oilseeds (Sesame, Mustard, Flaxseed, Groundnuts)" />
+                <option value="Other Commodities (Jaggery, Sugar, Tea, Coffee)" />
               </datalist>
               <label>
                 Required quantity *

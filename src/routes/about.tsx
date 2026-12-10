@@ -187,7 +187,7 @@ function AboutSection({
   return (
     <section id={id} className={shaded ? "about-band" : undefined}>
       <div className="sg-container about-section">
-        <p className="sg-mock-label">{eyebrow}</p>
+        <p className="sg-eyebrow">{eyebrow}</p>
         <h2>
           {title}
           {accent ? (

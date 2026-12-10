@@ -1,19 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  ArrowRight,
-  Check,
-  ChevronRight,
-  ClipboardCheck,
-  FileCheck2,
-  FileText,
-  Globe2,
-  Headset,
-  Package,
-  PackageCheck,
-  ShieldCheck,
-  Ship,
-  Sprout,
-} from "lucide-react";
+import { ArrowRight, FileText, ChevronRight } from "lucide-react";
 
 import { portfolioLink } from "@/lib/portfolio";
 import { sheshaanImage } from "@/lib/sheshaan-images";
@@ -39,36 +25,32 @@ const heroSrcSet = [
 ].join(", ");
 const heroSizes = "(max-width: 767px) 100vw, (max-width: 1777px) 72vw, 1280px";
 
-/* ---- Catalogue visual cards: group, image, anchor lines, origin cluster, packing ---- */
+/* ---- Catalogue data table: group, anchor lines, origin cluster, packing ---- */
 const catalogue = [
   {
     name: "Rice",
     filters: "rice" as const,
-    image: "products/rice.webp",
-    anchor: "Basmati 1121, Sella, parboiled & non-basmati rice",
-    origin: "Punjab, Haryana & UP",
+    anchor: "Basmati 1121, Sella, parboiled & raw rice",
+    origin: "Punjab, Haryana & Uttar Pradesh",
     packing: "25 / 50 / 100 kg PP & jute",
   },
   {
     name: "Pulses & Legumes",
     filters: "pulses" as const,
-    image: "products/pulses-legumes.webp",
     anchor: "Chickpeas, pigeon pea, lentils, mung & urad dal",
-    origin: "Rajasthan, MP & UP",
+    origin: "Rajasthan, MP & Uttar Pradesh",
     packing: "50 kg PP woven · 1 MT jumbo",
   },
   {
     name: "Spices",
     filters: "spices" as const,
-    image: "products/spices.webp",
     anchor: "Turmeric, cumin, coriander, pepper, cardamom & chilli",
-    origin: "Kerala, TN & MP",
+    origin: "Kerala, TN & Madhya Pradesh",
     packing: "5 / 10 / 25 / 50 kg PP & cartons",
   },
   {
     name: "Fruits & Vegetables",
     filters: "produce" as const,
-    image: "products/fruits-vegetables.webp",
     anchor: "Onions, potatoes, grapes, pomegranates & garlic",
     origin: "Nashik, Pune & Unjha",
     packing: "5 / 10 / 20 / 25 kg mesh & cartons",
@@ -76,23 +58,20 @@ const catalogue = [
   {
     name: "Nuts & Dry Fruits",
     filters: "nuts" as const,
-    image: "products/nuts-dry-fruits.webp",
     anchor: "Cashews, peanuts, almonds, raisins & makhana",
-    origin: "TN, Andhra & Gujarat",
+    origin: "Tamil Nadu, Andhra & Gujarat",
     packing: "5 / 10 / 25 kg cartons & PP",
   },
   {
     name: "Grains & Cereals",
     filters: "grains" as const,
-    image: "products/grains-cereals.webp",
-    anchor: "Wheat, maize, sorghum & small millets",
+    anchor: "Wheat, maize & small millets",
     origin: "Punjab, MP & Maharashtra",
     packing: "50 kg jute / PP · 1 MT jumbo",
   },
   {
     name: "Oilseeds",
     filters: "oilseeds" as const,
-    image: "products/oilseeds.webp",
     anchor: "Sesame, soybean, mustard, flaxseed & groundnuts",
     origin: "Gujarat, Rajasthan & Andhra",
     packing: "50 kg PP woven",
@@ -100,15 +79,14 @@ const catalogue = [
   {
     name: "Other Commodities",
     filters: "other" as const,
-    image: "products/other-commodities.webp",
-    anchor: "Jaggery, sugar, tea, coffee & dehydrated lines",
-    origin: "Maharashtra, Assam & TN",
+    anchor: "Jaggery, sugar, tea & coffee",
+    origin: "Maharashtra, Assam & Tamil Nadu",
     packing: "50 kg PP · 500 g–1 kg cartons",
   },
 ];
 
 /* ---- Gateway ports & transit data strip (real figures) ---- */
-const ports = [
+const ports: [string, string, string, string][] = [
   ["Jebel Ali", "United Arab Emirates", "3–4 days, direct", "Daily · 6 sailings/wk"],
   ["Dammam", "Saudi Arabia", "5–6 days, direct", "4 sailings/wk"],
   ["Jeddah", "Saudi Arabia", "7–8 days, Red Sea", "3 sailings/wk"],
@@ -117,37 +95,31 @@ const ports = [
   ["PSA Singapore", "Singapore", "7–11 days", "Weekly · Chennai / JNPT"],
 ];
 
-const capabilities = [
-  {
-    title: "Sourcing & Procurement",
-    text: "Direct sourcing from mapped farms, mandis and approved mills against your grade.",
-    Icon: Sprout,
-  },
-  {
-    title: "Specifications & Inspection",
-    text: "Moisture, purity, size and foreign-matter verified against the agreed buyer spec.",
-    Icon: ClipboardCheck,
-  },
-  {
-    title: "Packaging & Private Label",
-    text: "Export-grade PP, jute, cartons and buyer artwork to destination rules.",
-    Icon: Package,
-  },
-  {
-    title: "Export Documentation",
-    text: "Commercial invoice, packing list, COO, phytosanitary and lab certificates.",
-    Icon: FileCheck2,
-  },
-  {
-    title: "Shipment Coordination",
-    text: "Container booking, licensed CHA customs filing and dispatch via JNPT, Mundra or Chennai.",
-    Icon: Ship,
-  },
-  {
-    title: "Post-Shipment Support",
-    text: "Dispatch milestones, B/L handover and ongoing account coordination to port arrival.",
-    Icon: Headset,
-  },
+const capabilities: [string, string][] = [
+  [
+    "Sourcing & procurement",
+    "Suppliers qualified against the commodity, grade, quantity and destination before purchase.",
+  ],
+  [
+    "Grading & inspection",
+    "Moisture, purity, size and foreign-matter checked against the specification agreed with the buyer.",
+  ],
+  [
+    "Packaging & private label",
+    "Bulk bags, cartons and buyer artwork to the destination's labelling rules, on request.",
+  ],
+  [
+    "Export documentation",
+    "Commercial invoice, packing list, certificate of origin and the destination's required certificates.",
+  ],
+  [
+    "Shipment coordination",
+    "Container booking, customs filing with a licensed CHA and cargo handover at JNPT, Mundra or Chennai.",
+  ],
+  [
+    "Post-shipment",
+    "Dispatch updates and document handover through to arrival at the destination port.",
+  ],
 ];
 
 const checks = [
@@ -165,25 +137,21 @@ const resourceItems = [
     name: "Agricultural Export Market Insights",
     text: "Commodity specifications, harvest seasons and market reference.",
     href: "/trade-intelligence",
-    image: "resources/market-insights.webp",
   },
   {
     name: "Packaging & Labelling Guide",
     text: "Bulk packing formats and private-label requirements.",
     href: "/packaging",
-    image: "resources/packaging-guide.webp",
   },
   {
     name: "Export Documentation Guide",
     text: "Documents and handover milestones for an export order.",
     href: "/export-process",
-    image: "resources/documentation-guide.webp",
   },
   {
     name: "Trade Compliance & Regulations",
     text: "Company registrations and applicable shipment documentation.",
     href: "/trade-compliance",
-    image: "resources/trade-compliance.webp",
   },
 ];
 
@@ -202,7 +170,8 @@ const faqs: { question: string; answer: string; href?: string; linkLabel?: strin
   },
   {
     question: "What agricultural commodities do you export?",
-    answer: "Rice, pulses, spices, fresh produce, nuts, cereals, oilseeds and other lines — 49 export lines in total.",
+    answer:
+      "Rice, pulses, spices, fresh produce, nuts, cereals, oilseeds and other lines — 49 export lines in total.",
     href: "/products",
     linkLabel: "Browse the catalogue",
   },
@@ -346,87 +315,31 @@ const homeStyles = `
     max-width: 560px; margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: var(--sg-muted);
   }
 
-  /* Trust strip: 4-column elevated hairline bar with line icons */
-  .sg-home .sg-mock-trust { background: var(--sg-ivory); border-bottom: 1px solid var(--sg-border); }
+  /* Trust strip: single-column hairline list, Baskerville numerals */
+  .sg-home .sg-mock-trust { background: var(--sg-ivory); }
   .sg-home .sg-mock-trust ul {
-    max-width: 1560px; margin: auto; padding: 20px var(--sg-gutter);
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
+    max-width: 1560px; margin: auto; padding: 24px var(--sg-gutter);
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0;
   }
   .sg-home .sg-mock-trust li {
-    display: flex; align-items: flex-start; gap: 14px;
-    padding: 14px 18px;
-    border: 1px solid var(--sg-border);
-    border-radius: 3px;
-    background: var(--sg-card);
-    box-shadow: none;
+    display: block; padding: 14px 26px 14px 0;
+    border-left: 1px solid var(--sg-border);
+    background: none; box-shadow: none; border-radius: 0;
   }
-  .sg-home .sg-mock-trust .sg-trust-icon {
-    width: 34px; height: 34px; flex: none;
-    display: inline-flex; align-items: center; justify-content: center;
-    border: 1px solid var(--sg-border); border-radius: 2px;
-    background: var(--sg-ivory); color: var(--sg-gold-text);
+  .sg-home .sg-mock-trust li + li { padding-left: 26px; }
+  .sg-home .sg-mock-trust .sg-home-num {
+    display: block; font: 400 20px/1 var(--sg-serif); color: var(--sg-green); margin-bottom: 8px;
   }
   .sg-home .sg-mock-trust strong {
-    display: block; font: 600 15px/1.3 Inter, Arial, sans-serif; color: var(--sg-ink);
+    display: block; font: 600 16px/1.3 Inter, Arial, sans-serif; color: var(--sg-ink);
   }
   .sg-home .sg-mock-trust span.sub {
-    display: block; margin-top: 4px; font-size: 13px; line-height: 1.45; color: var(--sg-muted);
+    display: block; margin-top: 5px; font-size: 13px; line-height: 1.5; color: var(--sg-muted);
   }
   .sg-home .sg-home-intro {
-    margin: 12px 0 0; max-width: 560px; font-size: 15px; line-height: 1.6; color: var(--sg-muted);
-  }
-  .sg-home .sg-home-head-row {
-    display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    margin: 12px 0 0; max-width: 520px; font-size: 15px; line-height: 1.6; color: var(--sg-muted);
   }
   .sg-home .sg-home-table-actions { margin-top: 20px; }
-
-  /* 4x2 Commodity Visual Photo Grid */
-  .sg-home .sg-commodity-grid {
-    margin-top: 28px;
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px;
-  }
-  .sg-home .sg-commodity-card {
-    display: flex; flex-direction: column;
-    border: 1px solid var(--sg-border); border-radius: 3px;
-    background: var(--sg-card); overflow: hidden;
-    text-decoration: none; color: inherit;
-    transition: border-color 0.16s ease, background-color 0.16s ease;
-  }
-  .sg-home .sg-commodity-card:hover {
-    border-color: var(--sg-green);
-    background: var(--sg-ivory);
-  }
-  .sg-home .sg-commodity-card .sg-commodity-img {
-    aspect-ratio: 3 / 2; overflow: hidden; background: var(--sg-ivory);
-    border-bottom: 1px solid var(--sg-border);
-  }
-  .sg-home .sg-commodity-card .sg-commodity-img img {
-    width: 100%; height: 100%; object-fit: cover; display: block;
-    transition: transform 0.35s ease;
-  }
-  .sg-home .sg-commodity-card:hover .sg-commodity-img img {
-    transform: scale(1.03);
-  }
-  .sg-home .sg-commodity-card .sg-commodity-body {
-    padding: 16px; display: flex; flex-direction: column; flex: 1; justify-content: space-between;
-  }
-  .sg-home .sg-commodity-card .sg-commodity-title-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  }
-  .sg-home .sg-commodity-card h3 {
-    margin: 0; font: 700 16px/1.3 var(--sg-serif); color: var(--sg-ink);
-  }
-  .sg-home .sg-commodity-card .sg-commodity-title-row svg {
-    color: var(--sg-gold-text); flex: none;
-  }
-  .sg-home .sg-commodity-card p {
-    margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: var(--sg-muted);
-  }
-  .sg-home .sg-commodity-card .sg-commodity-meta {
-    margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--sg-border);
-    font-size: 11.5px; color: var(--sg-green); font-weight: 600;
-    font-variant-numeric: tabular-nums;
-  }
 
   /* Data tables: hairline, 14px/1.5, 2px radius, no shadow */
   .sg-home .sg-home-table {
@@ -435,7 +348,6 @@ const homeStyles = `
   }
   .sg-home .sg-home-table table {
     width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5;
-    font-variant-numeric: tabular-nums;
   }
   .sg-home .sg-home-table caption {
     text-align: left; padding: 12px 18px; font: 600 11px/1.4 Inter, Arial, sans-serif;
@@ -457,69 +369,48 @@ const homeStyles = `
   }
   .sg-home .sg-home-table a:hover { color: var(--sg-gold-text); }
 
-  /* Capabilities: 6-column architectural grid on desktop */
+  /* Capabilities: numbered editorial list, no icon cards */
   .sg-home .sg-mock-capabilities {
-    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin-top: 26px;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; margin-top: 22px;
   }
   .sg-home .sg-mock-capabilities > div {
-    display: flex; flex-direction: column; padding: 18px 16px;
-    border: 1px solid var(--sg-border); border-radius: 3px; background: var(--sg-card);
+    display: block; padding: 16px 0; border-top: 1px solid var(--sg-border);
   }
-  .sg-home .sg-mock-capabilities .sg-cap-head {
-    display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;
-  }
-  .sg-home .sg-mock-capabilities .sg-cap-icon {
-    width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;
-    border: 1px solid var(--sg-border); border-radius: 2px;
-    background: var(--sg-ivory); color: var(--sg-green);
-  }
-  .sg-home .sg-mock-capabilities .sg-cap-num {
-    font: 600 11px/1 var(--sg-serif); color: var(--sg-gold-text); font-variant-numeric: tabular-nums;
-  }
+  .sg-home .sg-mock-capabilities > div:nth-child(1),
+  .sg-home .sg-mock-capabilities > div:nth-child(2) { border-top: 0; padding-top: 0; }
   .sg-home .sg-mock-capabilities h3 {
-    margin: 0; font: 700 15px/1.3 var(--sg-serif); color: var(--sg-ink);
+    display: flex; gap: 10px; align-items: baseline; margin: 0;
+    font: 700 17px/1.3 var(--sg-serif); color: var(--sg-ink);
   }
-  .sg-home .sg-mock-capabilities p { margin: 8px 0 0; font-size: 13px; line-height: 1.55; color: var(--sg-muted); }
+  .sg-home .sg-mock-capabilities h3 span { font: 400 15px/1 var(--sg-serif); color: var(--sg-gold-text); }
+  .sg-home .sg-mock-capabilities p { margin: 8px 0 0; font-size: 15px; line-height: 1.65; color: var(--sg-muted); }
 
-  /* Resources: 4-column photo cards */
+  /* Resources: two-column hairline links */
   .sg-home .sg-mock-resources {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 26px;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin-top: 22px;
   }
   .sg-home .sg-mock-resources a {
-    display: flex; flex-direction: column;
-    border: 1px solid var(--sg-border); border-radius: 3px; background: var(--sg-card);
-    overflow: hidden; text-decoration: none; color: inherit;
-    transition: border-color 0.16s ease, background-color 0.16s ease;
+    display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    padding: 18px 4px; border-top: 1px solid var(--sg-border);
   }
-  .sg-home .sg-mock-resources a:hover { border-color: var(--sg-green); background: var(--sg-ivory); }
-  .sg-home .sg-mock-resources .sg-res-img {
-    aspect-ratio: 16 / 9; overflow: hidden; background: var(--sg-ivory);
-    border-bottom: 1px solid var(--sg-border);
-  }
-  .sg-home .sg-mock-resources .sg-res-img img {
-    width: 100%; height: 100%; object-fit: cover; display: block;
-  }
-  .sg-home .sg-mock-resources .sg-res-body {
-    padding: 16px; display: flex; flex-direction: column; flex: 1; justify-content: space-between;
-  }
-  .sg-home .sg-mock-resources h3 { font: 700 15px/1.35 var(--sg-serif); color: var(--sg-ink); margin: 0 0 6px; }
-  .sg-home .sg-mock-resources p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--sg-muted); }
-  .sg-home .sg-mock-resources .sg-res-link {
-    margin-top: 12px; display: inline-flex; align-items: center; gap: 6px;
-    font-size: 12px; font-weight: 600; color: var(--sg-green);
-  }
+  .sg-home .sg-mock-resources a:hover { background: none; }
+  .sg-home .sg-mock-resources h3 { font: 700 17px/1.3 var(--sg-serif); color: var(--sg-ink); margin: 0 0 4px; }
+  .sg-home .sg-mock-resources p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--sg-muted); }
+  .sg-home .sg-mock-resources svg { color: var(--sg-green); flex: none; }
 
-  /* Quality checks: hairline two-column list with gold checkmarks */
+  /* Quality checks: hairline two-column list, no icon circles */
   .sg-home .sg-mock-quality ul {
-    list-style: none; padding: 0; margin: 16px 0 0;
+    list-style: none; padding: 0; margin: 14px 0 0;
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px;
   }
   .sg-home .sg-mock-quality li {
-    display: flex; align-items: flex-start; gap: 10px; padding: 11px 0;
-    border-top: 1px solid var(--sg-border);
+    display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid var(--sg-border);
     font-size: 14px; line-height: 1.5; color: var(--sg-ink);
   }
-  .sg-home .sg-mock-quality li svg { color: var(--sg-gold-text); flex: none; margin-top: 2px; }
+  .sg-home .sg-mock-quality li::before {
+    content: ""; width: 5px; height: 5px; margin-top: 7px; background: var(--sg-gold); flex: none;
+  }
+  .sg-home .sg-mock-quality li svg { display: none; }
 
   /* FAQ: clean hairline details */
   .sg-home .sg-mock-faq { display: grid; grid-template-columns: 3.2fr 7fr; gap: 40px; align-items: start; }
@@ -537,18 +428,13 @@ const homeStyles = `
   .sg-home .sg-mock-faq details a { color: var(--sg-green); text-decoration: underline; text-underline-offset: 3px; }
   .sg-home .sg-mock-faq details a:hover { color: var(--sg-gold-text); }
 
-  @media (max-width: 1180px) {
-    .sg-home .sg-commodity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .sg-home .sg-mock-capabilities { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .sg-home .sg-mock-resources { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
   @media (max-width: 1023px) {
-    .sg-home .sg-mock-trust ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sg-home .sg-mock-trust ul { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 6px; }
+    .sg-home .sg-mock-trust li, .sg-home .sg-mock-trust li + li { padding-left: 18px; }
     .sg-home .sg-mock-faq { grid-template-columns: 1fr; gap: 22px; }
   }
   @media (max-width: 767px) {
-    .sg-home .sg-mock-trust ul,
-    .sg-home .sg-commodity-grid,
+    .sg-home .sg-mock-trust ul { grid-template-columns: 1fr; }
     .sg-home .sg-mock-capabilities,
     .sg-home .sg-mock-resources,
     .sg-home .sg-mock-quality ul { grid-template-columns: 1fr; }
@@ -604,89 +490,75 @@ function HomePage() {
       <aside className="sg-mock-trust" id="why" aria-label="Company at a glance">
         <ul className="sg-container">
           <li>
-            <span className="sg-trust-icon" aria-hidden="true">
-              <PackageCheck size={17} />
-            </span>
+            <span className="sg-home-num" aria-hidden="true">01</span>
             <div>
-              <strong>Product Portfolio</strong>
-              <span className="sub">49 export lines · Grades &amp; ITC-HS codes</span>
+              <strong>49 export lines</strong>
+              <span className="sub">Grades, ITC-HS codes &amp; packing per commodity</span>
             </div>
           </li>
           <li>
-            <span className="sg-trust-icon" aria-hidden="true">
-              <ShieldCheck size={17} />
-            </span>
+            <span className="sg-home-num" aria-hidden="true">02</span>
             <div>
-              <strong>Quality Assured</strong>
-              <span className="sub">Multi-stage lot &amp; lab inspections</span>
+              <strong>3 gateway ports</strong>
+              <span className="sub">JNPT, Mundra &amp; Chennai</span>
             </div>
           </li>
           <li>
-            <span className="sg-trust-icon" aria-hidden="true">
-              <Globe2 size={17} />
-            </span>
+            <span className="sg-home-num" aria-hidden="true">03</span>
             <div>
-              <strong>International Supply</strong>
-              <span className="sub">JNPT, Mundra &amp; Chennai · MOQ 1 FCL</span>
+              <strong>MOQ 1 FCL</strong>
+              <span className="sub">20ft or 40ft, dry or reefer</span>
             </div>
           </li>
           <li>
-            <span className="sg-trust-icon" aria-hidden="true">
-              <FileCheck2 size={17} />
-            </span>
+            <span className="sg-home-num" aria-hidden="true">04</span>
             <div>
-              <strong>Export Compliance</strong>
-              <span className="sub">GST, DGFT IEC &amp; CDB registered</span>
+              <strong>GST · IEC · CDB</strong>
+              <span className="sub">Registered for export readiness</span>
             </div>
           </li>
         </ul>
       </aside>
 
-      {/* ---------------- CATALOGUE (4x2 visual commodity grid) ---------------- */}
+      {/* ---------------- CATALOGUE (data table) ---------------- */}
       <section className="sg-container sg-section" id="products">
-        <div className="sg-home-head sg-home-head-row">
-          <div>
-            <Eyebrow>Our Products</Eyebrow>
-            <h2>Our Agricultural Commodities</h2>
-            <p className="lead">
-              Eight commodity groups spanning 49 export lines — sourced from India's primary
-              producing clusters with full ITC-HS codes and container loadability.
-            </p>
-          </div>
+        <div className="sg-home-head">
+          <Eyebrow>Commodity Catalogue</Eyebrow>
+          <h2>Eight commodity groups, 49 export lines</h2>
+          <p className="lead">
+            Every group lists anchor lines, the producing cluster and standard packing. Full grades,
+            ITC-HS codes and container loadability are in the catalogue.
+          </p>
+        </div>
+        <div className="sg-home-table">
+          <table>
+            <caption>Commodity groups — anchor lines, origin &amp; packing</caption>
+            <thead>
+              <tr>
+                <th scope="col">Group</th>
+                <th scope="col">Anchor lines</th>
+                <th scope="col">Producing cluster</th>
+                <th scope="col">Standard packing</th>
+              </tr>
+            </thead>
+            <tbody>
+              {catalogue.map((row) => (
+                <tr key={row.filters}>
+                  <td>
+                    <a href={portfolioLink(row.filters)}>{row.name}</a>
+                  </td>
+                  <td>{row.anchor}</td>
+                  <td>{row.origin}</td>
+                  <td>{row.packing}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="sg-home-table-actions">
           <a className="sg-text-link" href="/products">
             View Full Catalogue <ArrowRight size={17} aria-hidden="true" />
           </a>
-        </div>
-        <div className="sg-commodity-grid">
-          {catalogue.map((row) => {
-            const img = sheshaanImage(row.image);
-            return (
-              <a key={row.filters} className="sg-commodity-card" href={portfolioLink(row.filters)}>
-                <div className="sg-commodity-img">
-                  <img
-                    src={img.src}
-                    width={img.width}
-                    height={img.height}
-                    loading="lazy"
-                    decoding="async"
-                    alt={img.alt}
-                  />
-                </div>
-                <div className="sg-commodity-body">
-                  <div>
-                    <div className="sg-commodity-title-row">
-                      <h3>{row.name}</h3>
-                      <ArrowRight size={15} aria-hidden="true" />
-                    </div>
-                    <p>{row.anchor}</p>
-                  </div>
-                  <div className="sg-commodity-meta">
-                    {row.origin} · {row.packing}
-                  </div>
-                </div>
-              </a>
-            );
-          })}
         </div>
       </section>
 
@@ -695,34 +567,34 @@ function HomePage() {
         <div className="sg-container sg-section sg-mock-editorial">
           <figure className="sg-sourcing-photo">
             <img
-              {...sheshaanImage("company/sourcing-partnership.webp")}
+              {...sheshaanImage("company/sourcing-market.webp")}
               loading="lazy"
               decoding="async"
-              alt="Farmer and agricultural sourcing specialist inspecting crop quality in the field"
+              alt="Red onion — Nashik, Maharashtra, 45–65 mm, sorted at the market"
             />
-            <figcaption>Direct farm-gate &amp; packhouse sourcing across Indian producing clusters</figcaption>
+            <figcaption>Red onion lot — Nashik, Maharashtra, sorted for grading</figcaption>
           </figure>
           <div>
             <Eyebrow>About Sheshaan Global</Eyebrow>
             <h2>
-              Your Sourcing Partner
+              A merchant exporter working
               <br />
-              in Indian Agriculture
+              from India to the world.
             </h2>
             <p>
-              Sheshaan Global is an Indian agricultural commodities merchant exporter. We work
-              closely with farmers, producer groups and processing partners to supply importers,
-              distributors and food manufacturers worldwide.
+              Sheshaan Global is an Indian agricultural commodities merchant exporter. We work with
+              producers and processing partners to supply importers, distributors and food
+              manufacturers.
             </p>
             <p>
               Orders are sourced against the buyer's grade, packing and destination. The agreed
-              specification is documented before procurement, guiding inspection and keeping repeat
-              lots consistent.
+              specification is documented before procurement, so it guides inspection and keeps
+              repeat lots consistent.
             </p>
             <div className="sg-mock-about-points">
-              <span>Trusted sourcing across Nashik, Vapi &amp; Unjha clusters</span>
-              <span>Farmer &amp; packhouse producer network</span>
-              <span>Consistent quality, COA + phytosanitary on every lot</span>
+              <span>Sourced from Nashik, Vapi &amp; Unjha producing clusters</span>
+              <span>MOQ 1 FCL — 20ft/40ft or air</span>
+              <span>COA + phytosanitary on every lot</span>
             </div>
             <a className="sg-text-link" href="/about">
               About Sheshaan Global <ArrowRight size={16} aria-hidden="true" />
@@ -772,28 +644,23 @@ function HomePage() {
         </div>
       </section>
 
-      {/* ---------------- CAPABILITIES (6-column architectural grid) ---------------- */}
+      {/* ---------------- CAPABILITIES (numbered editorial) ---------------- */}
       <section className="sg-container sg-section" id="capabilities">
         <div className="sg-home-head">
           <Eyebrow>Export Capabilities</Eyebrow>
-          <h2>End-to-End Export Support</h2>
+          <h2>What we handle from order to arrival</h2>
           <p className="lead">
             Sourcing, inspection, packaging, documentation and shipment coordination — one desk
             from the first requirement to the port of discharge.
           </p>
         </div>
         <div className="sg-mock-capabilities">
-          {capabilities.map(({ title: capTitle, text, Icon }, i) => (
+          {capabilities.map(([capTitle, text], i) => (
             <div key={capTitle}>
-              <div className="sg-cap-head">
-                <span className="sg-cap-icon" aria-hidden="true">
-                  <Icon size={16} />
-                </span>
-                <span className="sg-cap-num" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-              </div>
-              <h3>{capTitle}</h3>
+              <h3>
+                <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                {capTitle}
+              </h3>
               <p>{text}</p>
             </div>
           ))}
@@ -813,18 +680,15 @@ function HomePage() {
             <figcaption>Lab panel on a commodity sample</figcaption>
           </figure>
           <div>
-            <Eyebrow>Quality Assurance</Eyebrow>
-            <h2>Quality Without Compromise</h2>
+            <Eyebrow>Quality</Eyebrow>
+            <h2>Quality parameters agreed before dispatch</h2>
             <p className="sg-home-intro">
               Limits are set against the commodity, end use and destination. A certificate of
               analysis and, where applicable, a phytosanitary certificate accompany each lot.
             </p>
             <ul>
               {checks.map((check) => (
-                <li key={check}>
-                  <Check size={15} aria-hidden="true" />
-                  <span>{check}</span>
-                </li>
+                <li key={check}>{check}</li>
               ))}
             </ul>
             <a className="sg-text-link" href="/quality">
@@ -864,39 +728,22 @@ function HomePage() {
         <ExportProcess detailed />
       </section>
 
-      {/* ---------------- RESOURCES (4-card photo grid) ---------------- */}
+      {/* ---------------- RESOURCES ---------------- */}
       <section className="sg-container sg-section" id="resources">
         <div className="sg-home-head">
           <Eyebrow>Trade Resources</Eyebrow>
-          <h2>Buyer Guides &amp; Market Insights</h2>
+          <h2>Buyer guides &amp; market reference</h2>
         </div>
         <div className="sg-mock-resources">
-          {resourceItems.map((item) => {
-            const img = sheshaanImage(item.image);
-            return (
-              <a key={item.href} href={item.href}>
-                <div className="sg-res-img">
-                  <img
-                    src={img.src}
-                    width={img.width}
-                    height={img.height}
-                    loading="lazy"
-                    decoding="async"
-                    alt={img.alt}
-                  />
-                </div>
-                <div className="sg-res-body">
-                  <div>
-                    <h3>{item.name}</h3>
-                    <p>{item.text}</p>
-                  </div>
-                  <span className="sg-res-link">
-                    Read Guide <ArrowRight size={14} aria-hidden="true" />
-                  </span>
-                </div>
-              </a>
-            );
-          })}
+          {resourceItems.map((item) => (
+            <a key={item.href} href={item.href}>
+              <div>
+                <h3>{item.name}</h3>
+                <p>{item.text}</p>
+              </div>
+              <ArrowRight size={18} aria-hidden="true" />
+            </a>
+          ))}
         </div>
       </section>
 

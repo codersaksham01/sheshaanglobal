@@ -77,7 +77,7 @@ function ExportsHubRoutePage() {
             Request Corridor Quotation <ArrowRight size={16} aria-hidden="true" />
           </Link>
           <Link to="/products" className="sg-button sg-button-outline">
-            Browse 49-Commodity Catalogue
+            Browse 106-SKU Catalogue
           </Link>
         </div>
       </section>

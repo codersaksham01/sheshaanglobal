@@ -19,7 +19,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteNavbar } from "../components/SiteNavbar";
 import { Toaster } from "../components/ui/sonner";
-import { DEFAULT_KEYWORDS, DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "../lib/seo";
+import { DEFAULT_KEYWORDS, SITE_NAME } from "../lib/seo";
 import { ORGANIZATION_JSONLD } from "../lib/site";
 
 function NotFoundComponent() {
@@ -94,24 +94,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
       { property: "og:site_name", content: SITE_NAME },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: SITE_URL + "/" },
-      { property: "og:image", content: DEFAULT_OG_IMAGE },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Sheshaan Global — Indian agricultural commodities exporter" },
-      { property: "og:locale", content: "en_US" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@sheshaanglobal" },
-      { name: "twitter:image", content: DEFAULT_OG_IMAGE },
-      { name: "theme-color", content: "#173B28" },
+      { name: "theme-color", content: "#0C241B" },
       { name: "format-detection", content: "telephone=yes" },
-      { name: "msvalidate.01", content: "220260664B862A3A28DB3917C5DCE05C" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      // Premium reconciliation layer — loaded after app CSS so it finalizes the
-      // trading-house system across every page (see public/sg-premium.css).
-      { rel: "stylesheet", href: "/sg-premium.css" },
       {
         rel: "preload",
         as: "font",
@@ -148,6 +135,8 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
+        {/* Bing site-verification (kept inline so the head() array stays lean) */}
+        <meta name="msvalidate.01" content="220260664B862A3A28DB3917C5DCE05C" />
         {/* Anti-Duplicate Staging Defense: Strictly block lovable.app staging domain from search engine indexing */}
         <script
           dangerouslySetInnerHTML={{
@@ -216,9 +205,9 @@ function RootComponent() {
       <div className="sg-route" id="main-content" tabIndex={-1}>
         <motion.div
           key={pathname}
-          initial={!hasMounted || reducedMotion ? false : { opacity: 0, y: 10 }}
-          animate={hasMounted && !reducedMotion ? { opacity: 1, y: 0 } : undefined}
-          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          initial={hasMounted && !reducedMotion ? { opacity: 0 } : false}
+          animate={hasMounted && !reducedMotion ? { opacity: 1 } : undefined}
+          transition={{ duration: 0.18, ease: "easeOut" }}
         >
           <Outlet />
         </motion.div>

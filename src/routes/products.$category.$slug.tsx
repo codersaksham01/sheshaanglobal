@@ -1,6 +1,11 @@
 import { ArrowRight } from "lucide-react";
 import { createFileRoute, Link, Outlet, notFound, useRouterState } from "@tanstack/react-router";
-import { getProductByCategoryAndSlug, getProductsByCategory } from "@/lib/empirical-products";
+import {
+  CATEGORY_SLUG_ALIASES,
+  CATEGORIES,
+  getProductByCategoryAndSlug,
+  getProductsByCategory,
+} from "@/lib/empirical-products";
 import {
   buildB2BFaqs,
   buildCorporationSchema,
@@ -10,17 +15,34 @@ import {
   buildProductSchema,
 } from "../../data/schemas";
 import { absoluteUrl, SITE_URL } from "@/lib/seo";
+import { company } from "@/lib/company";
 import { RfqModal } from "../../components/RfqModal";
 import { ContainerLoadingCalculator } from "@/components/ContainerLoadingCalculator";
 import { SpecSheetDownloadModal } from "@/components/SpecSheetDownloadModal";
 
-const WHATSAPP_NUMBER = "919527600745";
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** Slugs that have a dedicated static landing page; that page is canonical. */
+const STATIC_LANDINGS: Record<string, string> = {
+  "fresh-onion-exporter-india": "/products/fresh-onions-exporter-india",
+  "green-chilli-exporter-india": "/products/green-chillies-exporter",
+  "mature-coconut-exporter-india": "/products/coconut-exporter-india",
+  "basmati-rice-exporter-india": "/products/indian-basmati-rice",
+  "split-pulses-dal-exporter-india": "/products/pulses-lentils-exporter",
+  "cumin-seeds-jeera-exporter-india": "/products/spices-masalas-exporter",
+};
+
+function normalizeCategory(category: string): string | undefined {
+  const mapped = CATEGORY_SLUG_ALIASES[category] ?? category;
+  return CATEGORIES.some((c) => c.slug === mapped) ? mapped : undefined;
+}
 
 export const Route = createFileRoute("/products/$category/$slug")({
   loader: ({ params }) => {
-    const product = getProductByCategoryAndSlug(params.category, params.slug);
-    if (!product) throw notFound();
+    const mappedCategory = normalizeCategory(params.category);
+    if (!mappedCategory) throw notFound();
+    const product = getProductByCategoryAndSlug(mappedCategory, params.slug);
+    if (!product || product.categorySlug !== mappedCategory) throw notFound();
     return { product };
   },
   head: ({ loaderData, match, matches }) => {
@@ -35,8 +57,21 @@ export const Route = createFileRoute("/products/$category/$slug")({
     }
     const { product } = loaderData;
     const url = `${SITE_URL}/products/${product.categorySlug}/${product.slug}`;
+    const staticLanding = STATIC_LANDINGS[product.slug];
+    const canonicalHref = staticLanding ? `${SITE_URL}${staticLanding}` : url;
     const img = absoluteUrl(product.image || "/logo.png");
     const faqs = buildB2BFaqs(product);
+    const productSchema = {
+      ...buildProductSchema(product),
+      offers: {
+        "@type": "Offer",
+        priceCurrency: "INR",
+        price: 0,
+        availability: "https://schema.org/InStock",
+        url: url,
+        seller: { "@id": `${SITE_URL}/#corporation` },
+      },
+    };
 
     return {
       meta: [
@@ -54,14 +89,14 @@ export const Route = createFileRoute("/products/$category/$slug")({
         { property: "og:image", content: img },
         {
           property: "og:image:alt",
-          content: `${product.name} Exporter in India — Sheshaan Global`,
+          content: `${product.name} (HS ${product.hsCode}) — ${product.originCluster}`,
         },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: product.seoTitle },
         { name: "twitter:description", content: product.metaDescription },
         { name: "twitter:image", content: img },
       ],
-      links: [{ rel: "canonical", href: url }],
+      links: [{ rel: "canonical", href: canonicalHref }],
       scripts: [
         {
           type: "application/ld+json",
@@ -69,7 +104,7 @@ export const Route = createFileRoute("/products/$category/$slug")({
         },
         {
           type: "application/ld+json",
-          children: JSON.stringify(buildProductSchema(product)),
+          children: JSON.stringify(productSchema),
         },
         {
           type: "application/ld+json",
@@ -98,15 +133,15 @@ function CommodityCategorySlugPage() {
   );
   const faqs = buildB2BFaqs(product);
 
-  const directWhatsAppUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  const directWhatsAppUrl = `https://wa.me/${company.whatsappRaw}?text=${encodeURIComponent(
     `Hello Sheshaan Global Export Desk,\nI am requesting an official FOB/CIF quotation for:\n• Commodity: ${product.name} (HS Code: ${product.hsCode})\n• Grade: ${product.specs.primaryGrade}\n• Loadability: ${product.logistics.container40ft}\nPlease share current pricing and shipment lead time.`,
   )}`;
 
-  const lotInspectionWhatsAppUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  const lotInspectionWhatsAppUrl = `https://wa.me/${company.whatsappRaw}?text=${encodeURIComponent(
     `Hello Sheshaan Global Export Desk,\nPlease share current harvest lot photos, Lab Certificate of Analysis (COA), and FCL quotation for:\n• Commodity: ${product.name} (HS Code: ${product.hsCode})\n• Grade: ${product.specs.primaryGrade}`,
   )}`;
 
-  const directEmailQuoteUrl = `mailto:info@sheshaanglobal.com?subject=${encodeURIComponent(
+  const directEmailQuoteUrl = `mailto:${company.email}?subject=${encodeURIComponent(
     `B2B Export RFQ: ${product.name} (HS Code ${product.hsCode})`,
   )}&body=${encodeURIComponent(
     `Hello Sheshaan Global Export Desk,\n\nWe would like to request an official FOB/CIF export quotation for:\n• Commodity: ${product.name} (HS Code: ${product.hsCode})\n• Preferred Grade/Calibration: ${product.specs.primaryGrade}\n• Container Loadability: ${product.logistics.container40ft}\n• Destination Port & Country:\n• Target Quantity (FCL):\n\nThank you.`,
@@ -172,7 +207,7 @@ function CommodityCategorySlugPage() {
                     Gateway Loading Ports
                   </div>
                   <div className="mt-1 text-sm font-bold text-emerald-300">
-                    Nhava Sheva (JNPT) / Mundra
+                    {product.logistics.gatewayPorts.join(" / ")}
                   </div>
                 </div>
               </div>
@@ -202,13 +237,13 @@ function CommodityCategorySlugPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-[#1da851]"
                 >
-                  WhatsApp Trade Desk (+91 95276 00745)
+                  WhatsApp Trade Desk ({company.whatsapp})
                 </a>
                 <a
                   href={directEmailQuoteUrl}
                   className="inline-flex items-center justify-center rounded-full border border-slate-500 bg-slate-800/80 px-6 py-3.5 text-sm font-bold text-white shadow-lg transition hover:border-white hover:bg-slate-700"
                 >
-                  Email Quote (info@sheshaanglobal.com)
+                  Email Quote ({company.email})
                 </a>
               </div>
             </div>
@@ -217,7 +252,7 @@ function CommodityCategorySlugPage() {
               <div className="rounded-2xl border border-slate-700 bg-slate-900/90 p-6 shadow-2xl">
                 <img
                   src={product.image}
-                  alt={product.name}
+                  alt={`${product.name} (HS ${product.hsCode}) — ${product.originCluster}`}
                   className="mb-5 aspect-video w-full object-cover"
                   width="640"
                   height="360"
@@ -265,14 +300,15 @@ function CommodityCategorySlugPage() {
         <section className="grid gap-6 lg:grid-cols-12">
           <div className="rounded-2xl border-2 border-emerald-500/40 bg-emerald-50/70 p-6 lg:col-span-5">
             <div className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
-              ✓ Live Packhouse Video &amp; COA Verification
+              On-request lot video &amp; COA
             </div>
             <h2 className="mt-3 text-lg font-bold text-slate-900">
-              Live Grading Video, Lab COA &amp; Stuffing Proof
+              On-request lot video &amp; COA
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-700">
-              &ldquo;Buyers can specify lot photographs, inspection reports and a certificate of
-              analysis when requesting a quotation.&rdquo;
+              Buyers can request lot photographs, a certificate of analysis and third-party
+              inspection reports with a quotation. Shared on request for the specific lot in
+              question.
             </p>
             <a
               href={lotInspectionWhatsAppUrl}
@@ -280,7 +316,7 @@ function CommodityCategorySlugPage() {
               rel="noopener noreferrer"
               className="mt-4 inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-emerald-800"
             >
-              Request Current Lot Photos &amp; Lab COA →
+              Request lot photos &amp; COA →
             </a>
           </div>
 
@@ -289,7 +325,7 @@ function CommodityCategorySlugPage() {
               Third-Party Quality Inspection &amp; Quarantine Seals
             </div>
             <h2 className="mt-1 text-lg font-bold text-slate-900">
-              Mandatory Pre-Shipment Verification &amp; Phytosanitary Clearance
+              Pre-shipment Inspection &amp; Phytosanitary Clearance
             </h2>
             <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {[
@@ -310,7 +346,7 @@ function CommodityCategorySlugPage() {
                 },
                 {
                   badge: "GOVT. PHYTO",
-                  title: "NPPO / APEDA",
+                  title: "NPPO India",
                   sub: "Official Phytosanitary & Fumigation",
                 },
               ].map((seal) => (
@@ -338,7 +374,7 @@ function CommodityCategorySlugPage() {
         <section className="rounded-2xl border-l-4 border-[#173B28] bg-slate-50 p-6 sm:p-8 shadow-sm">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <span className="text-xs font-bold uppercase tracking-widest text-[#173B28]">
-              Verified Export Trade Dossier • APEDA &amp; FSSAI Registered
+              Export Dossier • {product.certifications.slice(0, 3).join(" • ")}
             </span>
             <span className="text-xs font-mono text-slate-500">
               Entity ID: {product.sku} | HS {product.hsCode}
@@ -478,7 +514,7 @@ function CommodityCategorySlugPage() {
 
         <section>
           <h2 className="text-2xl font-bold text-slate-900">
-            12-Month Harvest Seasonality &amp; Price Hedging Calendar
+            Harvest &amp; Export Availability Calendar
           </h2>
           <p className="mt-1 text-sm text-slate-600">
             Sowing Window: <strong>{product.harvestCalendar.sowingWindow}</strong> | Harvest Window:{" "}
@@ -514,14 +550,26 @@ function CommodityCategorySlugPage() {
             Frequently Asked Questions — {product.name} Export from India
           </h2>
           <div className="mt-6 space-y-4">
-            {faqs.map((faq) => (
-              <div
+            {faqs.map((faq, i) => (
+              <details
                 key={faq.question}
                 className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
               >
-                <h3 className="text-base font-bold text-slate-900">{faq.question}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{faq.answer}</p>
-              </div>
+                <summary
+                  className="flex cursor-pointer list-none items-start justify-between gap-4 text-base font-bold text-slate-900"
+                  aria-controls={`faq-${i}`}
+                  aria-expanded="false"
+                  onClick={(e) => {
+                    const details = e.currentTarget.parentElement as HTMLDetailsElement;
+                    e.currentTarget.setAttribute("aria-expanded", String(details.open));
+                  }}
+                >
+                  {faq.question}
+                </summary>
+                <p id={`faq-${i}`} className="mt-2 text-sm leading-relaxed text-slate-600">
+                  {faq.answer}
+                </p>
+              </details>
             ))}
           </div>
         </section>

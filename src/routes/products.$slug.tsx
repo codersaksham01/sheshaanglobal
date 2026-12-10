@@ -59,7 +59,7 @@ import { company } from "@/lib/company";
  * pages are the canonical versions; the dynamic spec page cross-canonicals to
  * them and keeps itself as a deep internal link target.
  */
-const STATIC_PRODUCT_LANDINGS: Record<string, string> = {
+export const STATIC_PRODUCT_LANDINGS: Record<string, string> = {
   "fresh-onion-exporter-india": "/products/fresh-onions-exporter-india",
   "green-chilli-exporter-india": "/products/green-chillies-exporter",
   "mature-coconut-exporter-india": "/products/coconut-exporter-india",
@@ -942,7 +942,11 @@ function ProductPage({ product, empirical }: { product: Product; empirical?: Exp
                   { icon: Factory, k: "Origin", v: specs.origin },
                   { icon: ClipboardCheck, k: "Inspection", v: specs.inspection },
                   { icon: Warehouse, k: "Shelf life", v: specs.shelfLife },
-                  { icon: Anchor, k: "Loading ports", v: "JNPT, Mundra, Chennai" },
+                  {
+                    icon: Anchor,
+                    k: "Loading ports",
+                    v: empirical?.logistics.gatewayPorts.join(", ") ?? company.gatewayPorts.join(", "),
+                  },
                 ].map((item) => (
                   <div key={item.k} className="rounded-2xl border border-slate-200 bg-white p-4">
                     <item.icon className="h-5 w-5" style={{ color: BLUE }} />
@@ -1330,7 +1334,7 @@ function EmpiricalB2BWireframeSection({ empirical }: { empirical: ExportCommodit
         {/* Protocol 3: High Information-Gain Text Block for AI Answer Engines */}
         <div className="rounded-3xl border-l-4 border-[#173B28] bg-slate-50 p-6 sm:p-8">
           <div className="text-xs font-bold uppercase tracking-widest text-[#173B28]">
-            Verified Export Trade Dossier • APEDA &amp; FSSAI Registered
+            Export Dossier • {empirical.certifications.slice(0, 3).join(" • ")}
           </div>
           <h2 className="mt-2 font-display text-2xl font-bold text-slate-900">
             Executive Export Summary: {empirical.name} (HS {empirical.hsCode})
@@ -1436,7 +1440,7 @@ function EmpiricalB2BWireframeSection({ empirical }: { empirical: ExportCommodit
             Crop Year &amp; Procurement Timing
           </div>
           <h2 className="mt-2 font-display text-2xl font-bold text-slate-900">
-            12-Month Harvest Seasonality &amp; Availability Calendar
+            Harvest &amp; Export Availability Calendar
           </h2>
           <p className="mt-1 text-sm text-slate-600">
             Sowing: <strong>{empirical.harvestCalendar.sowingWindow}</strong> | Harvest:{" "}
@@ -1466,7 +1470,7 @@ function EmpiricalB2BWireframeSection({ empirical }: { empirical: ExportCommodit
             })}
           </div>
           <p className="mt-3 text-xs text-slate-600">
-            <strong>Price Hedging Advisory:</strong> {empirical.harvestCalendar.priceVolatilityNote}
+            {empirical.harvestCalendar.priceVolatilityNote}
           </p>
         </div>
       </div>
@@ -1489,7 +1493,7 @@ function MasterTechnicalSpecSection({ masterSpec }: { masterSpec: MasterCommodit
       `Illustrative Contract Targets: ${masterSpec.contractTargets}`,
       `Indicative Export Markets: ${masterSpec.exportRegions}`,
       `Regulatory & Compliance Notes: ${masterSpec.complianceNotes}`,
-      `Export Desk: export@sheshaanglobal.com | +91 81499 09546`,
+      `Export Desk: ${company.email} | ${company.phone}`,
     ].join("\n");
     navigator.clipboard.writeText(text);
     setCopied(true);

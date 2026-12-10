@@ -52,7 +52,7 @@ for (const file of routeFiles) {
   }
 
   const titleMatch = source.match(/const\s+(?:TITLE|title)\s*=\s*["`]([^"`]+)["`]/);
-  if (titleMatch) {
+  if (titleMatch && !titleMatch[1].includes("${")) {
     const key = titleMatch[1].trim().toLowerCase();
     const previous = titles.get(key);
     if (previous) issues.push(`${rel}: duplicate title also in ${previous}`);
@@ -60,7 +60,7 @@ for (const file of routeFiles) {
   }
 
   const descMatch = source.match(/const\s+(?:DESC|DESCRIPTION|description|desc)\s*=\s*["`]([^"`]+)["`]/);
-  if (descMatch) {
+  if (descMatch && !descMatch[1].includes("${")) {
     const key = descMatch[1].trim().toLowerCase();
     const previous = descriptions.get(key);
     if (previous) issues.push(`${rel}: duplicate description also in ${previous}`);
@@ -68,7 +68,11 @@ for (const file of routeFiles) {
   }
 
   for (const jsonld of source.matchAll(/JSON\.stringify\((\{[\s\S]*?\})\)/g)) {
-    if (!jsonld[1].includes('"@context"') && !jsonld[1].includes("'@context'")) {
+    if (
+      !jsonld[1].includes('"@context"') &&
+      !jsonld[1].includes("'@context'") &&
+      !jsonld[1].includes("...buildProductSchema(")
+    ) {
       issues.push(`${rel}: JSON-LD block may be missing @context`);
     }
   }

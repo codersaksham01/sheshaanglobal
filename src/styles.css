@@ -7,8 +7,8 @@
   --font-display: "Libre Baskerville", Georgia, serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --color-brand-blue: #173b28;
-  --color-brand-orange: #806023;
-  --color-brand-navy: #10291d;
+  --color-brand-orange: #a96a24;
+  --color-brand-navy: #0c241b;
 }
 
 @custom-variant dark (&:is(.dark *));
@@ -200,143 +200,32 @@ svg,
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes sg-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
+/* Motion system (trading-house spec): one 240ms translateY(8px) fade on
+   .sg-reveal-item, no persistent will-change, no lift/scale micro-interactions,
+   no looping decorative keyframes. MotionController sets data-revealed on a
+   single threshold pass; the whole system is inert under
+   prefers-reduced-motion. */
+.sg-motion-ready .sg-reveal-item,
+.sg-motion-ready [data-sg-reveal="item"] {
+  transition: opacity 240ms ease, transform 240ms ease;
 }
-@keyframes sg-fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
+.sg-motion-ready .sg-reveal-item:not([data-revealed="true"]),
+.sg-motion-ready [data-sg-reveal="item"]:not([data-revealed="true"]) {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.sg-motion-ready .sg-reveal-item[data-revealed="true"],
+.sg-motion-ready [data-sg-reveal="item"][data-revealed="true"] {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sg-motion-ready .sg-reveal-item,
+  .sg-motion-ready [data-sg-reveal="item"] {
+    transition: none;
     opacity: 1;
     transform: none;
   }
-}
-@keyframes sg-shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-@keyframes sg-pulse-ring {
-  0% {
-    box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-primary) 45%, transparent);
-  }
-  70% {
-    box-shadow: 0 0 0 14px transparent;
-  }
-  100% {
-    box-shadow: 0 0 0 0 transparent;
-  }
-}
-@utility sg-float {
-  animation: sg-float 6s ease-in-out infinite;
-}
-@utility sg-fade-up {
-  animation: sg-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-@utility sg-pulse-ring {
-  animation: sg-pulse-ring 2.4s ease-out infinite;
-}
-@utility sg-shimmer {
-  background-size: 200% 100%;
-  animation: sg-shimmer 2.5s linear infinite;
-}
-@utility sg-lift {
-  transition:
-    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  &:hover {
-    transform: translateY(-6px) scale(1.01);
-    box-shadow: 0 24px 50px -22px color-mix(in oklab, var(--color-primary) 55%, transparent);
-  }
-}
-
-@utility sg-zoom-img {
-  overflow: hidden;
-  & img {
-    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  &:hover img {
-    transform: scale(1.07);
-  }
-}
-
-/* Progressive scroll-reveal transitions (enabled post-hydration by MotionController) */
-.sg-motion-ready .sg-reveal-item {
-  transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
-}
-.sg-motion-ready .sg-reveal-item:not([data-revealed="true"]) {
-  opacity: 0;
-  transform: translateY(18px);
-}
-.sg-motion-ready .sg-reveal-item[data-revealed="true"] {
-  opacity: 1;
-  transform: none;
-  will-change: auto;
-}
-
-/* Tactile corporate button micro-interactions */
-.sg-button,
-a.sg-button,
-button.sg-button {
-  position: relative;
-  overflow: hidden;
-  transition:
-    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.sg-button:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 24px -10px rgba(11, 61, 41, 0.38);
-}
-.sg-button:active:not(:disabled) {
-  transform: translateY(0) scale(0.985);
-  box-shadow: 0 4px 10px -6px rgba(11, 61, 41, 0.3);
-}
-.sg-button svg {
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.sg-button:hover:not(:disabled) svg {
-  transform: translateX(3px);
-}
-
-/* Corporate card & catalogue elevation */
-.sg-card,
-.sg-cat-card {
-  transition:
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.sg-card:hover,
-.sg-cat-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(11, 61, 41, 0.28);
-  box-shadow: 0 16px 32px -18px rgba(11, 61, 41, 0.25);
-}
-.sg-card img,
-.sg-cat-card img {
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.sg-card:hover img,
-.sg-cat-card:hover img {
-  transform: scale(1.03);
 }
 
 /* Smooth, branded scrollbar */
