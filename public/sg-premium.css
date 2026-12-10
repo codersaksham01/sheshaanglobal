@@ -54,7 +54,7 @@ main h2,
 .rounded-xl,
 .rounded-2xl,
 .rounded-3xl {
-  border-radius: 6px;
+  border-radius: 3px;
 }
 .shadow,
 .shadow-sm,
@@ -72,6 +72,20 @@ main h2,
   translate: 0 0 !important;
   transform: none !important;
   transition: none;
+}
+
+/* Tabular numerals across all trade tables, HS codes, and metrics */
+main table,
+main .tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Uniform editorial dark header band (for legacy dark Tailwind sections) */
+main header.bg-\[\#10291D\],
+main section.bg-slate-900,
+main header.bg-slate-900 {
+  background-color: var(--sg-deep) !important;
+  border-radius: 0 !important;
 }
 
 /* Decorative gradients → flat */

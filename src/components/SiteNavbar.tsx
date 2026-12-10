@@ -45,7 +45,7 @@ export function SiteNavbar() {
       </a>
       <div className="sg-utility">
         <div className="sg-container">
-          <span>Indian Agricultural Commodities Exporter</span>
+          <span>Indian Agricultural Commodities Exporter · JNPT · Mundra · Chennai</span>
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           <a href={`tel:+${PHONE_RAW}`}>{PHONE}</a>
           <a href={BROCHURE_URL} download>

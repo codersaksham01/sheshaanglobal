@@ -26,8 +26,6 @@ import {
   BLUE,
   ORANGE,
   NAVY,
-  EMAIL,
-  PHONE,
   BROCHURE_URL,
   PRODUCTS,
   CATALOG,
@@ -35,6 +33,7 @@ import {
   buildWhatsAppUrl,
 } from "@/lib/site";
 import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
+import { company } from "@/lib/company";
 import {
   MASTER_COMMODITIES,
   WHEAT_QUALITY_MATRIX,
@@ -47,8 +46,8 @@ import {
 } from "@/lib/master-catalog-data";
 import { SpecSheetDownloadModal } from "@/components/SpecSheetDownloadModal";
 
-const TITLE = `Indian Agri Export Catalogue & HS Codes (${MASTER_COMMODITIES.length} SKUs) | Sheshaan Global`;
-const DESC = `Official technical export catalogue of ${MASTER_COMMODITIES.length} Indian agricultural commodities with HS codes, commercial grades, contract specs, and APEDA compliance: Milling Wheat, Basmati & Non-Basmati Rice, Pulses, Spices, Oilseeds, Fresh Produce, and Processed Commodities.`;
+const TITLE = `Indian Agri-Export Catalogue: ${MASTER_COMMODITIES.length} Commodities & HS Codes | Sheshaan Global`;
+const DESC = `Working specification catalogue of ${MASTER_COMMODITIES.length} Indian export commodities: HS codes, commercial grades, contract targets, packing and compliance notes. Wheat, rice, pulses, spices, oilseeds, fresh produce and processed lines.`;
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -66,7 +65,7 @@ export const Route = createFileRoute("/products/")({
       {
         name: "keywords",
         content:
-          "Indian agri exporter product list, HS code list export India, onion HS 0703, durum wheat HS 1001, rice HS 1006, coconut HS 0801, spices exporter India, APEDA agricultural export catalogue",
+          "Indian agri exporter product list, HS code list export India, onion HS 0703, durum wheat HS 1001, rice HS 1006, coconut HS 0801, spices exporter India, agricultural export catalogue",
       },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
       { property: "og:title", content: TITLE },
@@ -122,7 +121,12 @@ export const Route = createFileRoute("/products/")({
 });
 
 type TabType =
-  "directory" | "specs-table" | "wheat-matrix" | "grade-terms" | "checklist" | "apeda-sources";
+  | "directory"
+  | "specs-table"
+  | "wheat-matrix"
+  | "grade-terms"
+  | "checklist"
+  | "regulatory-sources";
 
 function ProductsIndex() {
   const { portfolio: filters, q: initialQ } = Route.useSearch();
@@ -176,7 +180,7 @@ function ProductsIndex() {
       `Illustrative Contract Targets: ${item.contractTargets}`,
       `Target Export Regions: ${item.exportRegions}`,
       `Regulatory & Compliance Notes: ${item.complianceNotes}`,
-      `Inquiries: export@sheshaanglobal.com | +91 81499 09546`,
+      `Inquiries: ${company.email} | ${company.phone}`,
     ].join("\n");
 
     navigator.clipboard.writeText(text);
@@ -225,8 +229,8 @@ function ProductsIndex() {
               </h2>
               <p className="mt-2 max-w-3xl text-sm text-slate-600">
                 Explore the complete technical database of all {MASTER_COMMODITIES.length} export
-                products, wheat milling standards, trade terminology, pre-shipment audit checklists,
-                and official APEDA regulatory portals.
+                lines, wheat milling standards, trade terminology, the pre-shipment checklist and
+                official regulatory portals (DGFT, ITC, FSSAI, APEDA) for policy and MRL checks.
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -240,7 +244,7 @@ function ProductsIndex() {
           </div>
 
           {/* Navigation Tabs */}
-          <div className="mt-8 flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+          <div className="mt-8 flex flex-wrap gap-2 border-b border-slate-200 pb-3" role="tablist" aria-label="Catalogue sections">
             {[
               {
                 id: "directory",
@@ -273,8 +277,8 @@ function ProductsIndex() {
                 count: "12 Points",
               },
               {
-                id: "apeda-sources",
-                label: "APEDA Official Portals",
+                id: "regulatory-sources",
+                label: "Regulatory Portals",
                 icon: ExternalLink,
                 count: "7 Links",
               },
@@ -284,6 +288,10 @@ function ProductsIndex() {
               return (
                 <button
                   key={t.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  tabIndex={isActive ? 0 : -1}
                   onClick={() => setActiveTab(t.id as TabType)}
                   className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-all ${
                     isActive
@@ -355,6 +363,8 @@ function ProductsIndex() {
                 {COMMODITY_CATEGORIES.map((cat) => (
                   <button
                     key={cat}
+                    type="button"
+                    aria-pressed={selectedCat === cat}
                     onClick={() => setSelectedCat(cat)}
                     className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                       selectedCat === cat
@@ -393,7 +403,7 @@ function ProductsIndex() {
                           {img ? (
                             <img
                               src={img}
-                              alt={`${item.name} Exporter India`}
+                              alt={`${item.name} (HS ${item.hsCode}) — ${item.productForm}`}
                               width={400}
                               height={250}
                               loading="lazy"
@@ -462,13 +472,16 @@ function ProductsIndex() {
                             rel="noreferrer"
                             className="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-emerald-700"
                             title="Request quotation on WhatsApp"
+                            aria-label={`Request quotation for ${item.name} on WhatsApp`}
                           >
                             <MessageCircle className="h-3.5 w-3.5" />
                           </a>
                           <button
+                            type="button"
                             onClick={() => copySpecToClipboard(item)}
                             className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50"
                             title="Copy technical specifications"
+                            aria-label={`Copy specifications for ${item.name}`}
                           >
                             {copiedId === item.id ? (
                               <Check className="h-3.5 w-3.5 text-emerald-600" />
@@ -558,7 +571,7 @@ function ProductsIndex() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 text-slate-600">
-                    {filteredCommodities.map((item) => (
+                    {displayedCommodities.map((item) => (
                       <tr key={item.id} className="hover:bg-slate-50/80 transition-colors">
                         <td className="px-4 py-3.5 align-top font-medium text-slate-900">
                           <Link
@@ -598,9 +611,11 @@ function ProductsIndex() {
                         <td className="px-3 py-3.5 align-top whitespace-nowrap text-center">
                           <div className="flex items-center justify-center gap-1.5">
                             <button
+                              type="button"
                               onClick={() => copySpecToClipboard(item)}
                               className="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-600 hover:bg-slate-100"
                               title="Copy full spec text"
+                              aria-label={`Copy full specification text for ${item.name}`}
                             >
                               {copiedId === item.id ? (
                                 <Check className="h-3.5 w-3.5 text-emerald-600" />
@@ -627,6 +642,27 @@ function ProductsIndex() {
                   </tbody>
                 </table>
               </div>
+
+              {displayedCommodities.length < filteredCommodities.length && !q.trim() && (
+                <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount((prev) => prev + 24)}
+                    className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3 text-xs font-bold text-slate-800 shadow-sm transition hover:border-[#173B28] hover:bg-slate-50"
+                  >
+                    Load Next 24 Rows ({filteredCommodities.length - displayedCommodities.length}{" "}
+                    remaining)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount(filteredCommodities.length)}
+                    className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-xs font-bold text-white shadow-sm transition hover:opacity-90"
+                    style={{ background: BLUE }}
+                  >
+                    Show All {filteredCommodities.length} Rows
+                  </button>
+                </div>
+              )}
             </div>
           )}
 
@@ -759,7 +795,7 @@ function ProductsIndex() {
                     </div>
                     <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
                       <span className="text-emerald-700 font-semibold">
-                        ✓ Verified Trade Protocol
+                        Standard trade practice
                       </span>
                       <a
                         href={buildWhatsAppUrl({
@@ -787,13 +823,12 @@ function ProductsIndex() {
                   <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-700" />
                   <div>
                     <h3 className="font-display text-sm font-bold text-emerald-950">
-                      12-Point Institutional Pre-Shipment Verification Protocol
+                      Pre-shipment checklist — 12 checkpoints we confirm before container stuffing
                     </h3>
                     <p className="mt-1 leading-relaxed">
-                      Every commercial export consignment processed through Sheshaan Global
-                      undergoes this 12-point verification protocol prior to container stuffing and
-                      issuance of the bill of lading. Buyers can use this interactive checklist to
-                      confirm their specific contractual requirements.
+                      We run these 12 checkpoints on every consignment before it is stuffed and the
+                      bill of lading is issued. Use the checklist to tick off what your contract
+                      specifically requires.
                     </p>
                   </div>
                 </div>
@@ -803,10 +838,12 @@ function ProductsIndex() {
                 {EXPORT_CHECKLIST.map((chk) => {
                   const isChecked = checkedAuditItems[chk.id] ?? false;
                   return (
-                    <div
+                    <button
                       key={chk.id}
+                      type="button"
+                      aria-pressed={isChecked}
                       onClick={() => toggleChecklist(chk.id)}
-                      className={`cursor-pointer rounded-2xl border p-4.5 transition-all ${
+                      className={`cursor-pointer rounded-2xl border p-4 text-left transition-all ${
                         isChecked
                           ? "border-emerald-500 bg-emerald-50/40 shadow-sm"
                           : "border-slate-200 bg-white hover:border-slate-300"
@@ -836,7 +873,7 @@ function ProductsIndex() {
                           </p>
                         </div>
                       </div>
-                    </div>
+                    </button>
                   );
                 })}
               </div>
@@ -864,8 +901,8 @@ function ProductsIndex() {
             </div>
           )}
 
-          {/* TAB 6: OFFICIAL APEDA & REGULATORY PORTALS */}
-          {activeTab === "apeda-sources" && (
+          {/* TAB 6: REGULATORY & STATUTORY PORTALS */}
+          {activeTab === "regulatory-sources" && (
             <div className="mt-8 space-y-6">
               <div className="rounded-2xl border border-slate-200 bg-white p-5 text-xs text-slate-600">
                 <h3 className="font-display text-sm font-bold text-slate-900">
@@ -950,7 +987,7 @@ function ProductsIndex() {
                 <div className="relative h-44 overflow-hidden">
                   <img
                     src={p.img}
-                    alt={`${p.name} Exporter in India — Bulk Supply`}
+                    alt={`${p.name} export product — Sheshaan Global`}
                     width={480}
                     height={320}
                     loading="lazy"

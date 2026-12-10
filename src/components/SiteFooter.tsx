@@ -17,7 +17,10 @@ export function SiteFooter() {
           </a>
           <p>
             Indian merchant exporter of agricultural commodities for importers, distributors and
-            food manufacturers.
+            food manufacturers. FOB / CIF via JNPT, Mundra &amp; Chennai.
+          </p>
+          <p className="mt-3 text-xs text-white/70">
+            GST · DGFT IEC · Coconut Development Board (CDB) Registered
           </p>
         </div>
         <div>

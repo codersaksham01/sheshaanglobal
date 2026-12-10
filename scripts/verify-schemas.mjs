@@ -282,10 +282,10 @@ for (const product of PRODUCTS_CATALOG) {
     );
     errors++;
   }
-  if (
-    !product.metaDescription.includes(product.hsCode) ||
-    !product.metaDescription.includes("Nhava Sheva")
-  ) {
+  const hasGatewayPort = product.logistics.gatewayPorts.some((port) =>
+    product.metaDescription.includes(port.split(" ")[0]),
+  );
+  if (!product.metaDescription.includes(product.hsCode) || !hasGatewayPort) {
     console.error(
       `Meta description missing HS code or gateway port for ${product.slug}: ${product.metaDescription}`,
     );

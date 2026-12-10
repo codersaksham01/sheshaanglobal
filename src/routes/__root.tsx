@@ -13,7 +13,6 @@ import { useEffect, useState, type ReactNode } from "react";
 
 import { SiteFooter } from "../components/SiteFooter";
 import { FloatingWhatsApp } from "../components/FloatingWhatsApp";
-import { LoadingScreen } from "../components/LoadingScreen";
 import { ScrollProgress } from "../components/ScrollProgress";
 import { MotionController } from "../components/MotionController";
 import appCss from "../styles.css?url";
@@ -97,9 +96,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { property: "og:url", content: SITE_URL + "/" },
       { property: "og:image", content: DEFAULT_OG_IMAGE },
-      { property: "og:image:alt", content: "Sheshaan Global agricultural export company logo" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Sheshaan Global — Indian agricultural commodities exporter" },
       { property: "og:locale", content: "en_US" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:site", content: "@sheshaanglobal" },
       { name: "twitter:image", content: DEFAULT_OG_IMAGE },
       { name: "theme-color", content: "#173B28" },
       { name: "format-detection", content: "telephone=yes" },
@@ -110,11 +112,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // Premium reconciliation layer — loaded after app CSS so it finalizes the
       // trading-house system across every page (see public/sg-premium.css).
       { rel: "stylesheet", href: "/sg-premium.css" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap",
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href: "/fonts/inter-400.woff2",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href: "/fonts/libre-baskerville-700.woff2",
+        crossOrigin: "anonymous",
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
       { rel: "icon", href: "/favicon-192.png", type: "image/png", sizes: "192x192" },
@@ -138,7 +148,6 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
-        <meta name="msvalidate.01" content="220260664B862A3A28DB3917C5DCE05C" />
         {/* Anti-Duplicate Staging Defense: Strictly block lovable.app staging domain from search engine indexing */}
         <script
           dangerouslySetInnerHTML={{
@@ -199,7 +208,6 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <LoadingScreen />
       <ScrollProgress />
       <MotionController />
       <SiteNavbar />

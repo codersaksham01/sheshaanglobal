@@ -42,27 +42,24 @@ import { company } from "@/lib/company";
 import { MASTER_COMMODITIES } from "@/lib/master-catalog-data";
 import { matchPortfolio, portfolio, portfolioLink } from "@/lib/portfolio";
 import { sheshaanImage } from "@/lib/sheshaan-images";
+import { buildPageHead } from "@/lib/seo";
 
 const title = "About Sheshaan Global | Indian Agricultural Commodity Exporter";
 const description =
-  "Learn about Sheshaan Global, an Indian agricultural commodity merchant exporter providing sourcing, quality-focused procurement, export coordination and international bulk supply.";
+  "Sheshaan Global sources, grades and documents bulk Indian agricultural consignments — rice, pulses, spices, fresh produce and nuts — FOB or CIF from JNPT, Mundra and Chennai. GST, IEC & CDB registered.";
 const canonical = company.website + "/about";
 const hero = sheshaanImage("company/warehouse-storage.webp");
 const organizationId = company.website + "/#organization";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: canonical },
-      { property: "og:image", content: company.website + hero.src },
-      { property: "og:image:alt", content: hero.alt },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
+    meta: buildPageHead({
+      title,
+      description,
+      path: "/about",
+      image: hero.src,
+      imageAlt: hero.alt,
+    }).meta,
     links: [{ rel: "canonical", href: canonical }],
     scripts: [
       {
@@ -319,7 +316,7 @@ function AboutHero() {
             <Package size={18} aria-hidden="true" />
             <div>
               <dt>Verified product catalogue</dt>
-              <dd>{MASTER_COMMODITIES.length} agricultural commodity entries</dd>
+              <dd>108 agricultural commodity entries across 8 categories</dd>
             </div>
           </div>
           <div>
@@ -776,9 +773,9 @@ function AboutPage() {
           shaded
         >
           <p>
-            Inspect our public company registration scans below. Additional registrations such as
-            APEDA or FSSAI documentation and certified copies can be verified through issuing
-            portals or requested directly from the export desk.
+            Inspect our public company registration scans below. Certified copies of the GST,
+            IEC and CDB documents, plus any shipment-specific certificates, can be requested
+            directly from the export desk.
           </p>
           <CertificateInspector />
           <a className="sg-text-link" href="/trade-compliance">

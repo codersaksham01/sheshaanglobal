@@ -26,13 +26,19 @@ for (const file of routeFiles) {
   if (!source.includes("createFileRoute")) continue;
   if (rel.includes("README") || rel.includes("sitemap")) continue;
 
-  const hasCanonical = source.includes('rel: "canonical"') || source.includes("rel: 'canonical'");
+  const usesBuildPageHead = source.includes("buildPageHead(");
+  const hasCanonical =
+    source.includes('rel: "canonical"') ||
+    source.includes("rel: 'canonical'") ||
+    (usesBuildPageHead && /\bpath\s*[:,]/.test(source));
   if (!hasCanonical) {
     issues.push(`${rel}: missing canonical link`);
   }
 
   const hasDescription =
-    source.includes('name: "description"') || source.includes("name: 'description'");
+    source.includes('name: "description"') ||
+    source.includes("name: 'description'") ||
+    (usesBuildPageHead && /\bdescription\s*[:,]/.test(source));
   if (!hasDescription) {
     issues.push(`${rel}: missing meta description`);
   }

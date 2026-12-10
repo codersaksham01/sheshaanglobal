@@ -6,27 +6,38 @@ import {
   buildExportClearanceHowToSchema,
   buildRegulatoryAnnouncementSchema,
 } from "../../data/schemas";
-import { SITE_URL } from "@/lib/seo";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageHead,
+  SITE_URL,
+} from "@/lib/seo";
+
+const TITLE = "Indian Agri Export Intelligence, Crop Calendar & CHA Compliance | Sheshaan Global";
+const DESC =
+  "Live 2026 Indian agricultural harvest calendar, APEDA/FSSAI/DGFT export compliance checklist, licensed CHA customs clearance, and third-party shipping line protocols.";
+const HEAD = buildPageHead({
+  title: TITLE,
+  description: DESC,
+  path: "/trade-intelligence",
+  keywords:
+    "Indian agricultural harvest calendar 2026, APEDA FSSAI DGFT export compliance, CHA customs clearance India, container loadability matrix",
+});
 
 export const Route = createFileRoute("/trade-intelligence")({
   head: () => {
-    const url = `${SITE_URL}/trade-intelligence`;
-    const TITLE =
-      "Indian Agri Export Intelligence, Crop Calendar & CHA Compliance | Sheshaan Global";
-    const desc =
-      "Live 2026 Indian agricultural harvest calendar, APEDA/FSSAI/DGFT export compliance checklist, licensed CHA customs clearance, and third-party shipping line protocols.";
     return {
-      meta: [
-        { title: TITLE },
-        { name: "description", content: desc },
-        { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
-        { property: "og:title", content: TITLE },
-        { property: "og:description", content: desc },
-        { property: "og:type", content: "website" },
-        { property: "og:url", content: url },
-      ],
-      links: [{ rel: "canonical", href: url }],
+      meta: HEAD.meta,
+      links: HEAD.links,
       scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(
+            buildBreadcrumbJsonLd([
+              { name: "Home", path: "/" },
+              { name: "Trade Intelligence", path: "/trade-intelligence" },
+            ]),
+          ),
+        },
         {
           type: "application/ld+json",
           children: JSON.stringify(buildCorporationSchema()),

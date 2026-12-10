@@ -6,6 +6,7 @@ import {
   buildCorporationSchema,
   buildProductBreadcrumbSchema,
   buildProductFaqSchema,
+  buildProductImageObject,
   buildProductSchema,
 } from "../../data/schemas";
 import { absoluteUrl, SITE_URL } from "@/lib/seo";
@@ -69,6 +70,10 @@ export const Route = createFileRoute("/products/$category/$slug")({
         {
           type: "application/ld+json",
           children: JSON.stringify(buildProductSchema(product)),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(buildProductImageObject(product)),
         },
         {
           type: "application/ld+json",
