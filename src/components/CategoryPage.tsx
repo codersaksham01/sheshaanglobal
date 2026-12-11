@@ -80,7 +80,7 @@ export function CategoryPage({ category }: { category: CatalogueCategory }) {
       href: `/products/${item.categorySlug}/${item.slug}`,
       image: item.image,
       hsCode: item.hsCode,
-      origin: "India",
+      origin: item.originCluster,
       grades: item.varieties.join(", "),
       packaging: item.logistics.standardPackaging,
       productForm: item.specs.primaryGrade,

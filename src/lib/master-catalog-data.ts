@@ -1092,7 +1092,7 @@ export const MASTER_COMMODITIES: MasterCommoditySpec[] = [
       "Sortex purity 99.9%, moisture max 11.0%, zero live insect infestation, uniform ivory white color",
     exportRegions: "GCC (UAE, Saudi Arabia, Oman, Qatar), UK, USA, Singapore, Malaysia, Canada",
     complianceNotes:
-      "APEDA & FSSAI certified, fumigated under NSPM-12, pesticide residues compliant with Codex/EU MRLs",
+      "DGFT IEC & GST registered export; fumigated under NSPM-12, pesticide residues compliant with Codex/EU MRLs",
   },
   {
     id: 59,
@@ -1130,7 +1130,7 @@ export const MASTER_COMMODITIES: MasterCommoditySpec[] = [
       "Purity 99.8%, moisture max 10.5%, caliber size 3.2mm - 3.8mm, zero stones/mud balls",
     exportRegions: "Europe, USA, UAE, Saudi Arabia, Japan, Vietnam, Southeast Asia",
     complianceNotes:
-      "Non-GMO verified, tested for organophosphate & carbamate pesticide residues, APEDA registered",
+      "Non-GMO verified, tested for organophosphate & carbamate pesticide residues, DGFT IEC & GST registered export",
   },
   {
     id: 61,
@@ -1149,7 +1149,7 @@ export const MASTER_COMMODITIES: MasterCommoditySpec[] = [
       "Sortex clean 99.9%, moisture max 10.5%, zero synthetic food colors or added mineral oils",
     exportRegions: "GCC, United Kingdom, USA, Canada, Australia, South Africa",
     complianceNotes:
-      "APEDA/FSSAI accredited, free from live insects and animal filth, packed in food-grade multi-wall bags",
+      "Free from live insects and animal filth, packed in food-grade multi-wall bags; DGFT IEC & GST registered export",
   },
   {
     id: 62,
@@ -1189,7 +1189,7 @@ export const MASTER_COMMODITIES: MasterCommoditySpec[] = [
       "Moisture max 7.0%, zero synthetic tartrazine, free-flowing without caking agents",
     exportRegions: "Middle East, UK, USA, Canada, Australia, Singapore, New Zealand",
     complianceNotes:
-      "FSSAI & Spices Board of India approved, steam-sterilized on request, allergen declarations provided",
+      "Spices Board of India registered; steam-sterilized on request, allergen declarations provided",
   },
   {
     id: 64,
@@ -1249,7 +1249,7 @@ export const MASTER_COMMODITIES: MasterCommoditySpec[] = [
       "Acidity min 14.0%, moisture max 8.0%, zero added starch or citric acid crystals, natural tangy aroma",
     exportRegions: "GCC, United Kingdom, USA, Canada, Malaysia, Mauritius",
     complianceNotes:
-      "FSSAI compliant, sulfur dioxide <50 ppm (or SO2-free natural), certified non-GMO",
+      "Sulfur dioxide <50 ppm (or SO2-free natural), certified non-GMO; Spices Board of India registered",
   },
   {
     id: 67,
@@ -1326,7 +1326,7 @@ export const MASTER_COMMODITIES: MasterCommoditySpec[] = [
       "Moisture max 8.0%, zero spent material or added husk, steam-treated, micro limits compliant",
     exportRegions: "UK, UAE, Saudi Arabia, USA, Canada, East Africa",
     complianceNotes:
-      "Certified 100% pure spice blend, FSSAI approved, batch GC-MS tested for volatile oil integrity",
+      "100% pure spice blend, Spices Board of India registered; batch GC-MS tested for volatile oil integrity",
   },
   {
     id: 71,
@@ -1403,7 +1403,7 @@ export const MASTER_COMMODITIES: MasterCommoditySpec[] = [
       "Moisture max 9.0%, seedless ratio >99%, free from blackening or caramelization",
     exportRegions: "USA, Germany, UK, France, UAE, Japan, Canada",
     complianceNotes:
-      "FSSAI accredited, organic NPOP / USDA NOP certified lots available, free from artificial preservatives",
+      "Organic NPOP / USDA NOP certified lots available on request, free from artificial preservatives",
   },
   {
     id: 75,
@@ -1422,7 +1422,7 @@ export const MASTER_COMMODITIES: MasterCommoditySpec[] = [
       "Pre-cooled to +6°C to +8°C, relative humidity 85–90%, ventilated corrugated cartons (5kg / 10kg)",
     exportRegions: "GCC (Dubai, Doha, Kuwait, Riyadh), UK, Singapore, Malaysia",
     complianceNotes:
-      "APEDA certified, Phytosanitary certificate issued with zero fruit fly quarantine declaration",
+      "DGFT IEC & GST registered; Phytosanitary certificate issued with zero fruit fly quarantine declaration",
   },
   {
     id: 76,
@@ -1460,7 +1460,7 @@ export const MASTER_COMMODITIES: MasterCommoditySpec[] = [
       "Purity 99.8% sortex, swelling index >30 ml/g within 5 minutes, zero grit or sandy residue",
     exportRegions: "UAE, Saudi Arabia, Kuwait, UK, Malaysia, Singapore, Thailand, Canada",
     complianceNotes:
-      "FSSAI export clearance, micro tested for beverage industry compliance (zero pathogens)",
+      "DGFT IEC & GST registered; micro tested for beverage industry compliance (zero pathogens)",
   },
   {
     id: 78,
@@ -1657,7 +1657,7 @@ export const MASTER_COMMODITIES: MasterCommoditySpec[] = [
       "Moisture max 6.5%, brilliant vivid green appearance, zero yellowed/brown flakes, microbiological safety guaranteed",
     exportRegions: "USA, UK, Germany, Netherlands, UAE, Australia, Japan",
     complianceNotes:
-      "Metal detected (Ferrous 1.0mm, Non-ferrous 1.2mm, SS 1.5mm), FSSAI & ISO 22000 compliant",
+      "Metal detected (Ferrous 1.0mm, Non-ferrous 1.2mm, SS 1.5mm); ISO 22000 & HACCP process controls",
   },
   {
     id: 88,
@@ -1717,7 +1717,7 @@ export const MASTER_COMMODITIES: MasterCommoditySpec[] = [
       "Cold-chain pre-cooled to +4°C, packed in ventilated micro-perforated bags, air-freighted within 24 hours of harvest",
     exportRegions: "UAE (Dubai/Abu Dhabi), Qatar, Bahrain, UK, Singapore",
     complianceNotes:
-      "APEDA certified, Phytosanitary certificate, zero chemical residue on fresh herbs",
+      "DGFT IEC & GST registered; Phytosanitary certificate per shipment, zero chemical residue on fresh herbs",
   },
   {
     id: 91,
@@ -1838,7 +1838,7 @@ export const MASTER_COMMODITIES: MasterCommoditySpec[] = [
       "Whole intact leaves >90%, moisture max 9.0%, warm cinnamon-clove aromatic fragrance, zero mold",
     exportRegions: "GCC, United Kingdom, USA, Canada, South Africa, Australia",
     complianceNotes:
-      "FSSAI & Spices Board compliant, phytosanitary certified, free from weed foliage",
+      "Spices Board of India registered; Phytosanitary certificate, free from weed foliage",
   },
   {
     id: 97,
@@ -1858,7 +1858,7 @@ export const MASTER_COMMODITIES: MasterCommoditySpec[] = [
       "Moisture max 7.0%, intense signature aroma, vibrant dark green leaves without yellowing, sortex cleaned",
     exportRegions: "Middle East, UK, USA, Canada, Australia, Singapore, New Zealand",
     complianceNotes:
-      "FSSAI export approved, tested for microbiological count and pesticide residues, vacuum packed",
+      "DGFT IEC & GST registered; tested for microbiological count and pesticide residues, vacuum packed",
   },
   {
     id: 98,
@@ -1919,7 +1919,7 @@ export const MASTER_COMMODITIES: MasterCommoditySpec[] = [
       "Purity 99.9%, moisture max 6.8%, uniform ivory-cream color, vacuum packed with nitrogen flush",
     exportRegions: "Middle East, UK, European Union, USA, Southeast Asia",
     complianceNotes:
-      "FSSAI certified, microbiological test certificate (Salmonella & E. coli absent), free from rancidity",
+      "DGFT IEC & GST registered; microbiological test certificate (Salmonella & E. coli absent), free from rancidity",
   },
   {
     id: 101,
@@ -2000,7 +2000,7 @@ export const MASTER_COMMODITIES: MasterCommoditySpec[] = [
       "Size 45–65mm, moisture max 12.5%, TSS >12° Brix, 25kg white leno mesh bags, +1°C to +2°C reefer stowage",
     exportRegions: "Middle East (UAE, Saudi Arabia, Kuwait), Europe, Southeast Asia",
     complianceNotes:
-      "APEDA certified, phytosanitary clearance, fumigation certified, non-GMO export consignment",
+      "DGFT IEC & GST registered; Phytosanitary certificate and fumigation certificate per shipment, non-GMO export consignment",
   },
   {
     id: 105,

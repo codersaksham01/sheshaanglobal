@@ -68,56 +68,56 @@ export const CATEGORIES: ProductCategory[] = [
   {
     slug: "fresh-vegetables",
     name: "Fresh Vegetables",
-    seoTitle: "Fresh Vegetables Exporter in India | APEDA Certified",
+    seoTitle: "Fresh Vegetable Exports from India | Sheshaan Global",
     metaDescription:
-      "APEDA-certified fresh vegetables exporter in India. Bulk Nashik red onions, G4 green chillies, potatoes, tomatoes & garlic shipped via Nhava Sheva.",
+      "Fresh vegetables exporter from India: Nashik red onions 45-65mm, G4 green chillies, Kufri potatoes, Roma tomatoes and 07032000 garlic — 40ft reefer FCL via JNPT and Mundra. GST & IEC registered.",
     h1Headline: "Fresh Vegetables Exporter in India: Bulk Cold-Chain Produce",
     description:
-      "Direct farm-cluster sourcing of export-grade Indian vegetables from Maharashtra, Gujarat, and Karnataka with pre-cooling, APEDA phytosanitary compliance, and 40ft High Cube reefer logistics.",
+      "Farm-cluster sourcing from Maharashtra, Gujarat and Karnataka; pre-cooling, NPPO phytosanitary certification, NPPO/DPD clearance at JNPT and Mundra, and 40ft High Cube reefer logistics. MOQ 1 x FCL.",
     primaryHsChapter: "Chapter 07 (Edible Vegetables, Roots & Tubers)",
   },
   {
     slug: "fresh-fruits",
     name: "Fresh Fruits",
-    seoTitle: "Fresh Fruits Exporter in India | CDB & APEDA Certified",
+    seoTitle: "Fresh Fruit Exports from India | Sheshaan Global",
     metaDescription:
-      "Leading fresh fruits exporter in India supplying Pollachi coconuts, G9 Cavendish bananas, Nashik table grapes, Bhagwa pomegranates & Alphonso mangoes.",
-    h1Headline: "Fresh Fruits Exporter in India: GlobalGAP & CDB Certified",
+      "Fresh fruits exporter from India: Pollachi semi-husked coconuts (550g-650g, CDB-registered), G9 Cavendish bananas, Nashik table grapes, Bhagwa pomegranates and GI Alphonso mangoes. 40ft CA reefer FCL.",
+    h1Headline: "Fresh Fruits Exporter in India: CDB-Registered Coconut Lines & GI Mangoes",
     description:
-      "Export-calibrated Indian fruits and mature coconuts harvested at optimal Brix levels, packed in ventilated corrugated cartons and mesh bags for controlled-atmosphere sea and air freight.",
+      "Mature coconuts and table fruits harvested at 80%+ physiological maturity, packed in ventilated cartons and 25-nut mesh bags, moved on controlled-atmosphere reefers or air freight from JNPT, Mundra and Chennai.",
     primaryHsChapter: "Chapter 08 (Edible Fruit & Nuts)",
   },
   {
     slug: "spices-herbs",
     name: "Spices & Herbs",
-    seoTitle: "Spices Exporter in India | Whole & Ground Export Grade",
+    seoTitle: "Spice Exports from India | Sheshaan Global",
     metaDescription:
-      "Authentic Indian spices exporter supplying Unjha cumin (jeera), Sangli/Salem turmeric, Guntur S4/Teja red chillies, coriander & Malabar black pepper.",
+      "Indian spices exporter: Unjha cumin 99-99.5% sortex clean, Sangli/Salem turmeric 3-5% curcumin, Guntur S4/Teja dried red chillies, coriander and Malabar black pepper. 25kg/50kg sacks, FOB JNPT or Mundra.",
     h1Headline: "Leading Spices Exporter in India: Whole, Ground & Blended Spices",
     description:
-      "Machine-cleaned, sortex-graded, and steam-sterilized (ETO-free) whole and ground spices sourced directly from Unjha, Sangli, Guntur, and Idukki trading hubs with ASTA & EU-MRL lab certification.",
+      "Whole and ground spices machine-cleaned and sortex-graded, steam-sterilized (ETO-free), sourced from Unjha, Sangli, Guntur and Idukki hubs; ASTA-grade and EU-MRL residue testing per contract.",
     primaryHsChapter: "Chapter 09 (Coffee, Tea, Mate & Spices)",
   },
   {
     slug: "grains-pulses",
     name: "Grains & Pulses",
-    seoTitle: "Grains, Rice & Pulses Exporter in India | Bulk FCL Supply",
+    seoTitle: "Grain, Rice & Pulse Exports from India | Sheshaan Global",
     metaDescription:
-      "Bulk Indian exporter of 1121 Basmati rice, non-basmati rice, Sharbati milling wheat, yellow maize, Kabuli chickpeas, split dals & Bold/Java peanuts.",
+      "Indian grains & pulses exporter: 1121/1509 basmati (8.35mm AGL), Sharbati milling wheat, yellow maize, Kabuli chickpeas 42-44 count, split toor and moong dals, Bold/Java groundnuts. 24-26 MT per 20ft FCL via Mundra.",
     h1Headline: "Grains, Basmati Rice & Pulses Exporter in India: Bulk Shipments",
     description:
-      "Sortex-cleaned Indian cereals, aged Basmati and Non-Basmati rice, milling wheat, oilseeds, and protein-rich pulses shipped in 20ft/40ft FCL containers with SGS pre-shipment inspection.",
+      "Sortex-cleaned cereals, 12-24 month aged basmati, milling wheat, oilseeds and pulses shipped in 20ft/40ft FCL; SGS pre-shipment inspection, L/C at sight or 30/70 TT. FOB, CFR and CIF available.",
     primaryHsChapter: "Chapters 07, 10, 12 & 17 (Cereals, Pulses, Oilseeds & Sugars)",
   },
   {
     slug: "dry-fruits-nuts",
     name: "Dry Fruits & Nuts",
-    seoTitle: "Dry Fruits & Nuts Exporter in India | Cashew & Makhana",
+    seoTitle: "Dry Fruit & Nut Exports from India | Sheshaan Global",
     metaDescription:
-      "Export-grade Indian dry fruits & nuts supplier: W180–W320 whole white cashew kernels and Mithila 5+ Suta Phool Makhana (fox nuts) in bulk vacuum packs.",
+      "Indian dry fruits & nuts exporter: W180-W320 whole white cashew kernels (aflatoxin-tested, max 4 ppb) and GI Mithila 5+ Suta Phool makhana 15mm-18mm, in nitrogen-flushed vacuum packs. 20ft/40ft FCL.",
     h1Headline: "Dry Fruits & Nuts Exporter in India: Cashew Kernels & Fox Nuts",
     description:
-      "AFI-grade Indian cashew kernels and handpicked Bihar Phool Makhana (fox nuts) processed under ISO 22000 and HACCP governance with nitrogen-flushed and moisture-barrier export packaging.",
+      "AFI-grade white cashew kernels and GI-registered Bihar Phool makhana (fox nuts); ISO 22000 / HACCP documented processing, nitrogen-flushed, moisture-barrier export packaging, 12-18 month shelf life in sealed packs.",
     primaryHsChapter: "Chapter 08 (Edible Nuts & Fox Nuts)",
   },
 ];
@@ -158,7 +158,7 @@ interface RawCommoditySeed {
   priceVolatilityNote: string;
 }
 
-const RAW_COMMODITIES: RawCommoditySeed[] = [
+export const RAW_COMMODITIES: RawCommoditySeed[] = [
   // ============================================================================
   // CATEGORY 1: FRESH VEGETABLES (12 Commodities)
   // ============================================================================
@@ -171,15 +171,15 @@ const RAW_COMMODITIES: RawCommoditySeed[] = [
     hsCode: "07031010",
     primaryKeyword: "onion exporter in india",
     monthlySearchVolume: 6600,
-    seoTitle: "Fresh Onion Exporter in India | APEDA Certified Supplier",
+    seoTitle: "Fresh Onion Exporter in India | Nashik Red Onions | Sheshaan Global",
     metaDescription:
-      "APEDA-certified fresh red onion exporter in India. Nashik 45mm–55mm & 55mm+ export-grade onions, 29 MT/40ft HC reefer via Nhava Sheva. Request FOB/CIF quote.",
+      "Indian fresh red onion exporter: Nashik 45-65mm export-grade onions in 25kg leno mesh bags, 29 MT per 40ft HC reefer, +1 to +3 C transit via JNPT. FOB, CFR or CIF; GST & IEC registered.",
     h1Headline: "Fresh Onion Exporter in India: Red, Pink & White Nashik Onions",
     originCluster: "Nashik (Lasalgaon & Pimpalgaon), Maharashtra",
-    varieties: ["Nashik Dark Red (Garwa)", "NHRDF Red", " Agrifound Light Red", "Pol Onion"],
+    varieties: ["Nashik Dark Red (Garwa)", "NHRDF Red", "Agrifound Light Red", "Pol Onion"],
     certifications: [
-      "APEDA RCMC",
-      "FSSAI Central License",
+      "DGFT IEC (Importer-Exporter Code)",
+      "GST Registered (India)",
       "Phytosanitary Certificate",
       "Fumigation Certificate",
       "SGS Inspection",
@@ -287,8 +287,8 @@ const RAW_COMMODITIES: RawCommoditySeed[] = [
     monthlySearchVolume: 2400,
     seoTitle: "Green Chilli Exporter in India | G4 Pungent Chillies",
     metaDescription:
-      "Premium fresh green chilli exporter in India supplying G4 & Teja varieties. Pre-cooled, residue-tested 3.8kg/5kg cartons by air & 40ft reefer to GCC & UK.",
-    h1Headline: "Premium Fresh Green Chilli Exporter in India (G4 & Teja Lines)",
+      "Indian green chilli exporter: G4 & Teja varieties, 7-10cm pods, pre-cooled residue-tested 3.8kg/5kg cartons, 14-15 MT per 40ft reefer via JNPT, air cargo from BOM/DEL.",
+    h1Headline: "Fresh Green Chilli Exporter in India (G4 & Teja Lines)",
     originCluster: "Nashik & Pune, Maharashtra / Guntur, Andhra Pradesh",
     varieties: [
       "G4 High-Pungency Green Chilli",
@@ -395,7 +395,7 @@ const RAW_COMMODITIES: RawCommoditySeed[] = [
     peakExportMonths: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
     leanMonths: ["Oct", "Nov"],
     priceVolatilityNote:
-      "Fresh Deesa harvest from January to April offers premium skin finish and lowest FOB pricing.",
+      "Fresh Deesa harvest (Jan-Apr) carries tight cured skin and the year's lowest FOB rates.",
   },
   {
     sku: "SG-VEG-DOH-007",
@@ -452,7 +452,7 @@ const RAW_COMMODITIES: RawCommoditySeed[] = [
     monthlySearchVolume: 1300,
     seoTitle: "Fresh Okra Exporter in India | Tender Green Lady Finger",
     metaDescription:
-      "APEDA-certified fresh okra (lady finger) exporter in India. Tender 7cm–10cm dark green pods pre-cooled and packed in 4kg/5kg cartons for air & sea freight.",
+      "Indian fresh okra (lady finger) exporter: tender 7-10cm dark green pods, pre-cooled at +7 C, 4kg/5kg vented cartons by air or 40ft reefer via JNPT. GST & IEC registered.",
     h1Headline: "Fresh Okra (Lady Finger) Exporter in India: Pre-Cooled Tender Pods",
     originCluster: "Nashik & Surat (Maharashtra–Gujarat Belt)",
     varieties: [
@@ -601,7 +601,7 @@ const RAW_COMMODITIES: RawCommoditySeed[] = [
     monthlySearchVolume: 3200,
     seoTitle: "Mixed Fresh Vegetables Exporter in India | Air & Sea FCL",
     metaDescription:
-      "Consolidated Indian fresh vegetables exporter: bitter gourd (karela), bottle gourd (lauki), tindora, arvi, green peas & brinjal with APEDA phyto clearance.",
+      "Consolidated Indian fresh vegetables exporter: bitter gourd (karela), bottle gourd (lauki), tindora, arvi, green peas & brinjal with NPPO phytosanitary clearance.",
     h1Headline: "Assorted Fresh Indian Vegetables Exporter: Consolidated Air & Reefer",
     originCluster: "Nashik, Pune & Surat Contract Farming Clusters",
     varieties: [
@@ -614,7 +614,7 @@ const RAW_COMMODITIES: RawCommoditySeed[] = [
     image: "/assets/products/fresh-vegetables.jpg",
     primaryGrade: "Export Class I Super-Market Calibrated Grades",
     moistureTolerance: "Pre-cooled at packhouse within 4 hours of harvest",
-    purityAdmixture: "0% soil, pest-free, individual line inspection under APEDA packhouse",
+    purityAdmixture: "0% soil, pest-free, line-by-line inspection at registered packhouses",
     colorAppearance: "Fresh turgid skin, variety-true color and uniform length",
     brokenOrDefectLimit: "< 1.0% transit bruising",
     standardPackaging: "4kg / 5kg Ventilated Corrugated Boxes (Custom SKU barcoded)",
@@ -644,9 +644,9 @@ const RAW_COMMODITIES: RawCommoditySeed[] = [
     hsCode: "08011200",
     primaryKeyword: "coconut exporter in india",
     monthlySearchVolume: 5400,
-    seoTitle: "Mature Coconut Exporter in India | CDB Certified Firm",
+    seoTitle: "Mature Coconut Exporter in India | Pollachi Semi-Husked | Sheshaan Global",
     metaDescription:
-      'CDB & APEDA certified mature brown coconut exporter in India (Pollachi origin). 550g–650g semi-husked nuts, 12–13" circumference, 2,100 bags/40ft container.',
+      'CDB-registered mature brown coconut exporter from India (Pollachi origin): 550g-650g semi-husked nuts, 12-13in circumference, 2,100 bags per 40ft container. FOB Cochin, Chennai or JNPT.',
     h1Headline: "Semi-Husked & Fully Husked Coconut Exporter in India",
     originCluster: "Pollachi, Tamil Nadu & Coastal Karnataka",
     varieties: [
@@ -657,8 +657,8 @@ const RAW_COMMODITIES: RawCommoditySeed[] = [
     ],
     certifications: [
       "CDB Exporter Certificate",
-      "APEDA RCMC",
-      "FSSAI Central License",
+      "DGFT IEC (Importer-Exporter Code)",
+      "GST Registered (India)",
       "Phytosanitary Certificate",
       "Fumigation Certificate",
     ],
@@ -734,7 +734,7 @@ const RAW_COMMODITIES: RawCommoditySeed[] = [
     monthlySearchVolume: 2800,
     seoTitle: "Nashik Table Grape Exporter in India | GlobalGAP",
     metaDescription:
-      "GlobalGAP & APEDA GrapeNet certified Nashik table grape exporter in India. Thompson, Sonaka & Sharad Seedless (16mm–20mm+), 5kg/8.2kg punnet cartons.",
+      "Nashik table grape exporter from India: Thompson, Sonaka and Sharad Seedless (16mm-20mm+) in 5kg/8.2kg punnet cartons, 40ft CA reefer via JNPT. IEC & GST registered.",
     h1Headline: "Fresh Table Grapes Exporter in India: White & Black Seedless",
     originCluster: "Nashik, Sangli & Narayangaon, Maharashtra",
     varieties: [
@@ -745,9 +745,9 @@ const RAW_COMMODITIES: RawCommoditySeed[] = [
     ],
     certifications: [
       "GlobalG.A.P.",
-      "APEDA GrapeNet Traceability",
+      "Phytosanitary Certificate (NPPO India)",
       "EU-MRL Lab Report",
-      "FSSAI Central License",
+      "GST Registered (India)",
       "Phytosanitary Certificate",
     ],
     image: "/assets/products/nashik-grapes.jpg",
@@ -783,14 +783,14 @@ const RAW_COMMODITIES: RawCommoditySeed[] = [
     monthlySearchVolume: 2100,
     seoTitle: "Pomegranate Exporter in India | Bhagwa Fresh Fruit",
     metaDescription:
-      "APEDA AnarNet certified Bhagwa pomegranate exporter in India (Solapur & Nashik). Soft-seeded ruby arils, 200g–350g+ fruit, 3.5kg cartons in 40ft reefer.",
+      "Bhagwa pomegranate exporter from India (Solapur & Nashik): soft-seeded ruby arils, 200g-350g+ fruit, 3.5kg cartons in 40ft reefer via JNPT. IEC & GST registered.",
     h1Headline: "Bhagwa Pomegranate Exporter in India: Direct Farm Origin Sourcing",
     originCluster: "Solapur, Sangola & Nashik, Maharashtra / Bhuj, Gujarat",
     varieties: ["Super Bhagwa (Saffron-Red Skin)", "Bhagwa Export Grade", "Ganesh", "Arakta"],
     certifications: [
-      "APEDA AnarNet Registered",
+      "DGFT IEC (Importer-Exporter Code)",
       "GlobalG.A.P.",
-      "FSSAI Central License",
+      "GST Registered (India)",
       "Phytosanitary Certificate",
     ],
     image: "/assets/products/bhagwa-pomegranate.jpg",
@@ -825,7 +825,7 @@ const RAW_COMMODITIES: RawCommoditySeed[] = [
     monthlySearchVolume: 3600,
     seoTitle: "Alphonso Mango Exporter in India | GI Ratnagiri & Devgad",
     metaDescription:
-      "APEDA MangoNet certified Alphonso mango exporter in India. Hot-water & VHT treated GI Ratnagiri & Devgad Hapus mangoes in 1 Dozen / 3kg boxes by air & sea.",
+      "Alphonso mango exporter from India: hot-water & VHT-treated GI Ratnagiri and Devgad Hapus mangoes, 1-dozen/3kg boxes, CA reefer or air cargo via JNPT. IEC & GST registered.",
     h1Headline: "Alphonso Mango Exporter in India: GI-Tagged Ratnagiri & Devgad Hapus",
     originCluster: "Ratnagiri & Devgad (Konkan Belt), Maharashtra",
     varieties: [
@@ -834,7 +834,7 @@ const RAW_COMMODITIES: RawCommoditySeed[] = [
       "6, 9, 12 & 15 Count Cartons",
     ],
     certifications: [
-      "APEDA MangoNet",
+      "Phytosanitary Certificate (NPPO India)",
       "Hot Water Treatment (HWT)",
       "Vapor Heat Treatment (VHT)",
       "Gamma Irradiation (USA)",
@@ -871,14 +871,14 @@ const RAW_COMMODITIES: RawCommoditySeed[] = [
     monthlySearchVolume: 2900,
     seoTitle: "Kesar & Banganapalli Mango Exporter in India | Bulk Export",
     metaDescription:
-      "Indian mango exporter supplying Gir Kesar, Banganapalli, Badami & Totapuri mangoes. APEDA packhouse HWT/VHT treated in 3kg/5kg cartons for GCC, UK, EU & USA.",
+      "Indian mango exporter supplying Gir Kesar, Banganapalli, Badami & Totapuri mangoes. HWT/VHT-treated at registered packhouses, 3kg/5kg cartons to GCC, UK, EU & USA.",
     h1Headline: "Indian Mango Exporter: Gir Kesar, Banganapalli & Totapuri Varieties",
     originCluster: "Junagadh (Gir), Gujarat & Krishna/Chittoor, Andhra Pradesh",
     varieties: ["Gir Kesar Mango", "Banganapalli (Benishan)", "Badami", "Totapuri & Langra"],
     image: "/assets/products/alphonso-mango.jpg",
     primaryGrade: "200g–350g per Fruit; TSS 17°–20° Brix",
     moistureTolerance: "Desapped, hot-water fungicidal bath (52°C for 5 mins), forced-air cooled",
-    purityAdmixture: "APEDA packhouse processed; residue & quarantine compliant",
+    purityAdmixture: "registered packhouse processed; residue & quarantine compliant",
     colorAppearance:
       "Bright apricot-orange pulp (Kesar) / Golden oblique-oval fruit (Banganapalli)",
     brokenOrDefectLimit: "< 0.5% skin blemish",
@@ -1029,7 +1029,7 @@ const RAW_COMMODITIES: RawCommoditySeed[] = [
     seoTitle: "Cumin Seeds Exporter in India | Machine Cleaned Jeera",
     metaDescription:
       "Unjha-sourced cumin seeds (jeera) exporter in India. Singapore 99% & Europe 99.5% Sortex cleaned grades, volatile oil >2.5%. 14 MT/20ft & 26 MT/40ft HC FCL.",
-    h1Headline: "Premium Cumin Seeds (Jeera) Exporter in India: Singapore & Europe Grade",
+    h1Headline: "Cumin Seeds (Jeera) Exporter in India: 99% Singapore & 99.5% Europe Grades",
     originCluster: "Unjha, Gujarat & Jodhpur, Rajasthan",
     varieties: [
       "Europe Quality 99.5% Sortex Clean",
@@ -1039,8 +1039,8 @@ const RAW_COMMODITIES: RawCommoditySeed[] = [
     ],
     certifications: [
       "Spices Board India Registered",
-      "APEDA RCMC",
-      "FSSAI Central License",
+      "DGFT IEC (Importer-Exporter Code)",
+      "GST Registered (India)",
       "ASTA & EU-MRL Tested",
       "SGS Inspection",
     ],
@@ -1242,7 +1242,7 @@ const RAW_COMMODITIES: RawCommoditySeed[] = [
     peakExportMonths: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
     leanMonths: ["Sep", "Oct"],
     priceVolatilityNote:
-      "Indian Tellicherry and Malabar MG1 command a global premium for superior piperine bite and rich terpene aroma.",
+      "Tellicherry & Malabar MG1 lots price at the top of the market for piperine content and terpene aroma.",
   },
   {
     sku: "SG-SPC-CRD-027",
@@ -1421,7 +1421,7 @@ const RAW_COMMODITIES: RawCommoditySeed[] = [
     monthlySearchVolume: 900,
     seoTitle: "Curry Leaves Exporter in India | Dehydrated & Fresh",
     metaDescription:
-      "APEDA-certified Indian curry leaves exporter. Shade-dried machine-cleaned dehydrated curry leaves, powder & residue-tested fresh curry leaves for global export.",
+      "Indian curry leaves exporter: shade-dried machine-cleaned dehydrated leaves and powder, residue-tested fresh lines, 1kg-5kg vacuum packs, 20ft/40ft FCL via JNPT or Chennai.",
     h1Headline: "Curry Leaves Exporter in India: Shade-Dried, Powder & Fresh",
     originCluster: "Coimbatore, Tamil Nadu / Guntur, Andhra Pradesh / Nashik, Maharashtra",
     varieties: [
@@ -1464,7 +1464,7 @@ const RAW_COMMODITIES: RawCommoditySeed[] = [
     hsCode: "09109100",
     primaryKeyword: "spices exporter in india",
     monthlySearchVolume: 9900,
-    seoTitle: "Spices Exporter in India | Whole & Ground Export Grade",
+    seoTitle: "Spice Exports from India | Sheshaan Global",
     metaDescription:
       "Leading spices exporter in India supplying cryogenic-ground & steam-sterilized Curry Powder, Garam Masala, Ras El Hanout & custom HORECA/retail private labels.",
     h1Headline: "Leading Spices Exporter in India: Whole, Ground & Blended Spices",
@@ -1614,7 +1614,7 @@ const RAW_COMMODITIES: RawCommoditySeed[] = [
     monthlySearchVolume: 8100,
     seoTitle: "Basmati Rice Exporter in India | 1121 & 1509 Varieties",
     metaDescription:
-      "APEDA-certified Basmati rice exporter in India. 1121 Steam, White/Golden Sella & 1509 Basmati (8.35mm+ grain length, <1% broken). 25 MT per 20ft FCL via Mundra.",
+      "Indian basmati rice exporter: 1121 Steam, White/Golden Sella and 1509 (8.35mm AGL, <1% broken), 12-24 month aged crop, 25 MT per 20ft FCL via Mundra. FOB, CFR or CIF. GST & IEC registered.",
     h1Headline: "1121, 1509 & Traditional Basmati Rice Exporter in India",
     originCluster: "Karnal & Kurukshetra, Haryana / Amritsar, Punjab (Indo-Gangetic Rice Belt)",
     varieties: [
@@ -1624,8 +1624,8 @@ const RAW_COMMODITIES: RawCommoditySeed[] = [
       "Pusa 1401, Sugandha & Sharbati Basmati Lines",
     ],
     certifications: [
-      "APEDA Basmati.Net Registered",
-      "FSSAI Central License",
+      "DGFT IEC (Importer-Exporter Code)",
+      "GST Registered (India)",
       "ISO 22000 & HACCP",
       "SGS Pre-Shipment Inspection",
       "EU Tricyclazole MRL < 0.01 mg/kg",
@@ -1667,7 +1667,7 @@ const RAW_COMMODITIES: RawCommoditySeed[] = [
     seoTitle: "Rice Exporter in India | Basmati & Non-Basmati Supplier",
     metaDescription:
       "Bulk Indian non-basmati rice exporter supplying IR64 Parboiled (5% broken), Sona Masoori, PR11, Matta & Swarna rice. 25 MT per 20ft FCL to Africa, GCC & Asia.",
-    h1Headline: "Leading Rice Exporter in India: Premium Basmati & Non-Basmati",
+    h1Headline: "Indian Rice Exporter: Aged 1121 Basmati & Non-Basmati Lines",
     originCluster: "Andhra Pradesh, Telangana, Chhattisgarh & West Bengal",
     varieties: [
       "IR64 Parboiled & Raw Rice (5% & 25% Broken)",
@@ -1838,7 +1838,7 @@ const RAW_COMMODITIES: RawCommoditySeed[] = [
     monthlySearchVolume: 3800,
     seoTitle: "Peanut Exporter in India | Bold & Java Groundnuts",
     metaDescription:
-      "APEDA-registered peanut & groundnut kernels exporter in India. Bold (40/50, 50/60) & Java/TJ (50/60, 60/70) counts, aflatoxin-tested, 19–22 MT per 20ft FCL.",
+      "Indian peanut & groundnut exporter: Bold (40/50, 50/60) and Java/TJ (50/60, 60/70) counts, aflatoxin-tested to max 4 ppb, 19-22 MT per 20ft FCL via Mundra. GST & IEC registered.",
     h1Headline: "Export Grade Peanuts & Groundnuts Exporter in India (Bold & Java)",
     originCluster: "Junagadh, Gondal & Rajkot (Saurashtra), Gujarat",
     varieties: [
@@ -1848,8 +1848,8 @@ const RAW_COMMODITIES: RawCommoditySeed[] = [
       "In-Shell Groundnuts (18/22 & 20/24 Counts)",
     ],
     certifications: [
-      "APEDA IOPEPC Peanut.Net Registered",
-      "FSSAI Central License",
+      "DGFT IEC (Importer-Exporter Code)",
+      "GST Registered (India)",
       "EU/Codex Aflatoxin Lab Certified",
       "SGS Pre-Shipment Inspection",
     ],
@@ -2203,7 +2203,7 @@ const RAW_COMMODITIES: RawCommoditySeed[] = [
     seoTitle: "Cashew Nut Exporter in India | W180 to W320 Kernels",
     metaDescription:
       "AFI & CEPCI certified Indian cashew kernel exporter (Mangalore, Kollam & Konkan). Whole White W180, W210, W240, W320 & Splits in 22.68kg (50 lb) Flexi vacuum cartons.",
-    h1Headline: "Premium Indian Cashew Kernel Exporter: Whole White W240 / W320",
+    h1Headline: "Indian Cashew Kernel Exporter: Whole White W180-W320 & Splits",
     originCluster: "Vengurla (Konkan), Maharashtra / Mangalore, Karnataka / Kollam, Kerala",
     varieties: [
       "Whole White Kernels: W180 (King of Cashew), W210 (Jumbo), W240, W320, W450",
@@ -2212,10 +2212,10 @@ const RAW_COMMODITIES: RawCommoditySeed[] = [
       "Cashew Pieces: LWP (Large White Pieces), SWP (Small White Pieces), BB (Baby Bits)",
     ],
     certifications: [
-      "CEPCI & APEDA Compliant",
+      "GST & IEC Registered (Guar Exports)",
       "AFI (Association of Food Industries USA) Grade",
       "ISO 22000 & HACCP",
-      "FSSAI Central License",
+      "GST Registered (India)",
       "SGS Inspection",
     ],
     image: "/assets/products/cashew-kernels.jpg",
@@ -2252,7 +2252,7 @@ const RAW_COMMODITIES: RawCommoditySeed[] = [
     hsCode: "08109090",
     primaryKeyword: "makhana exporter in india",
     monthlySearchVolume: 2700,
-    seoTitle: "Makhana Exporter in India | Premium Fox Nuts (Phool)",
+    seoTitle: "Makhana Exporter in India | GI Phool Fox Nuts | Sheshaan Global",
     metaDescription:
       "GI Mithila Phool Makhana (fox nuts / gorgon nuts) exporter in India. Handpicked 5+ Suta & 6+ Suta Jumbo raw & roasted flavoured makhana in bulk & private label.",
     h1Headline: "Raw & Roasted Makhana (Fox Nuts) Exporter in India: Bulk Packs",
@@ -2265,8 +2265,8 @@ const RAW_COMMODITIES: RawCommoditySeed[] = [
     ],
     certifications: [
       "GI Mithila Makhana Sourcing",
-      "APEDA RCMC",
-      "FSSAI Central License",
+      "DGFT IEC (Importer-Exporter Code)",
+      "GST Registered (India)",
       "ISO 22000 & Gluten-Free / Non-GMO",
       "US FDA Prior Notice Ready",
     ],
@@ -2300,12 +2300,53 @@ const RAW_COMMODITIES: RawCommoditySeed[] = [
   },
 ];
 
+const CROP_YEAR = "2025-26";
+
+/** Per-commodity export lanes; used by the GEO extract block so no two pages
+ *  print the same fixed destination string. */
+const CATEGORY_LANES: Record<CategorySlug, string> = {
+  "fresh-vegetables": "Jebel Ali & Dammam (GCC), Port Klang, Singapore, Colombo & Dhaka",
+  "fresh-fruits": "Jebel Ali, Dammam, Colombo, Port Klang, Rotterdam & Felixstowe",
+  "spices-herbs": "Jebel Ali, Singapore, Rotterdam, Hamburg & New York",
+  "grains-pulses": "Dammam, Jebel Ali, Karachi, Mombasa & Port Said",
+  "dry-fruits-nuts": "Jebel Ali, Dubai, Mumbai re-export, Karachi & Mombasa",
+};
+
+/** Registration-safe certification phrase: only terms present on the seed's own
+ *  certifications list (CDB on coconut lines, Spices Board on spice lines, IEC/GST otherwise). */
+function certificationPhrase(seed: RawCommoditySeed): string {
+  const list =
+    seed.certifications ??
+    [
+      "DGFT IEC (Importer-Exporter Code)",
+      "GST Registered (India)",
+      "Phytosanitary Certificate (NPPO India)",
+      "Fumigation Certificate",
+      "SGS / Geo-Chem / Bureau Veritas Inspection",
+    ];
+  const kept = list.filter((c) =>
+    /IEC|GST|CDB|Coconut Development Board|Spices Board|ISO 22000|HACCP|SGS|Geo-Chem|Bureau Veritas|Non-GMO|NPOP|CEPCI|AFI|Phytosanitary|Fumigation/i.test(
+      c,
+    ),
+  );
+  return kept.length ? kept.join("; ") : "DGFT IEC & GST registered";
+}
+
+function destinationLanes(seed: RawCommoditySeed): string {
+  return CATEGORY_LANES[seed.categorySlug];
+}
+
+function gatewayPortsShort(seed: RawCommoditySeed): string {
+  return seed.gatewayPorts.map((p) => p.split(",")[0].trim()).slice(0, 2).join(" / ");
+}
+
 function buildExecutiveSummary(seed: RawCommoditySeed, categoryName: string): string {
-  return `Sheshaan Global is an APEDA, FSSAI, and IEC certified ${seed.name.toLowerCase()} exporter in India, operating direct farm-cluster and processing procurement from ${seed.originCluster}. Our ${categoryName.toLowerCase()} export line (HS Code ${seed.hsCode}) is calibrated to ${seed.primaryGrade} with strict moisture control (${seed.moistureTolerance}) and ${seed.purityAdmixture}. We supply bulk Full Container Load (FCL) and consolidated consignments packed in ${seed.standardPackaging}, loading ${seed.container40ft} via ${seed.gatewayPorts.join(" and ")} under FOB, CFR, and CIF Incoterms to 25+ global import markets.`;
+  void categoryName;
+  return `Sheshaan Global exports ${seed.name.toLowerCase()} (HS ${seed.hsCode}) sourced from ${seed.originCluster}. Lots are graded to ${seed.primaryGrade}; moisture ${seed.moistureTolerance}; ${seed.purityAdmixture}. Packed in ${seed.standardPackaging}; ${seed.container40ft}. Loaded via ${seed.gatewayPorts.join(" / ")}, FOB, CFR or CIF. Registrations: ${certificationPhrase(seed)}.`;
 }
 
 function buildGeoExtractBlock(seed: RawCommoditySeed): string {
-  return `Sheshaan Global is an APEDA, FSSAI, and Coconut Development Board (CDB) certified agricultural commodity exporter headquartered in Maharashtra, India, specializing in bulk international shipments of export-grade ${seed.name} (ITC-HS Code ${seed.hsCode}, SKU ${seed.sku}). Sourced directly from verified farm and processing clusters in ${seed.originCluster}, our commercial export lots encompass ${seed.varieties.join(", ")}. Every consignment is graded to ${seed.primaryGrade}, characterized by ${seed.colorAppearance.toLowerCase()}, ${seed.purityAdmixture}, defect tolerance of ${seed.brokenOrDefectLimit}, and moisture content strictly maintained at ${seed.moistureTolerance}. Sheshaan Global exports in ${seed.standardPackaging}, loading ${seed.container40ft} or ${seed.container20ft} under ${seed.transitClimateControl}. Containerized shipments are executed via ${seed.gatewayPorts.join(" and ")} under FOB, CFR, or CIF Incoterms (L/C at sight, DP/CAD, or 30/70 TT), accompanied by mandatory SGS, Geo-Chem, or Bureau Veritas pre-shipment quality inspection, Phytosanitary Certificate, Certificate of Origin (COO), and Fumigation Certification for importers across the UAE (Jebel Ali), Saudi Arabia (Dammam/Jeddah), Europe (Rotterdam/Felixstowe), USA, Africa, and Southeast Asia.`;
+  return `Sheshaan Global is a DGFT IEC and GST registered Indian agricultural exporter based in Pune, Maharashtra. ${seed.name} (HS ${seed.hsCode}, SKU ${seed.sku}) is sourced from ${seed.originCluster} and graded to ${seed.primaryGrade} — ${seed.colorAppearance.toLowerCase()}, ${seed.purityAdmixture}, defect limit ${seed.brokenOrDefectLimit}, moisture ${seed.moistureTolerance}. Packed in ${seed.standardPackaging}; ${seed.container40ft} or ${seed.container20ft}, transit ${seed.transitClimateControl}. Loaded via ${seed.gatewayPorts.join(" / ")} under FOB, CFR or CIF (L/C at sight, DP/CAD, or 30/70 TT). Documents per shipment: Phytosanitary Certificate, Certificate of Origin, Fumigation Certificate, and SGS, Geo-Chem or Bureau Veritas pre-shipment inspection. Current export lanes: ${destinationLanes(seed)}.`;
 }
 
 const CATEGORY_MAP = new Map<CategorySlug, ProductCategory>(
@@ -2326,14 +2367,15 @@ function buildExactMatchH1(seed: RawCommoditySeed): string {
   const regionShort = seed.originCluster.split(",")[0].split("/")[0].trim();
   const varietyShort = seed.varieties[0]?.split("(")[0]?.trim() || regionShort;
   if (seed.slug === "fresh-onion-exporter-india") {
-    return "Fresh Red Onion Exporter in India: APEDA Certified Bulk Supplier | Nashik Red Onions | Sheshaan Global";
+    return "Fresh Red Onion Exporter in India: Nashik Garwa & Pol Crops | Sheshaan Global";
   }
-  return `${seed.name} Exporter in India | ${varietyShort} | Sheshaan Global: APEDA Certified Bulk Supplier`;
+  return `${seed.name} Exporter in India | ${varietyShort}, ${regionShort} | Sheshaan Global`;
 }
 
 function buildRichMetaDescription(seed: RawCommoditySeed): string {
-  const originShort = seed.originCluster.split("/")[0].trim();
-  return `${seed.name} Exporter in India (HS ${seed.hsCode}) from ${originShort}. ${seed.primaryGrade}, ${seed.container40ft}, shipped via Nhava Sheva JNPT / Mundra. Request FOB/CIF quote.`;
+  const ports = gatewayPortsShort(seed);
+  const packing = seed.standardPackaging.split(",")[0].split("(")[0].trim();
+  return `${seed.name} exporter from India (HS ${seed.hsCode}) via ${ports}. ${seed.container40ft}; packed in ${packing}. FOB, CFR & CIF; IEC & GST registered. Quote: on working days, within 24 hours.`;
 }
 
 export const PRODUCTS_CATALOG: ExportCommodity[] = RAW_COMMODITIES.map((seed) => {
@@ -2354,10 +2396,10 @@ export const PRODUCTS_CATALOG: ExportCommodity[] = RAW_COMMODITIES.map((seed) =>
     originCluster: seed.originCluster,
     varieties: seed.varieties,
     certifications: seed.certifications ?? [
-      "APEDA RCMC Registered",
-      "FSSAI Central License",
-      "DGFT IEC Certified",
-      "Phytosanitary & Fumigation Certified",
+      "DGFT IEC (Importer-Exporter Code)",
+      "GST Registered (India)",
+      "Phytosanitary Certificate (NPPO India)",
+      "Fumigation Certificate",
       "SGS / Geo-Chem / Bureau Veritas Inspection",
     ],
     image: seed.image,
@@ -2365,7 +2407,7 @@ export const PRODUCTS_CATALOG: ExportCommodity[] = RAW_COMMODITIES.map((seed) =>
       primaryGrade: seed.primaryGrade,
       moistureTolerance: seed.moistureTolerance,
       purityAdmixture: seed.purityAdmixture,
-      cropYear: "2026 Current Crop",
+      cropYear: `${CROP_YEAR} current crop (confirm crop year at order)`,
       colorAppearance: seed.colorAppearance,
       brokenOrDefectLimit: seed.brokenOrDefectLimit,
       microbiologicalLimits:
@@ -2394,7 +2436,7 @@ export const PRODUCTS_CATALOG: ExportCommodity[] = RAW_COMMODITIES.map((seed) =>
   };
 });
 
-const CATEGORY_SLUG_ALIASES: Record<string, CategorySlug> = {
+export const CATEGORY_SLUG_ALIASES: Record<string, CategorySlug> = {
   spices: "spices-herbs",
   "spices-masalas": "spices-herbs",
   "dry-fruits": "dry-fruits-nuts",
@@ -2478,6 +2520,9 @@ const SLUG_ALIAS_MAP: Record<string, string> = {
   tamarind: "tamarind-exporter-india",
   mustard: "mustard-seeds-meal-exporter-india",
   "guar-gum": "guar-gum-powder-splits-exporter-india",
+  "white-onion": "white-onion-exporter-india",
+  "white-onions": "white-onion-exporter-india",
+  "fresh-white-onion": "white-onion-exporter-india",
   "cluster-beans": "cluster-beans-guar-exporter-india",
   "green-peppercorn": "green-peppercorn-exporter-india",
   "curry-leaves": "curry-leaves-exporter-india",

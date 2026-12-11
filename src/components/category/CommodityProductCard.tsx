@@ -37,7 +37,7 @@ export function CommodityProductCard({
       >
         <img
           src={imageSrc}
-          alt={`${item.name} — Indian export commodity`}
+          alt={`${item.name} (${item.hsCode || "HS confirmed per product"}) — ${item.origin || "India"} — Sheshaan Global`}
           width="600"
           height="400"
           loading="lazy"

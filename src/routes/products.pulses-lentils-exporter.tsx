@@ -18,27 +18,35 @@ import {
   buildWhatsAppUrl,
 } from "@/lib/site";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
+import { company } from "@/lib/company";
 
 const CANONICAL_URL = `${SITE_URL}/products/pulses-lentils-exporter`;
-const TITLE = "Pulses & Lentils Exporter in India | Chickpeas & Dals Bulk Supplier — Sheshaan Global";
+const OG_IMAGE = `${SITE_URL}/assets/products/pulses-dal.jpg`;
+const TITLE = "Pulses & Lentils Exporter in India | Kabuli & Toor Dal | Sheshaan Global";
 const DESCRIPTION =
-  "Leading Indian pulses and lentils exporter. Sortex-cleaned Kabuli chickpeas (42-44, 44-46 count), Desi chickpeas, Toor dal (pigeon peas), red lentils (Masoor) & Moong dal. 99.5% purity, packed in 25kg/50kg PP bags, 24 MT/20ft FCL.";
+  "Indian pulses exporter: sortex-cleaned Kabuli chickpeas, Toor dal, red lentils & moong. 99.5% purity, moisture <12%, 25kg/50kg PP bags, 24 MT per 20ft FCL. IEC & GST registered.";
 
 const PRODUCT_JSONLD = {
-  "@context": "https://schema.org/",
+  "@context": "https://schema.org",
   "@type": "Product",
-  "@id": "https://www.sheshaanglobal.com/products/pulses-lentils-exporter/#product",
-  "name": "Indian Export Grade Pulses & Lentils (Chickpeas, Toor Dal, Lentils)",
-  "image": [
-    "https://www.sheshaanglobal.com/assets/prod-pulses.jpg",
-  ],
+  "@id": `${CANONICAL_URL}#product`,
+  name: "Indian Export-Grade Pulses & Lentils (Chickpeas, Toor Dal, Lentils)",
+  image: [OG_IMAGE],
   "description":
     "Sortex-cleaned Indian pulses, Kabuli chickpeas, split pigeon peas, red lentils, and yellow peas. Graded for international food processors, distributors, and canning industries.",
   "sku": "SG-IND-PULS-07132000",
   "mpn": "07132000",
-  "category": "Agricultural Produce > Grains & Pulses",
-  "brand": { "@type": "Brand", "name": "Sheshaan Global" },
+  "category": "Grains & Pulses",
+  "brand": { "@type": "Brand", "name": SITE_NAME },
   "countryOfOrigin": { "@type": "Country", "name": "India" },
+  "offers": {
+    "@type": "Offer",
+    priceCurrency: "INR",
+    price: 0,
+    availability: "https://schema.org/InStock",
+    url: CANONICAL_URL,
+    seller: { "@id": `${SITE_URL}/#corporation` },
+  },
   "additionalProperty": [
     { "@type": "PropertyValue", name: "HS Codes", value: "071320 (Chickpeas), 071360 (Pigeon Peas), 071340 (Lentils)" },
     { "@type": "PropertyValue", name: "Purity & Quality", value: "Sortex Cleaned 99.5% Purity, Moisture < 12%" },
@@ -72,13 +80,21 @@ export const Route = createFileRoute("/products/pulses-lentils-exporter")({
     meta: [
       { title: TITLE },
       { name: "description", content: DESCRIPTION },
-      { name: "keywords", content: "pulses exporter in india, chickpeas bulk supplier, kabuli chana export, indian lentils exporter, toor dal wholesale India, pulses board certified" },
+      { name: "keywords", content: "pulses exporter in india, chickpeas bulk supplier, kabuli chana export, indian lentils exporter, toor dal wholesale india, masoor dal export mundra" },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "product" },
       { property: "og:url", content: CANONICAL_URL },
-      { property: "og:image", content: "https://www.sheshaanglobal.com/assets/prod-pulses.jpg" },
+      { property: "og:image", content: OG_IMAGE },
+      {
+        property: "og:image:alt",
+        content: "Pulses & lentils — Sheshaan Global",
+      },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
+      { name: "twitter:image", content: OG_IMAGE },
     ],
     links: [{ rel: "canonical", href: CANONICAL_URL }],
     scripts: [
@@ -134,8 +150,22 @@ function PulsesProductPage() {
             Request a Quote <ArrowRight size={17} />
           </Link>
           <p className="mt-6 text-lg text-slate-200 max-w-3xl leading-relaxed">
-            <strong>Sheshaan Global is an established exporter of Indian pulses and lentils</strong>, delivering machine-cleaned and sortex-graded Kabuli chickpeas, Toor dal, red lentils, and moong beans to wholesale buyers across the GCC, Africa, and Asia.
+            <strong>Sheshaan Global exports Indian pulses and lentils</strong> — machine-cleaned,
+            sortex-graded Kabuli chickpeas, Toor dal, red lentils and moong — shipped in 25kg/50kg
+            PP bags to wholesale buyers across the GCC, Africa and Asia.
           </p>
+
+          <div className="mt-8 rounded-2xl border border-white/15 bg-white/10 p-3">
+            <img
+              src={OG_IMAGE.replace(SITE_URL, "")}
+              alt="Pulses & lentils — Sheshaan Global"
+              width={900}
+              height={600}
+              loading="eager"
+              decoding="async"
+              className="aspect-[3/2] w-full max-w-2xl object-cover"
+            />
+          </div>
 
           <div className="mt-8 flex flex-wrap gap-4">
             <a
@@ -160,6 +190,20 @@ function PulsesProductPage() {
             <p className="mt-3 text-base text-slate-700 leading-relaxed bg-blue-50/80 border-l-4 border-[#173B28] p-4 rounded-r-lg">
               <strong>Quick Container Metrics:</strong> Export pulses are loaded in 20ft dry containers carrying 24 Metric Tons in 25kg or 50kg PP bags. Pre-shipment fumigation and SGS inspection certify purity, moisture, and absence of weevil damage.
             </p>
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+            <p className="text-sm text-slate-600">
+              Need the full empirical spec sheet — moisture, purity, crop calendar, 20/40ft load
+              matrix and container calculator?
+            </p>
+            <Link
+              to="/products/$category/$slug"
+              params={{ category: "grains-pulses", slug: "split-pulses-dal-exporter-india" }}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-800 hover:border-[#173B28] hover:text-[#173B28]"
+            >
+              Open Full Pulses Spec Sheet <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
 
           <div className="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
@@ -218,14 +262,20 @@ function PulsesProductPage() {
             {FAQS.map((faq, idx) => (
               <div key={faq.question} className="p-6">
                 <button
+                  type="button"
                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                  aria-expanded={openFaq === idx}
+                  aria-controls={`pulses-faq-${idx}`}
                   className="flex w-full items-center justify-between text-left font-semibold text-slate-900 focus:outline-none"
                 >
                   <span className="text-base sm:text-lg">{faq.question}</span>
                   <ChevronDown className={`h-5 w-5 text-slate-500 transition-transform ${openFaq === idx ? "rotate-180 text-blue-600" : ""}`} />
                 </button>
                 {openFaq === idx && (
-                  <div className="mt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                  <div
+                    id={`pulses-faq-${idx}`}
+                    className="mt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3"
+                  >
                     {faq.answer}
                   </div>
                 )}
