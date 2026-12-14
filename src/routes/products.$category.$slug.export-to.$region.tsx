@@ -16,12 +16,7 @@ import {
   type Product,
   type Region,
 } from "@/lib/site";
-import {
-  CATEGORY_SLUG_ALIASES,
-  CATEGORIES,
-  getProductByCategoryAndSlug,
-  getProductBySlugOrLegacy,
-} from "@/lib/empirical-products";
+import { getProductBySlugOrLegacy } from "@/lib/empirical-products";
 import {
   getTradeCorridorBySlug,
   formatDualWeightUnit,
@@ -29,23 +24,13 @@ import {
 } from "../../data/corridors";
 import {
   buildExportClearanceHowToSchema,
-  buildProductSchema,
   buildTradeCorridorSchema,
 } from "../../data/schemas";
 import { absoluteUrl, SITE_NAME, SITE_URL } from "@/lib/seo";
-import { STATIC_PRODUCT_LANDINGS } from "./products.$slug";
-
-function normalizeCategory(category: string): string | undefined {
-  const mapped = CATEGORY_SLUG_ALIASES[category] ?? category;
-  return CATEGORIES.some((c) => c.slug === mapped) ? mapped : undefined;
-}
 
 export const Route = createFileRoute("/products/$category/$slug/export-to/$region")({
   loader: ({ params }) => {
-    const mappedCategory = normalizeCategory(params.category);
-    const empirical = mappedCategory
-      ? getProductByCategoryAndSlug(mappedCategory, params.slug)
-      : getProductBySlugOrLegacy(params.slug);
+    const empirical = getProductBySlugOrLegacy(params.slug);
     const legacyProduct =
       getProductBySlug(params.slug) ??
       (empirical ? getProductBySlug(empirical.legacySlug ?? "") : undefined);
@@ -53,9 +38,6 @@ export const Route = createFileRoute("/products/$category/$slug/export-to/$regio
     const corridor = getTradeCorridorBySlug(params.region);
 
     if ((!legacyProduct && !empirical) || (!region && !corridor)) {
-      throw notFound();
-    }
-    if (mappedCategory && (!empirical || empirical.categorySlug !== mappedCategory)) {
       throw notFound();
     }
 
@@ -107,13 +89,9 @@ export const Route = createFileRoute("/products/$category/$slug/export-to/$regio
     const { product, region, empirical, corridor } = loaderData;
     const url = `${SITE_URL}/products/${params.category}/${params.slug}/export-to/${params.region}`;
     const hsCode = empirical?.hsCode ?? product.hsCode ?? "Available";
-    const leadPort = empirical?.logistics.gatewayPorts[0] ?? "Nhava Sheva (JNPT)";
-    const title = `Export ${product.name} to ${region.short} | ${leadPort.split(" (")[0].trim()} Route | ${SITE_NAME}`;
-    const desc = `Ship Indian ${product.name.toLowerCase()} (HS ${hsCode}) to ${region.ports[0] ?? region.name}: ${region.transitDays} ocean transit, ${empirical ? empirical.logistics.standardPackaging : "FCL"} packing, phytosanitary & COO documentation, FOB/CFR/CIF.`;
+    const title = `${product.name} Exporter from India to ${region.short} (HS ${hsCode}) | ${SITE_NAME}`;
+    const desc = `Bulk ${product.name.toLowerCase()} (HS Code ${hsCode}) exporter from India to ${region.ports[0] ?? region.name}. ${empirical ? empirical.logistics.container40ft : "20ft/40ft FCL"}, licensed CHA customs clearance & third-party shipping lines.`;
     const img = absoluteUrl(product.img || product.gallery[0] || "/logo.png");
-    const productBreadcrumbItem = empirical
-      ? `${SITE_URL}${STATIC_PRODUCT_LANDINGS[empirical.slug] ?? `/products/${params.category}/${empirical.slug}`}`
-      : `${SITE_URL}/products/${params.category}/${params.slug}`;
 
     const scripts: Array<{ type: string; children: string }> = [
       {
@@ -130,48 +108,10 @@ export const Route = createFileRoute("/products/$category/$slug/export-to/$regio
         },
         {
           type: "application/ld+json",
-          children: JSON.stringify({
-            ...buildProductSchema(empirical),
-            offers: {
-              "@type": "Offer",
-              priceCurrency: "INR",
-              price: 0,
-              availability: "https://schema.org/InStock",
-              url: url,
-              seller: { "@id": `${SITE_URL}/#corporation` },
-            },
-          }),
-        },
-        {
-          type: "application/ld+json",
           children: JSON.stringify(buildExportClearanceHowToSchema(empirical)),
         },
       );
     }
-
-    scripts.push({
-      type: "application/ld+json",
-      children: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-          { "@type": "ListItem", position: 2, name: "Products", item: `${SITE_URL}/products` },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: product.name,
-            item: productBreadcrumbItem,
-          },
-          {
-            "@type": "ListItem",
-            position: 4,
-            name: `Export to ${region.short}`,
-            item: url,
-          },
-        ],
-      }),
-    });
 
     return {
       meta: [
@@ -240,7 +180,7 @@ function CategoryProductRegionExportPage() {
               {empirical?.hsCode ?? product.hsCode}) from{" "}
               {empirical?.originCluster ?? "verified Indian farm clusters"} directly to{" "}
               {region.ports.join(", ")}. Customs clearance is executed by our licensed Customs House
-              Agent (CHA) and containers are booked on scheduled mainline carriers under
+              Agent (CHA) and containers are booked on tier-1 third-party ocean shipping lines under
               FOB, CFR, and CIF Incoterms.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">

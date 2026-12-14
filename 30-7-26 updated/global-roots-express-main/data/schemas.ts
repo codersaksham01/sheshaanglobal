@@ -22,8 +22,8 @@ export function buildB2BFaqs(product: ExportCommodity) {
 export function buildCorporationSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": "Corporation",
-    "@id": `${BASE_URL}/#corporation`,
+    "@type": "Organization",
+    "@id": `${BASE_URL}/#organization`,
     name: "Sheshaan Global",
     alternateName: ["Sheshaan Exporting Goodness Worldwide", "Sheshaan Agro Exports"],
     url: BASE_URL,
@@ -32,10 +32,10 @@ export function buildCorporationSchema() {
     email: "info@sheshaanglobal.com",
     foundingDate: "2022",
     description:
-      "Premier agricultural commodity exporter from India supplying fresh produce, basmati rice, spices, grains, pulses, and coconuts with APEDA, FSSAI, and CDB certification.",
+      "India-based agricultural sourcing and export partner for international food importers, specializing in specification-led procurement, quality verification and shipment coordination of rice, onions, spices, pulses, coconut and fresh produce.",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Agricultural Export Trade Desk, Maharashtra",
+      streetAddress: "Camp, Pune",
       addressLocality: "Pune",
       addressRegion: "Maharashtra",
       postalCode: "411001",
@@ -92,7 +92,7 @@ export function buildCorporationSchema() {
     hasCredential: [
       {
         "@type": "EducationalOccupationalCredential",
-        name: "APEDA Export Registration",
+        name: "APEDA Registered Exporter",
       },
       {
         "@type": "EducationalOccupationalCredential",
@@ -101,6 +101,14 @@ export function buildCorporationSchema() {
       {
         "@type": "EducationalOccupationalCredential",
         name: "Coconut Development Board Exporter Certificate",
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        name: "IEC (Import Export Code)",
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        name: "GST Registration",
       },
     ],
     sameAs: [
@@ -196,7 +204,7 @@ export function buildProductImageObject(product: ExportCommodity) {
     copyrightNotice: "© 2026 Sheshaan Global. All rights reserved.",
     creator: {
       "@type": "Organization",
-      "@id": `${BASE_URL}/#corporation`,
+      "@id": `${BASE_URL}/#organization`,
       name: "Sheshaan Global",
     },
     contentLocation: {
@@ -285,6 +293,29 @@ export function buildProductSchema(product: ExportCommodity) {
         value: "Licensed Customs House Agent (CHA) Clearance & Third-Party Mainline Shipping Lines",
       },
     ],
+    offers: {
+      "@type": "Offer",
+      "@id": `${productUrl}/#offer`,
+      url: productUrl,
+      priceCurrency: "USD",
+      price: "0.00",
+      priceValidUntil: "2027-12-31",
+      availability: "https://schema.org/PreOrder",
+      seller: {
+        "@id": `${BASE_URL}/#organization`,
+      },
+      businessFunction: "https://schema.org/Sell",
+      eligibleQuantity: {
+        "@type": "QuantitativeValue",
+        minValue: 1,
+        unitCode: "FCL",
+        unitText: "Full Container Load (FCL)",
+      },
+      areaServed: {
+        "@type": "Country",
+        name: "Worldwide",
+      },
+    },
   };
 }
 
@@ -348,7 +379,7 @@ export function buildRegulatoryAnnouncementSchema(product?: ExportCommodity) {
       name: "India",
     },
     provider: {
-      "@id": `${BASE_URL}/#corporation`,
+      "@id": `${BASE_URL}/#organization`,
     },
   };
 }
@@ -363,7 +394,7 @@ export function buildTradeCorridorSchema(product: ExportCommodity, region: Trade
     serviceType: `Bulk B2B Agricultural Export & CHA Customs Clearance (${product.name})`,
     url: corridorUrl,
     provider: {
-      "@id": `${BASE_URL}/#corporation`,
+      "@id": `${BASE_URL}/#organization`,
     },
     areaServed: {
       "@type": "Country",
@@ -438,7 +469,7 @@ export function buildCategoryCollectionSchema(
     description: category.metaDescription,
     url: categoryUrl,
     isPartOf: {
-      "@id": `${BASE_URL}/#corporation`,
+      "@id": `${BASE_URL}/#organization`,
     },
     mainEntity: {
       "@type": "ItemList",
@@ -450,5 +481,41 @@ export function buildCategoryCollectionSchema(
         url: `${BASE_URL}/products/${item.categorySlug}/${item.slug}`,
       })),
     },
+  };
+}
+
+export function buildWebSiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${BASE_URL}/#website`,
+    url: BASE_URL,
+    name: "Sheshaan Global",
+    description:
+      "India-based agricultural sourcing and export partner for rice, onions, spices, pulses, coconut and fresh produce.",
+    publisher: {
+      "@id": `${BASE_URL}/#organization`,
+    },
+    potentialAction: {
+      "@type": "SearchAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: `${BASE_URL}/products?q={search_term_string}`,
+      },
+      "query-input": "required name=search_term_string",
+    },
+    inLanguage: ["en", "ar", "fr", "ru"],
+  };
+}
+
+export function buildSearchActionSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SearchAction",
+    target: {
+      "@type": "EntryPoint",
+      urlTemplate: `${BASE_URL}/products?q={search_term_string}`,
+    },
+    "query-input": "required name=search_term_string",
   };
 }

@@ -1,61 +1,45 @@
+import { CompanyDocuments } from "@/components/CompanyDocuments";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { CompanyDocuments } from "@/components/CompanyDocuments";
-import { buildBreadcrumbJsonLd, buildPageHead } from "@/lib/seo";
+import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
 
-const TITLE = "Quality Checks for Agricultural Exports | Sheshaan Global";
+const TITLE = "Quality Approach - Agricultural Export Checks | Sheshaan Global";
 const DESC =
-  "Pre-dispatch quality parameters for bulk agricultural consignments — grade, moisture, purity, foreign matter and packing checks agreed before sourcing. GST, IEC & CDB registered.";
-
-const HEAD = buildPageHead({
-  title: TITLE,
-  description: DESC,
-  path: "/quality",
-});
-
-const BREADCRUMB = buildBreadcrumbJsonLd([
-  { name: "Home", path: "/" },
-  { name: "Quality", path: "/quality" },
-]);
+  "How Sheshaan Global approaches agricultural export quality: sourcing checks, grading, packing verification, documentation and buyer-specific inspection needs.";
 
 export const Route = createFileRoute("/quality")({
   head: () => ({
-    meta: HEAD.meta,
-    links: HEAD.links,
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify(BREADCRUMB),
-      },
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESC },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESC },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}/quality` },
+      { property: "og:image", content: DEFAULT_OG_IMAGE },
     ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/quality` }],
   }),
   component: QualityPage,
 });
 
-const checkTable: [string, string][] = [
+const checks = [
   [
-    "Commodity & grade",
-    "Commodity, variety or count grade, and destination confirmed before any lot is committed.",
+    "Product specifications",
+    "Confirm grade, moisture, purity and permitted foreign matter with the buyer. Inspection criteria depend on the commodity, end use and destination.",
   ],
   [
-    "Moisture",
-    "Maximum moisture % agreed per commodity, verified on a sample lot before dispatch.",
+    "Packing verification",
+    "Check net weight, packing format, packaging integrity and buyer-approved labels before dispatch.",
   ],
   [
-    "Purity & foreign matter",
-    "Purity % and limits for inorganic matter, damaged grains or admixture, set against the buyer spec.",
+    "Sampling and testing",
+    "Confirm sampling, inspection and any third-party tests required by the buyer or the destination.",
   ],
   [
-    "Sizing / count",
-    "Sieve size, kernel count or grain length matched to the agreed calibration band.",
-  ],
-  [
-    "Residue & lab tests",
-    "EU-MRL, aflatoxin, heavy-metal or microbial tests via an independent lab where the destination requires them.",
-  ],
-  [
-    "Packing & labels",
-    "Net weight, bag or carton format and buyer-approved labels checked before the container is stuffed.",
+    "Shipment documents",
+    "Match the invoice, packing list and applicable certificates to the product, quantity, destination and agreed commercial terms.",
   ],
 ];
 
@@ -65,60 +49,44 @@ function QualityPage() {
       <section className="sg-container sg-section sg-grid sg-quality-grid">
         <div>
           <nav className="sg-breadcrumb" aria-label="Breadcrumb">
-            <Link to="/">Home</Link> / <span aria-current="page">Quality</span>
+            <Link to="/">Home</Link> / Quality &amp; Compliance
           </nav>
-          <h1>Quality Parameters Agreed Before Dispatch</h1>
+          <h1>Quality &amp; Compliance</h1>
           <p className="sg-lead">
-            Every consignment is checked against a written specification before it leaves the
-            packhouse. We fix the commodity, grade, moisture, purity and packing format first, so
-            the lot that ships matches what was quoted.
+            Quality starts with an agreed product specification. We confirm the required checks,
+            packing standards and shipment documents before procurement.
           </p>
           <Link to="/contact" hash="inquiry" className="sg-button">
-            Discuss Your Specification <ArrowRight size={17} aria-hidden="true" />
+            Discuss Your Requirements <ArrowRight size={17} aria-hidden="true" />
           </Link>
         </div>
         <img
           className="sg-editorial-image"
           src="/images/categories/kabuli-chickpeas.webp"
-          alt="Kabuli chickpeas — Madhya Pradesh, 44/46 count, Sortex-cleaned"
+          alt="Kabuli chickpeas"
           width="640"
           height="420"
-          loading="eager"
         />
       </section>
-
-      <section className="sg-container sg-section" id="parameters">
-        <h2>Pre-Discharge Check Table</h2>
-        <p>
-          Share grade tolerances and destination test requirements when requesting a quotation.
-          Each parameter below is written into the order specification.
-        </p>
-        <div className="about-table-scroll" role="region" aria-label="Quality check parameters">
-          <table className="about-table">
-            <thead>
-              <tr>
-                <th scope="col">Parameter</th>
-                <th scope="col">How it is checked</th>
-              </tr>
-            </thead>
-            <tbody>
-              {checkTable.map(([param, how]) => (
-                <tr key={param}>
-                  <th scope="row">{param}</th>
-                  <td>{how}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      <section className="sg-container sg-section sg-grid sg-capability-grid">
+        <div>
+          <h2>What We Check</h2>
+          <p>Share grade tolerances and inspection requirements when requesting a quotation.</p>
         </div>
+        <dl className="sg-editorial-list">
+          {checks.map(([title, body]) => (
+            <div key={title}>
+              <dt>{title}</dt>
+              <dd>{body}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
-
       <section className="sg-container sg-section" id="certifications">
         <h2>Company Registrations</h2>
         <p>
-          Sheshaan Global holds GST registration, a DGFT Importer-Exporter Code (IEC) and Coconut
-          Development Board (CDB) registration. Consignment certificates — phytosanitary,
-          certificate of analysis, fumigation — are arranged for each order.
+          These documents cover business or trade registration. Food safety and consignment
+          certificates are discussed for each order.
         </p>
         <CompanyDocuments />
       </section>

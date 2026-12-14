@@ -2,7 +2,7 @@ import { company } from "./company";
 
 export const SITE_URL = company.website;
 export const SITE_NAME = company.name;
-export const SITE_UPDATED = "2026-12-10";
+export const SITE_UPDATED = "2026-12-09";
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-sheshaan-global-1200x630.png`;
 
 export function absoluteUrl(path = "/") {
@@ -39,8 +39,10 @@ export function buildPageHead({
   image = DEFAULT_OG_IMAGE,
   imageAlt = `${SITE_NAME} — Indian Agricultural Commodities Exporter`,
   type = "website",
-  keywords,
   noindex = false,
+  publishedTime,
+  modifiedTime,
+  keywords,
 }: {
   title: string;
   description: string;
@@ -48,42 +50,47 @@ export function buildPageHead({
   image?: string;
   imageAlt?: string;
   type?: "website" | "product" | "article";
-  keywords?: string;
   noindex?: boolean;
+  publishedTime?: string;
+  modifiedTime?: string;
+  keywords?: string[];
 }) {
   const canonical = buildCanonicalUrl(path);
   const fullImage = absoluteUrl(image);
+  const meta: Record<string, unknown>[] = [
+    { title },
+    { name: "description", content: description },
+    {
+      name: "robots",
+      content: noindex
+        ? "noindex, nofollow, noarchive, nosnippet"
+        : "index, follow, max-image-preview:large, max-snippet:-1",
+    },
+    { property: "og:title", content: title },
+    { property: "og:description", content: description },
+    { property: "og:type", content: type },
+    { property: "og:url", content: canonical },
+    { property: "og:image", content: fullImage },
+    { property: "og:image:alt", content: imageAlt },
+    { property: "og:site_name", content: SITE_NAME },
+    { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:title", content: title },
+    { name: "twitter:description", content: description },
+    { name: "twitter:image", content: fullImage },
+  ];
+
+  if (publishedTime) {
+    meta.push({ property: "article:published_time", content: publishedTime });
+  }
+  if (modifiedTime) {
+    meta.push({ property: "article:modified_time", content: modifiedTime });
+  }
+  if (keywords && keywords.length > 0) {
+    meta.push({ name: "keywords", content: keywords.join(", ") });
+  }
+
   return {
-    meta: [
-      { title },
-      { name: "description", content: description },
-      ...(keywords ? [{ name: "keywords", content: keywords }] : []),
-      {
-        name: "robots",
-        content: noindex
-          ? "noindex, follow"
-          : "index, follow, max-image-preview:large, max-snippet:-1",
-      },
-      { property: "og:site_name", content: SITE_NAME },
-      { property: "og:locale", content: "en_US" },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: type },
-      { property: "og:url", content: canonical },
-      { property: "og:image", content: fullImage },
-      ...(fullImage === DEFAULT_OG_IMAGE
-        ? [
-            { property: "og:image:width", content: "1200" },
-            { property: "og:image:height", content: "630" },
-          ]
-        : []),
-      { property: "og:image:alt", content: imageAlt },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@sheshaanglobal" },
-      { name: "twitter:title", content: title },
-      { name: "twitter:description", content: description },
-      { name: "twitter:image", content: fullImage },
-    ],
+    meta,
     links: [{ rel: "canonical", href: canonical }],
   };
 }

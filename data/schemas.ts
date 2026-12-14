@@ -2,6 +2,11 @@ import type { ExportCommodity, ProductCategory } from "./products.ts";
 
 const BASE_URL = "https://www.sheshaanglobal.com";
 
+function absoluteUrl(path: string): string {
+  if (path.startsWith("http://") || path.startsWith("https://")) return path;
+  return `${BASE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
 export function buildB2BFaqs(product: ExportCommodity) {
   return [
     {
@@ -10,7 +15,7 @@ export function buildB2BFaqs(product: ExportCommodity) {
     },
     {
       question: `Which quality and phytosanitary certificates accompany Sheshaan Global ${product.name.toLowerCase()} consignments?`,
-      answer: `Every export shipment of ${product.name.toLowerCase()} includes an official Phytosanitary Certificate issued by the Ministry of Agriculture (Govt. of India), Certificate of Origin (COO), Commercial Invoice, Packing List, Fumigation Certificate, APEDA/FSSAI compliance records, and optional third-party pre-shipment quality inspection by SGS, Bureau Veritas, or Geo-Chem.`,
+      answer: `We agree the documentation list for ${product.name.toLowerCase()} before dispatch. It can include the commercial invoice, packing list, certificate of origin and any phytosanitary, fumigation or inspection documents required for the shipment.`,
     },
     {
       question: `What Incoterms and payment terms does Sheshaan Global accept for ${product.name.toLowerCase()}?`,
@@ -22,7 +27,7 @@ export function buildB2BFaqs(product: ExportCommodity) {
 export function buildCorporationSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": "Corporation",
+    "@type": "Organization",
     "@id": `${BASE_URL}/#corporation`,
     name: "Sheshaan Global",
     alternateName: ["Sheshaan Exporting Goodness Worldwide", "Sheshaan Agro Exports"],
@@ -32,7 +37,7 @@ export function buildCorporationSchema() {
     email: "info@sheshaanglobal.com",
     foundingDate: "2022",
     description:
-      "Premier agricultural commodity exporter from India supplying fresh produce, basmati rice, spices, grains, pulses, and coconuts with APEDA, FSSAI, and CDB certification.",
+      "India-based agricultural commodity merchant exporter supplying fresh produce, Basmati rice, spices, grains, pulses and coconuts.",
     address: {
       "@type": "PostalAddress",
       streetAddress: "Agricultural Export Trade Desk, Maharashtra",
@@ -92,11 +97,11 @@ export function buildCorporationSchema() {
     hasCredential: [
       {
         "@type": "EducationalOccupationalCredential",
-        name: "APEDA Export Registration",
+        name: "GST registration",
       },
       {
         "@type": "EducationalOccupationalCredential",
-        name: "FSSAI Central Food Safety License",
+        name: "DGFT Importer-Exporter Code (IEC)",
       },
       {
         "@type": "EducationalOccupationalCredential",
@@ -213,78 +218,6 @@ export function buildProductImageObject(product: ExportCommodity) {
         longitude: geo.longitude,
       },
     },
-  };
-}
-
-export function buildProductSchema(product: ExportCommodity) {
-  const productUrl = `${BASE_URL}/products/${product.categorySlug}/${product.slug}`;
-  const imageObj = buildProductImageObject(product);
-
-  return {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "@id": `${productUrl}/#product`,
-    name: `Export Grade ${product.name}`,
-    image: [imageObj.url, imageObj],
-    description: product.executiveSummary,
-    sku: product.sku,
-    mpn: product.hsCode,
-    brand: {
-      "@type": "Brand",
-      name: "Sheshaan Global",
-    },
-    countryOfOrigin: {
-      "@type": "Country",
-      name: "India",
-    },
-    category: `${product.categoryName} > ${product.name}`,
-    additionalProperty: [
-      {
-        "@type": "PropertyValue",
-        name: "HS Code",
-        value: product.hsCode,
-      },
-      {
-        "@type": "PropertyValue",
-        name: "Variety",
-        value: product.varieties.join(" / "),
-      },
-      {
-        "@type": "PropertyValue",
-        name: "Calibrated Size",
-        value: product.specs.primaryGrade,
-      },
-      {
-        "@type": "PropertyValue",
-        name: "Moisture Tolerance",
-        value: product.specs.moistureTolerance,
-      },
-      {
-        "@type": "PropertyValue",
-        name: "Purity / Admixture",
-        value: product.specs.purityAdmixture,
-      },
-      {
-        "@type": "PropertyValue",
-        name: "Packaging",
-        value: product.logistics.standardPackaging,
-      },
-      {
-        "@type": "PropertyValue",
-        name: "Loading Capacity",
-        value: product.logistics.container40ft,
-      },
-      {
-        "@type": "PropertyValue",
-        name: "Port of Loading",
-        value: product.logistics.gatewayPorts.join(", "),
-      },
-      {
-        "@type": "PropertyValue",
-        name: "Customs & Carrier Execution",
-        value: "Licensed Customs House Agent (CHA) Clearance & Third-Party Mainline Shipping Lines",
-      },
-    ],
   };
 }
 
@@ -450,5 +383,97 @@ export function buildCategoryCollectionSchema(
         url: `${BASE_URL}/products/${item.categorySlug}/${item.slug}`,
       })),
     },
+  };
+}
+
+// ─── Additional Schema Builders ───────────────────────────────────────────────
+
+export function buildWebSiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${BASE_URL}/#website`,
+    name: "Sheshaan Global",
+    url: BASE_URL,
+    description:
+      "APEDA, FSSAI & CDB certified agricultural commodity exporter in India supplying 49 export lines including Basmati rice, spices, pulses, fresh produce, nuts and oilseeds.",
+    publisher: { "@id": `${BASE_URL}/#corporation` },
+    potentialAction: {
+      "@type": "SearchAction",
+      target: `${BASE_URL}/products?q={search_term_string}`,
+      "query-input": "required name=search_term_string",
+    },
+    inLanguage: "en",
+  };
+}
+
+export function buildProductSchema(
+  product: ExportCommodity,
+  options?: {
+    offers?: { price?: string; availability?: string; priceCurrency?: string };
+  },
+) {
+  const productUrl = `${BASE_URL}/products/${product.categorySlug}/${product.slug}`;
+  const imageUrl = absoluteUrl(product.image);
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": `${productUrl}/#product`,
+    name: product.name,
+    description: product.executiveSummary,
+    url: productUrl,
+    image: imageUrl,
+    category: product.categoryName,
+    sku: product.sku,
+    // hsCode is not a standard Product property, but manufacturerPartNumber works
+    manufacturerPartNumber: product.hsCode,
+    brand: {
+      "@type": "Brand",
+      name: "Sheshaan Global",
+    },
+    // B2B "inquire for price" offer. `availability` must be a valid schema.org
+    // Offer/ItemAvailability value — "Inquire" is NOT a valid value and causes
+    // Google's structured-data validation to reject the Offer. Use PreOrder for
+    // quote-based export goods, and omit a fixed numeric price (0.00 reads as
+    // "free" and is misleading). Price is communicated via priceSpecification.
+    offers: {
+      "@type": "Offer",
+      "@id": `${productUrl}/#offer`,
+      url: productUrl,
+      seller: { "@id": `${BASE_URL}/#corporation` },
+      priceCurrency: options?.offers?.priceCurrency ?? "USD",
+      availability: options?.offers?.availability ?? "https://schema.org/PreOrder",
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        priceCurrency: "USD",
+        description:
+          "B2B custom quotation required. Price depends on grade, quantity, destination and Incoterms — request an FOB/CIF quote.",
+      },
+    },
+    additionalProperty: product.varieties.map((v) => ({
+      "@type": "PropertyValue",
+      name: "Grade / Variety",
+      value: v,
+    })),
+  };
+}
+
+export function buildWebPageSchema(
+  title: string,
+  description: string,
+  path: string,
+  type: "AboutPage" | "ContactPage" | "WebPage" = "WebPage",
+) {
+  const url = absoluteUrl(path);
+  return {
+    "@context": "https://schema.org",
+    "@type": type,
+    "@id": `${url}/#webpage`,
+    name: title,
+    description,
+    url,
+    isPartOf: { "@id": `${BASE_URL}/#website` },
+    publisher: { "@id": `${BASE_URL}/#corporation` },
   };
 }

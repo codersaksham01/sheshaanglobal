@@ -9,15 +9,13 @@ import {
 } from "../../data/corridors";
 import {
   buildCorporationSchema,
-  buildProductSchema,
   buildProductFaqSchema,
   buildTradeCorridorSchema,
 } from "../../data/schemas";
 import { SITE_URL, DEFAULT_OG_IMAGE } from "../lib/seo";
+import { company } from "../lib/company";
 import { ContainerLoadingCalculator } from "../components/ContainerLoadingCalculator";
 import { SpecSheetDownloadModal } from "../components/SpecSheetDownloadModal";
-
-const WHATSAPP_NUMBER = "918149909546";
 
 export const Route = createFileRoute("/exports/$slug")({
   loader: ({ params }) => {
@@ -77,7 +75,6 @@ export const Route = createFileRoute("/exports/$slug")({
           type: "application/ld+json",
           children: JSON.stringify([
             buildCorporationSchema(),
-            buildProductSchema(product),
             buildTradeCorridorSchema(product, region),
             buildProductFaqSchema(product, corridorFaqs),
             {
@@ -107,11 +104,11 @@ function ExportCorridorRoutePage() {
   const dualWeight = formatDualWeightUnit(product.logistics.eligibleQuantityValue);
   const corridorSummary = buildCorridorExecutiveSummary(product, region);
 
-  const directWhatsAppUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  const directWhatsAppUrl = `https://wa.me/${company.whatsappRaw}?text=${encodeURIComponent(
     `Hello Sheshaan Global Export Desk,\nI am requesting a corridor FOB/CIF quotation:\n• Corridor: ${lane.h1Headline}\n• Commodity: ${product.name} (HS Code: ${product.hsCode})\n• Destination Port: ${lane.targetPortLabel}\n• Container Load: ${product.logistics.container40ft}\nPlease share latest pricing and vessel schedule.`,
   )}`;
 
-  const lotInspectionWhatsAppUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  const lotInspectionWhatsAppUrl = `https://wa.me/${company.whatsappRaw}?text=${encodeURIComponent(
     `Hello Sheshaan Global Export Desk,\nPlease share current harvest lot photos, Lab Certificate of Analysis (COA), and FCL quotation for:\n• Commodity: ${product.name} (HS Code: ${product.hsCode})\n• Grade: ${product.specs.primaryGrade}\n• Destination City/Port: ${lane.targetPortLabel}`,
   )}`;
 
@@ -193,7 +190,7 @@ function ExportCorridorRoutePage() {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center rounded-full bg-emerald-600 px-6 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-emerald-500"
             >
-              WhatsApp Trade Desk (+91 81499 09546)
+              WhatsApp Trade Desk ({company.whatsapp})
             </a>
             <SpecSheetDownloadModal
               productName={`${product.name} (${region.shortName} Corridor)`}

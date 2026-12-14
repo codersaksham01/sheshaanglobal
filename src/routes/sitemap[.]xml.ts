@@ -6,6 +6,7 @@ import { getProductBySlugOrLegacy, PRODUCTS_CATALOG } from "@/lib/empirical-prod
 import { MASTER_COMMODITIES } from "@/lib/master-catalog-data";
 import { EXPORT_CORRIDOR_LANES } from "../../data/corridors";
 import { absoluteUrl, SITE_UPDATED, SITE_URL } from "@/lib/seo";
+import { canonicalPathAliases } from "@/lib/search-redirects";
 
 interface SitemapEntry {
   path: string;
@@ -95,7 +96,7 @@ function buildSitemapXml(): string {
 
   const seenPaths = new Set<string>();
   const entries = rawEntries.filter((entry) => {
-    if (seenPaths.has(entry.path)) return false;
+    if (seenPaths.has(entry.path) || canonicalPathAliases.has(entry.path)) return false;
     seenPaths.add(entry.path);
     return true;
   });

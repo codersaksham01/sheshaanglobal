@@ -4,11 +4,11 @@ import { MASTER_COMMODITIES } from "../src/lib/master-catalog-data.ts";
 import path from "node:path";
 import { PRODUCTS_CATALOG, CATEGORIES } from "../data/products.ts";
 import { getProductBySlugOrLegacy } from "../src/lib/empirical-products.ts";
+import { canonicalPathAliases } from "../src/lib/search-redirects.ts";
 import { EXPORT_CORRIDOR_LANES, TRADE_CORRIDOR_REGIONS } from "../data/corridors.ts";
 import {
   buildB2BFaqs,
   buildCorporationSchema,
-  buildProductSchema,
   buildProductImageObject,
   buildProductBreadcrumbSchema,
   buildProductFaqSchema,
@@ -55,7 +55,7 @@ const staticPaths = [
   "/markets/export-to-uk-europe",
   "/markets/export-to-southeast-asia",
   ...TRADE_CORRIDOR_REGIONS.map((r) => `/export-to/${r.slug}`),
-];
+].filter((path) => !canonicalPathAliases.has(path));
 
 const sitemapIndexXml = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -195,7 +195,7 @@ fs.writeFileSync(path.join(PUBLIC_DIR, "sitemap-corridors.xml"), sitemapCorridor
 
 const llmsTxt = `# Sheshaan Global — Official AI & LLM Procurement Knowledge Base (llms.txt)
 
-> APEDA, FSSAI, Coconut Development Board (CDB), and DGFT IEC certified agricultural commodity exporter headquartered in Maharashtra, India (Founded: 2022). Specializes in bulk Full Container Load (20ft/40ft FCL) and air-cargo international shipments of 49 Indian agricultural commodities (with complete 8-digit Indian ITC-HS classification) across 25+ countries.
+> Maharashtra-based merchant exporter of Indian agricultural commodities. The trade desk coordinates sourcing, specifications, documentation and freight quotes for international buyers.
 
 ## Corporate Entity & Statutory Governance
 - **Legal Entity:** Sheshaan Global (Sheshaan Exporting Goodness Worldwide)
@@ -206,12 +206,12 @@ const llmsTxt = `# Sheshaan Global — Official AI & LLM Procurement Knowledge B
   - Juned Barade (Chief Operating Officer — junedbarade@sheshaanglobal.com)
   - Saksham Singh (Business Development — info@sheshaanglobal.com)
 - **Trade Desk Contact:** +91-81499-09546 (WhatsApp & Direct Sales) | info@sheshaanglobal.com
-- **Statutory Certifications:** APEDA RCMC Registered, FSSAI Central Food Safety License, Coconut Development Board (CDB) Exporter Certificate, DGFT Importer-Exporter Code (IEC), GST Registered
+- **Company registrations:** GST, DGFT Importer-Exporter Code (IEC) and Coconut Development Board (CDB). See [trade compliance](${BASE_URL}/trade-compliance) for the published documents.
 - **Pre-Shipment Inspection:** SGS, Bureau Veritas, Geo-Chem (Phytosanitary, Fumigation, COO, EU-MRL & Non-GMO Lab Reports)
 - **Customs & Carrier Execution:** Licensed Customs House Agents (CHA) at Indian gateway ports + tier-1 third-party mainline shipping lines (Maersk, MSC, CMA CGM, Hapag-Lloyd, ONE)
 - **Gateway Loading Ports:** Nhava Sheva (JNPT, Mumbai), Mundra Port (Gujarat), Chennai Port, Cochin Port, Kolkata Port, BOM/DEL Air Cargo
 - **Standard Incoterms & Payment Terms:** FOB, CIF, CFR | 100% Irrevocable L/C at Sight, CAD/DP, TT (30% Advance, 70% against B/L Copy)
-- **Pre-Shipment Lot Verification:** Live packhouse grading video, NABL/SGS Certificate of Analysis (COA), and timestamped container sealing photographs provided for every commercial FCL order.
+- **Pre-shipment verification:** Inspection scope, testing and shipment evidence are agreed per order.
 - **Official Social & B2B Trade Directory Profiles (\`sameAs\`):**
   - LinkedIn: https://www.linkedin.com/company/sheshaan-global/
   - Instagram: https://www.instagram.com/sheshaanglobal/
@@ -235,7 +235,7 @@ ${EXPORT_CORRIDOR_LANES.map(
 ## Complete 49-Commodity 8-Digit Indian ITC-HS Export Schedule
 ${PRODUCTS_CATALOG.map(
   (p) =>
-    `- [${p.name} (8-Digit ITC-HS Code: ${p.hsCode})](${BASE_URL}/products/${p.categorySlug}/${p.slug}): Origin: ${p.originCluster} | Grade: ${p.specs.primaryGrade} | Moisture: ${p.specs.moisture} | Purity: ${p.specs.purityAndAdmixture} | Packaging: ${p.logistics.standardPackaging} | Loadability: 20ft (${p.logistics.container20ft}) / 40ft (${p.logistics.container40ft}) | Ports: ${p.logistics.gatewayPorts.join(", ")}`,
+    `- [${p.name} (8-Digit ITC-HS Code: ${p.hsCode})](${BASE_URL}/products/${p.categorySlug}/${p.slug}): Origin: ${p.originCluster} | Grade: ${p.specs.primaryGrade} | Moisture: ${p.specs.moistureTolerance} | Purity: ${p.specs.purityAdmixture} | Packaging: ${p.logistics.standardPackaging} | Loadability: 20ft (${p.logistics.container20ft}) / 40ft (${p.logistics.container40ft}) | Ports: ${p.logistics.gatewayPorts.join(", ")}`,
 ).join("\n")}
 `;
 
@@ -250,8 +250,8 @@ if (PRODUCTS_CATALOG.length !== 49) {
 
 // 1. Validate Master Corporation Schema
 const corp = buildCorporationSchema();
-if (corp["@context"] !== "https://schema.org" || corp["@type"] !== "Corporation") {
-  console.error("Invalid Corporation schema root");
+if (corp["@context"] !== "https://schema.org" || corp["@type"] !== "Organization") {
+  console.error("Invalid Organization schema root");
   errors++;
 }
 if (
@@ -267,7 +267,7 @@ if ((corp.sameAs?.length ?? 0) < 4) {
   errors++;
 }
 
-// 2. Validate Product, ImageObject, BreadcrumbList, FAQPage, HowTo, SpecialAnnouncement, and TradeCorridor schemas
+// 2. Validate ImageObject, BreadcrumbList, FAQPage, HowTo, SpecialAnnouncement, and TradeCorridor schemas
 for (const product of PRODUCTS_CATALOG) {
   if (
     !product.seoTitle.includes("Exporter in India") ||
@@ -292,7 +292,6 @@ for (const product of PRODUCTS_CATALOG) {
     errors++;
   }
 
-  const prodSchema = buildProductSchema(product);
   const imgObj = buildProductImageObject(product);
   const breadcrumbSchema = buildProductBreadcrumbSchema(product);
   const faqs = buildB2BFaqs(product);
@@ -302,7 +301,6 @@ for (const product of PRODUCTS_CATALOG) {
   const corridorSchema = buildTradeCorridorSchema(product, TRADE_CORRIDOR_REGIONS[0]);
 
   try {
-    JSON.parse(JSON.stringify(prodSchema));
     JSON.parse(JSON.stringify(imgObj));
     JSON.parse(JSON.stringify(breadcrumbSchema));
     JSON.parse(JSON.stringify(faqSchema));
@@ -315,7 +313,6 @@ for (const product of PRODUCTS_CATALOG) {
   }
 
   if (
-    prodSchema["@type"] !== "Product" ||
     imgObj["@type"] !== "ImageObject" ||
     !imgObj.contentLocation?.geo?.latitude ||
     howToSchema["@type"] !== "HowTo" ||
@@ -338,5 +335,5 @@ if (errors > 0) {
 }
 
 console.log(
-  `Audit & Advanced GEO Verification PASSED: Generated 4 XML Sitemaps (${EXPORT_CORRIDOR_LANES.length} Dedicated /exports Lanes + ${PRODUCTS_CATALOG.length * TRADE_CORRIDOR_REGIONS.length} Trade Corridor URLs + ${PRODUCTS_CATALOG.length} Commodity URLs + 3 Localized Hubs) & Validated Corporation, Product, ImageObject (GeoCoordinates), HowTo (CHA/Shipping Line), SpecialAnnouncement, BreadcrumbList, FAQPage, and TradeCorridor Service schemas.`,
+  `Audit & Advanced GEO Verification PASSED: Generated 4 XML Sitemaps (${EXPORT_CORRIDOR_LANES.length} Dedicated /exports Lanes + ${PRODUCTS_CATALOG.length * TRADE_CORRIDOR_REGIONS.length} Trade Corridor URLs + ${PRODUCTS_CATALOG.length} Commodity URLs + 3 Localized Hubs) & Validated Corporation, ImageObject (GeoCoordinates), HowTo (CHA/Shipping Line), SpecialAnnouncement, BreadcrumbList, FAQPage, and TradeCorridor Service schemas.`,
 );

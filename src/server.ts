@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { getSearchRedirect } from "./lib/search-redirects";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -48,6 +49,15 @@ export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const url = new URL(request.url);
+      if (request.method === "GET" || request.method === "HEAD") {
+        const pathChanged = getSearchRedirect(url);
+        const bareDomain = url.hostname === "sheshaanglobal.com";
+        if (bareDomain) {
+          url.hostname = "www.sheshaanglobal.com";
+          url.protocol = "https:";
+        }
+        if (pathChanged || bareDomain) return Response.redirect(url, 301);
+      }
       const proto =
         request.headers.get("x-forwarded-proto") ||
         (url.protocol ? url.protocol.replace(":", "") : "https");
@@ -92,18 +102,34 @@ export default {
       const response = await handler.fetch(request, env, ctx);
       const normalized = await normalizeCatastrophicSsrResponse(response);
 
-      // Block search bots from indexing staging on lovable.app
-      if (isLovableHost) {
-        const headers = new Headers(normalized.headers);
-        headers.set("X-Robots-Tag", "noindex, nofollow, noarchive, nosnippet");
-        return new Response(normalized.body, {
-          status: normalized.status,
-          statusText: normalized.statusText,
-          headers,
-        });
+      // Apply production security headers
+      const isLovableHost =
+        url.hostname.includes("lovable.app") ||
+        url.hostname.includes("lovableproject.com");
+
+      const securityHeaders = new Headers(normalized.headers);
+      securityHeaders.set("X-Content-Type-Options", "nosniff");
+      securityHeaders.set("Referrer-Policy", "strict-origin-when-cross-origin");
+      securityHeaders.set("X-Frame-Options", "DENY");
+      securityHeaders.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(self), payment=()");
+
+      if (!isLovableHost) {
+        securityHeaders.set(
+          "Strict-Transport-Security",
+          "max-age=31536000; includeSubDomains; preload",
+        );
       }
 
-      return normalized;
+      // Block search bots from indexing staging on lovable.app
+      if (isLovableHost) {
+        securityHeaders.set("X-Robots-Tag", "noindex, nofollow, noarchive, nosnippet");
+      }
+
+      return new Response(normalized.body, {
+        status: normalized.status,
+        statusText: normalized.statusText,
+        headers: securityHeaders,
+      });
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {

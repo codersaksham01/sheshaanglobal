@@ -5,12 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build && node scripts/verify-schemas.mjs",
+    "build": "node scripts/verify-schemas.mjs && vite build",
     "build:dev": "vite build --mode development",
     "prerender": "node scripts/prerender-static.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "seo:audit": "node scripts/seo-audit.mjs",
+    "seo:test": "node scripts/seo-quality-gate.mjs",
     "format": "prettier --write ."
   },
   "dependencies": {

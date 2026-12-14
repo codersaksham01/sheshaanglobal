@@ -131,12 +131,12 @@ export const CATEGORY_CONFIGS: Record<PortfolioFilter, CategoryConfig> = {
     slug: "pulses-legumes",
     seoTitle: "Pulses & Legumes Exporter from India | Sheshaan Global",
     metaDescription:
-      "Explore Indian-origin chickpeas, lentils, beans and pulses for international bulk procurement. Request buyer-specific specifications, packaging and export quotations.",
+      "Indian-origin chickpeas, lentils, beans and pulses for international bulk procurement. Request buyer-specific specifications, packaging and export quotations.",
     eyebrow: "Indian Agricultural Commodities",
     heading: "Pulses & Legumes",
     subtitle: "Bulk Supply for International Markets",
     heroDescription:
-      "Explore our portfolio of Indian-origin pulses and legumes, including chickpeas, lentils and beans, available for bulk procurement with buyer-specific grades, packaging and quality requirements.",
+      "Indian-origin pulses and legumes — chickpeas, lentils, beans — for bulk procurement, with buyer-specific grades, packaging and quality requirements.",
     heroImage: "products/pulses-legumes.webp",
     overviewParagraphs: [
       "Sheshaan Global supplies a diverse range of Indian-origin pulses and legumes—including Kabuli and Desi chickpeas, pigeon peas (Toor Dal), green mung beans, black matpe (Urad Dal), red lentils, kidney beans, cowpeas and split dals—to international food manufacturers, wholesale distributors, commodity traders and retail packers.",
@@ -286,7 +286,7 @@ export const CATEGORY_CONFIGS: Record<PortfolioFilter, CategoryConfig> = {
     heading: "Rice",
     subtitle: "Basmati & Non-Basmati Bulk Supply",
     heroDescription:
-      "Explore our Indian rice export portfolio, covering aged 1121 and 1509 Basmati alongside Non-Basmati varieties in raw, steam, parboiled and golden sella forms.",
+      "Indian rice export portfolio: aged 1121 and 1509 Basmati plus non-basmati varieties in raw, steam, parboiled and golden sella forms.",
     heroImage: "products/rice.webp",
     overviewParagraphs: [
       "Sheshaan Global coordinates bulk exports of Indian Basmati and Non-Basmati rice for international importers, wholesale distributors, foodservice groups and private-label brands. Our portfolio includes long-grain aromatic varieties such as 1121, 1509 and Pusa Basmati alongside high-demand Non-Basmati lines including IR64, Sona Masoori, PR11 and Swarna.",
@@ -415,7 +415,7 @@ export const CATEGORY_CONFIGS: Record<PortfolioFilter, CategoryConfig> = {
     heading: "Whole & Ground Spices",
     subtitle: "Origin-Sourced Spices & Culinary Botanicals",
     heroDescription:
-      "Explore Indian whole, crushed and ground spices—including cumin, turmeric, coriander, black pepper, green cardamom and red chillies—sourced around your purity, oil and residue requirements.",
+      "Whole, crushed and ground Indian spices — cumin, turmeric, coriander, black pepper, green cardamom, red chillies — sourced to your purity, oil and residue requirements.",
     heroImage: "products/spices.webp",
     overviewParagraphs: [
       "Sheshaan Global exports a comprehensive portfolio of Indian whole spices, ground powders, herbs and culinary seeds to food processors, spice packers, seasoning manufacturers and wholesale importers. Core lines include Unjha cumin, Sangli and Erode turmeric, Guntur and Byadgi chillies, Malabar black pepper, Idukki green cardamom, Kota coriander and fenugreek.",
@@ -799,7 +799,7 @@ export const CATEGORY_CONFIGS: Record<PortfolioFilter, CategoryConfig> = {
     heading: "Grains & Cereals",
     subtitle: "Milling Grains, Maize & Traditional Millets",
     heroDescription:
-      "Explore our Indian grains and cereals portfolio—including milling and durum wheat, non-GMO yellow maize, sorghum, bajra, ragi, barley and amaranth—for food and industrial procurement.",
+      "Indian grains and cereals: milling and durum wheat, non-GMO yellow maize, sorghum, bajra, ragi, barley and amaranth, for food and industrial procurement.",
     heroImage: "products/grains-cereals.webp",
     overviewParagraphs: [
       "Sheshaan Global coordinates bulk supply of Indian grains and cereals for flour millers, food manufacturers, animal-feed formulators and commodity distributors. Our portfolio spans milling and durum wheat, non-GMO yellow maize (corn), sorghum (jowar), pearl millet (bajra), finger millet (ragi), barley, quinoa and amaranth (rajgira).",
@@ -905,7 +905,7 @@ export const CATEGORY_CONFIGS: Record<PortfolioFilter, CategoryConfig> = {
     heading: "Oilseeds",
     subtitle: "Hulled, Natural & Sortex-Cleaned Oilseeds",
     heroDescription:
-      "Explore our Indian oilseeds catalogue—including white and black sesame, non-GMO soybeans, mustard seeds, flaxseed, chia seeds, pumpkin seeds and castor seeds—for oil crushing, bakery and food processing.",
+      "Indian oilseeds: white and black sesame, non-GMO soybeans, mustard, flax, chia, pumpkin and castor seeds, for oil crushing, bakery and food processing.",
     heroImage: "products/oilseeds.webp",
     overviewParagraphs: [
       "Sheshaan Global supplies Indian-origin oilseeds to international oil crushers, tahini and bakery manufacturers, condiment producers and food ingredient importers. Our range covers natural and hulled white sesame, black sesame, non-GMO yellow soybeans, black/brown and yellow mustard seeds, flaxseed (linseed), chia seeds, pumpkin seeds, watermelon seeds and castor seeds.",
@@ -1017,7 +1017,7 @@ export const CATEGORY_CONFIGS: Record<PortfolioFilter, CategoryConfig> = {
     heading: "Other Agricultural Commodities",
     subtitle: "Coconuts, Sweeteners, Beverages & Specialty Agro Products",
     heroDescription:
-      "Explore our specialty Indian agricultural portfolio—including CDB-registered mature brown coconuts, chemical-free jaggery, cane sugar, tea, green coffee beans, guar gum and psyllium husk.",
+      "Specialty Indian agricultural portfolio: CDB-registered mature brown coconuts, Kolhapur jaggery, cane sugar, tea, green coffee, guar gum and psyllium husk.",
     heroImage: "products/other-commodities.webp",
     overviewParagraphs: [
       "Beyond staple grains, pulses and spices, Sheshaan Global exports a curated range of Indian agricultural commodities for food, beverage and industrial buyers. Key offerings include Coconut Development Board (CDB) registered mature semi-husked coconuts from Pollachi and coastal Karnataka, chemical-free Kolhapur jaggery, ICUMSA cane sugar, Assam/Darjeeling/Nilgiri tea, Arabica and Robusta green coffee beans, guar gum powder and psyllium husk.",
@@ -1038,7 +1038,7 @@ export const CATEGORY_CONFIGS: Record<PortfolioFilter, CategoryConfig> = {
       },
       {
         title: "Export Documentation",
-        detail: "CDB/APEDA/FSSAI compliance and shipment-specific certificates.",
+        detail: "CDB registration (coconuts), GST & IEC registrations and shipment-specific certificates.",
       },
     ],
     specMatrix: [

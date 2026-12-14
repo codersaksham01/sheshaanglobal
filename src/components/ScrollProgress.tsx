@@ -1,8 +1,8 @@
-import { motion, useScroll, useSpring, useReducedMotion } from "framer-motion";
+import { motion, useScroll, useSpring, useReducedMotion, AnimatePresence } from "framer-motion";
 import { useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
-/** Minimal house-palette reading-progress + route-loading bar pinned at viewport top. */
+/** Thin corporate gold-and-forest reading-progress + route-loading bar pinned at viewport top. */
 export function ScrollProgress() {
   const [mounted, setMounted] = useState(false);
   const reduced = useReducedMotion();
@@ -25,18 +25,21 @@ export function ScrollProgress() {
       <motion.div
         aria-hidden
         style={{ scaleX, transformOrigin: "0% 50%" }}
-        className="fixed inset-x-0 top-0 z-[70] h-[2px] bg-[#0C241B] pointer-events-none"
+        className="fixed inset-x-0 top-0 z-[70] h-[2.5px] bg-gradient-to-r from-[#0B3D29] via-[#987526] to-[#e1c17c] pointer-events-none"
       />
-      {isNavigating && (
-        <motion.div
-          aria-hidden
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.18, ease: "easeOut" }}
-          className="fixed inset-x-0 top-0 z-[75] h-[2px] bg-[#A96A24] pointer-events-none"
-        />
-      )}
+      <AnimatePresence>
+        {isNavigating && (
+          <motion.div
+            aria-hidden
+            initial={{ opacity: 0, scaleX: 0.15 }}
+            animate={{ opacity: 1, scaleX: 0.85 }}
+            exit={{ opacity: 0, scaleX: 1 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            style={{ transformOrigin: "0% 50%" }}
+            className="fixed inset-x-0 top-0 z-[75] h-[3px] bg-gradient-to-r from-[#987526] via-[#e1c17c] to-[#0B3D29] pointer-events-none"
+          />
+        )}
+      </AnimatePresence>
     </>
   );
 }

@@ -17,7 +17,6 @@ import {
   type Region,
 } from "@/lib/site";
 import { getProductBySlugOrLegacy, type ExportCommodity } from "@/lib/empirical-products";
-import { STATIC_PRODUCT_LANDINGS } from "./products.$slug";
 import {
   getTradeCorridorBySlug,
   formatDualWeightUnit,
@@ -26,8 +25,8 @@ import {
 } from "../../data/corridors";
 import {
   buildExportClearanceHowToSchema,
-  buildProductSchema,
   buildTradeCorridorSchema,
+  buildProductSchema,
 } from "../../data/schemas";
 import { absoluteUrl, SITE_NAME, SITE_URL } from "@/lib/seo";
 
@@ -88,26 +87,9 @@ export const Route = createFileRoute("/products/$slug/export-to/$region")({
       ? `${SITE_URL}/products/${empirical.categorySlug}/${empirical.slug}/export-to/${params.region}`
       : `${SITE_URL}/products/${params.slug}/export-to/${params.region}`;
     const hsCode = empirical?.hsCode ?? product.hsCode ?? "Available";
-    const leadPort = empirical?.logistics.gatewayPorts[0] ?? "Nhava Sheva (JNPT)";
-    const title = `Export ${product.name} to ${region.short} | ${leadPort.split(" (")[0].trim()} Route | ${SITE_NAME}`;
-    const desc = `Ship Indian ${product.name.toLowerCase()} (HS ${hsCode}) to ${region.ports[0] ?? region.name}: ${region.transitDays} ocean transit, ${empirical ? empirical.logistics.standardPackaging : "FCL"} packing, phytosanitary & COO documentation, FOB/CFR/CIF.`;
+    const title = `${product.name} Exporter to ${region.short} (HS ${hsCode}) | ${SITE_NAME}`;
+    const desc = `Source Indian ${product.name.toLowerCase()} (HS ${hsCode}) for export to ${region.ports[0] ?? region.name}. ${empirical ? empirical.logistics.container40ft : "20ft/40ft FCL"} with phytosanitary, COO & customs documentation.`;
     const img = absoluteUrl(product.img || product.gallery[0] || "/logo.png");
-    const staticLanding = empirical
-      ? (STATIC_PRODUCT_LANDINGS[empirical.slug] ??
-          `/products/${empirical.categorySlug}/${empirical.slug}`)
-      : `/products/${params.slug}`;
-    const breadcrumbUrlForProduct = `${SITE_URL}${staticLanding}`;
-    const breadcrumbs = [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-      { "@type": "ListItem", position: 2, name: "Products", item: `${SITE_URL}/products` },
-      { "@type": "ListItem", position: 3, name: product.name, item: breadcrumbUrlForProduct },
-      {
-        "@type": "ListItem",
-        position: 4,
-        name: `Export to ${region.short}`,
-        item: url,
-      },
-    ];
 
     const scripts: Array<{ type: string; children: string }> = [
       {
@@ -120,17 +102,7 @@ export const Route = createFileRoute("/products/$slug/export-to/$region")({
       scripts.push(
         {
           type: "application/ld+json",
-          children: JSON.stringify({
-            ...buildProductSchema(empirical),
-            offers: {
-              "@type": "Offer",
-              priceCurrency: "INR",
-              price: 0,
-              availability: "https://schema.org/InStock",
-              url: url,
-              seller: { "@id": `${SITE_URL}/#corporation` },
-            },
-          }),
+          children: JSON.stringify(buildProductSchema(empirical)),
         },
         {
           type: "application/ld+json",
@@ -156,15 +128,6 @@ export const Route = createFileRoute("/products/$slug/export-to/$region")({
         }),
       });
     }
-
-    scripts.push({
-      type: "application/ld+json",
-      children: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        itemListElement: breadcrumbs,
-      }),
-    });
 
     return {
       meta: [
@@ -255,8 +218,8 @@ function ProductRegionPage() {
               {empirical?.hsCode ?? product.hsCode ?? "Certified"}) from{" "}
               {empirical?.originCluster ?? "Maharashtra & Gujarat, India"} to{" "}
               {region.ports.join(", ")}. All consignments are cleared at Indian gateway ports by our
-              licensed Customs House Agent (CHA) and shipped via scheduled mainline carriers under
-              FOB, CFR, and CIF Incoterms.
+              licensed Customs House Agent (CHA) and shipped via premier third-party global ocean
+              shipping lines under FOB, CFR, and CIF Incoterms.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a

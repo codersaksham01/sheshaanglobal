@@ -3,9 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { PRODUCTS_CATALOG } from "@/lib/empirical-products";
-
-const WHATSAPP_NUMBER = "919527600745";
-const SALES_EMAIL = "info@sheshaanglobal.com";
+import { company } from "@/lib/company";
 
 interface RfqModalProps {
   defaultCommodityName?: string;
@@ -61,7 +59,7 @@ export function RfqModal({
       "Please share current FOB/CIF pricing, packing specs, and shipment lead time.",
     ].filter(Boolean);
 
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+    return `https://wa.me/${company.whatsappRaw}?text=${encodeURIComponent(lines.join("\n"))}`;
   };
 
   const modalContent =
@@ -81,7 +79,7 @@ export function RfqModal({
               <div className="bg-[#0B3D29] px-6 py-5 text-white">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold uppercase tracking-widest text-[#e1c17c]">
-                    APEDA &amp; FSSAI Verified Export Desk
+                    GST, IEC &amp; CDB Registered Export Desk
                   </span>
                   <button
                     type="button"
@@ -96,15 +94,15 @@ export function RfqModal({
                   Request Official FOB / CIF Export Quotation
                 </h2>
                 <p className="mt-1 text-xs text-slate-300">
-                  Direct response from our Maharashtra trade desk (+91 81499 09546) within 4
-                  business hours.
+                  Response from our Maharashtra trade desk ({company.phone}) on working days,
+                  within 24 hours.
                 </p>
               </div>
 
               <div className="space-y-4 p-6 text-left">
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-600">
-                    Select Export Commodity (49 Lines)
+                    Select Export Commodity
                   </label>
                   <select
                     value={commodity}
@@ -190,10 +188,10 @@ export function RfqModal({
                     onClick={() => setIsOpen(false)}
                     className="inline-flex flex-1 items-center justify-center rounded-full bg-[#25D366] px-5 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#1da851]"
                   >
-                    Send RFQ via WhatsApp (+91 95276 00745)
+                    Send RFQ via WhatsApp ({company.whatsapp})
                   </a>
                   <a
-                    href={`mailto:${SALES_EMAIL}?subject=${encodeURIComponent(
+                    href={`mailto:${company.email}?subject=${encodeURIComponent(
                       `B2B Export RFQ: ${commodity} (HS ${hsCode})`,
                     )}`}
                     className="inline-flex items-center justify-center rounded-full border border-slate-300 px-4 py-3 text-xs font-semibold text-slate-700 hover:bg-slate-100"

@@ -236,9 +236,9 @@ function renderHeader(categoryName, pageNum) {
           <img src="${LOGO_BASE64}" alt="Sheshaan Global" class="header-logo" />
         </div>
         <div class="header-brand-block">
-          <div class="brand-eyebrow">Government of India Recognized Export House</div>
+          <div class="brand-eyebrow">Indian Agricultural Commodity Merchant Exporter</div>
           <div class="brand-title">SHESHAAN <span>GLOBAL</span></div>
-          <div class="brand-tagline">APEDA • CDB • FSSAI CENTRAL • DGFT IEC • ISO 22000</div>
+          <div class="brand-tagline">GST REGISTRATION • DGFT IEC • CDB REGISTRATION</div>
         </div>
       </div>
       <div class="header-right">
@@ -1575,7 +1575,7 @@ html += `
   <div style="flex: 1;">
     <h2 class="ed-section-title">Global Maritime Shipping Lanes & Reefer Telemetry</h2>
     <div class="ed-lead">
-      <span class="drop-cap">T</span>imely vessel connectivity and uncompromising cold-chain thermodynamics govern the shelf life and profitability of international commodity shipments. Sheshaan Global operates long-term booking contracts with Tier-1 ocean container carriers (Maersk, MSC, CMA CGM, Hapag-Lloyd, and ONE) connecting India's premier gateway seaports to 40+ international container terminals.
+      <span class="drop-cap">T</span>imely vessel connectivity and uncompromising cold-chain thermodynamics govern the shelf life and profitability of international commodity shipments. Sheshaan Global coordinates vessel bookings through freight service providers. The carrier, route and equipment are confirmed for each shipment.
     </div>
 
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; margin-bottom: 3.5mm;">

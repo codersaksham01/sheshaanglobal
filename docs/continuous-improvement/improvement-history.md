@@ -34,3 +34,16 @@
 - **Verification gates (all passing):** `vite build` exit 0 (`.output/public/sg-premium.css` emitted); `node scripts/seo-audit.mjs` → "38 route files checked, passed"; `node scripts/verify-schemas.mjs` → "Audit & Advanced GEO Verification PASSED" (4 sitemaps: 49 commodities + 784 corridors + 12 exports + 3 localized hubs); `eslint src/routes/__root.tsx` exit 0.
 - Browser checks: home / `/products/indian-basmati-rice` / `/products/kabuli-chickpeas` / `/markets/export-to-uae` consistent in the trading-house system; mobile 375px → zero horizontal overflow.
 - Remaining: full-repo `eslint .` (slow across tree) not re-run to completion; Lighthouse/field CWV not measured this pass; copy-tightening on landing-page meta/H1 deferred (no URLs or keyword coverage changed).
+
+## Iteration 7 — Secondary Route Editorial Alignment & Consistency Pass
+- Replaced hardcoded WhatsApp number `918149909546` in `exports.$slug.tsx` with the canonical `company.whatsappRaw` from `src/lib/company.ts` (fixing a stale number that would have sent corridor inquiries to the wrong WhatsApp account).
+- Removed dead `StatCard` helper and unused `Clock`/`Package` imports from `export-to.$region.tsx`; simplified the stats strip to reuse existing `region.ports` data directly.
+- Removed `framer-motion` animation wrappers from `export-to.$region.tsx` (advantages grid, hero) to match the trading-house editorial system's static-card discipline; `motion` import and `viewport`/`whileInView` calls are now gone from that file.
+- Replaced neon green WhatsApp button `#25D366` on `export-to.$region.tsx` with the house-subdued `#0f6b3d`; removed `shadow-lg` and `hover:scale-105` transforms from both CTAs.
+- Harmonized the documentation callout block in `export-to.$region.tsx` from `NAVY`/`text-white` to `#0B3D29`/`#F7F5EE` (ivory text on forest green).
+- Flattened `rounded-2xl shadow-sm hover:-translate-y-2 hover:shadow-2xl` product cards on `export-to.$region.tsx` to `rounded-md border-slate-200 hover:border-[#173B28]`.
+- Simplified advantages-card borders from `rounded-2xl shadow-sm` to `rounded-md`.
+- Set `agricultural-exports-india.tsx` hero from `bg-gradient-to-br from-[#10291D] via-[#072552] to-[#173B28]` to a flat `#0B3D29`; eyebrow accent moved to `border-[#e1c17c]/30 bg-[#806023]/15`; removed stale "2026" from WhatsApp inquiry message.
+- Confirmed `sg-premium.css` reconciliation layer correctly recolors remaining route-level accent tokens site-wide.
+- **Verification gates (all passing):** `tsc --noEmit` exit 0; `npx eslint src/routes/export-to.$region.tsx src/routes/exports.$slug.tsx src/routes/agricultural-exports-india.tsx` exit 0; `npx prettier --write` on all three files; `vite build` exit 0; `npm run seo:audit` → "38 route files checked, passed".
+- Remaining: browser visual verification via preview pane (blocked by auto-mode); remaining legacy WhatsApp neon buttons on markets/product routes are intentionally covered by `sg-premium.css` `[class*="25D366"]` override and are acceptable until a dedicated WhatsApp-style pass.

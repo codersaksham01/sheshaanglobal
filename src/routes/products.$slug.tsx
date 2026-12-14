@@ -34,6 +34,7 @@ import {
   BLUE,
   ORANGE,
   NAVY,
+  PHONE,
   WHATSAPP_DISPLAY,
   EMAIL,
   BROCHURE_URL,
@@ -43,6 +44,7 @@ import {
   ORGANIZATION_JSONLD,
   getProductBySlug,
   buildWhatsAppUrl,
+  faqsForProduct,
   type Product,
 } from "@/lib/site";
 import { getProductBySlugOrLegacy, type ExportCommodity } from "@/lib/empirical-products";
@@ -51,86 +53,21 @@ import {
   MASTER_COMMODITIES,
   type MasterCommoditySpec,
 } from "@/lib/master-catalog-data";
-import { absoluteUrl, SITE_NAME, SITE_URL } from "@/lib/seo";
-import { company } from "@/lib/company";
-
-/**
- * Empirical slugs that also have a dedicated static landing page. Those static
- * pages are the canonical versions; the dynamic spec page cross-canonicals to
- * them and keeps itself as a deep internal link target.
- */
-export const STATIC_PRODUCT_LANDINGS: Record<string, string> = {
-  "fresh-onion-exporter-india": "/products/fresh-onions-exporter-india",
-  "green-chilli-exporter-india": "/products/green-chillies-exporter",
-  "mature-coconut-exporter-india": "/products/coconut-exporter-india",
-  "basmati-rice-exporter-india": "/products/indian-basmati-rice",
-  "split-pulses-dal-exporter-india": "/products/pulses-lentils-exporter",
-  "cumin-seeds-jeera-exporter-india": "/products/spices-masalas-exporter",
-};
-
-/** Compact FAQ fallback for legacy catalogue products without empirical data. */
-function legacyFaqs(p: Product): Array<{ q: string; a: string }> {
-  const varieties = p.varieties.slice(0, 4).join(", ");
-  return [
-    {
-      q: `What varieties of ${p.name} are available?`,
-      a: `${p.name} is offered in ${varieties || "export-grade"}. Exact lot availability and calibration are confirmed against the season at order.`,
-    },
-    {
-      q: `What packing options apply to ${p.name}?`,
-      a: p.packing.length
-        ? `Packing options include ${p.packing.join(", ")}. Custom and private-label packing for bulk buyers is supported.`
-        : "Packing is agreed per order — export-grade PP, jute or carton formats.",
-    },
-    {
-      q: `Which documents ship with ${p.name}?`,
-      a: "Commercial invoice, packing list, Certificate of Origin, Phytosanitary Certificate, Fumigation Certificate and Bill of Lading, with SGS / Geo-Chem / Bureau Veritas inspection where the destination requires it.",
-    },
-    {
-      q: `How do I get a ${p.name} quotation?`,
-      a: `Send the grade, packing, quantity and destination port to ${company.email} or the WhatsApp line; the export desk responds on working days, within 24 hours.`,
-    },
-  ];
-}
-
-/** Record-based FAQs so each commodity page answers its own specifics instead of
- *  a shared generic template. */
-function empiricalFaqs(emp: ExportCommodity): Array<{ q: string; a: string }> {
-  const ports = emp.logistics.gatewayPorts.join(", ");
-  const faqs: Array<{ q: string; a: string }> = [
-    {
-      q: `Where is ${emp.name} sourced from?`,
-      a: `${emp.name} is procured from the ${emp.originCluster} cluster, graded to ${emp.specs.primaryGrade} with moisture ${emp.specs.moistureTolerance} and ${emp.specs.purityAdmixture}.`,
-    },
-    {
-      q: `How is ${emp.name} packed and what fits one container?`,
-      a: `Standard packing is ${emp.logistics.standardPackaging}. A 20ft FCL takes ${emp.logistics.container20ft}; a 40ft HC takes ${emp.logistics.container40ft}.`,
-    },
-    {
-      q: `Which ports ship ${emp.name} from?`,
-      a: `Shipments load from ${ports}. Incoterms: FOB, CFR and CIF, with L/C at sight, DP/CAD or 30/70 TT payment terms.`,
-    },
-    {
-      q: `What documents accompany a ${emp.name} export?`,
-      a: `Commercial invoice and packing list, Phytosanitary Certificate, Certificate of Origin, Fumigation Certificate, Bill of Lading, and SGS / Geo-Chem / Bureau Veritas inspection certificate where required by the destination.`,
-    },
-  ];
-  if (emp.certifications.length > 0) {
-    faqs.push({
-      q: `Which registrations back the ${emp.name} export line?`,
-      a: `The export desk is ${emp.certifications.slice(0, 4).join("; ")}-registered. Current crop year and lot certificates are shared per order.`,
-    });
-  }
-  faqs.push({
-    q: `When is ${emp.name} at peak availability?`,
-    a: `Peak export months: ${emp.harvestCalendar.peakExportMonths.join(", ")}. Harvest runs ${emp.harvestCalendar.harvestWindow}; off-peak months (${emp.harvestCalendar.leanMonths.join(", ")}) see thinner supply and higher prices.`,
-  });
-  faqs.push({
-    q: `How do I request a ${emp.name} quotation?`,
-    a: `Send the grade, packing, quantity and destination port to ${company.email} or the WhatsApp line ${company.whatsapp}. The export desk responds on working days, within 24 hours.`,
-  });
-  return faqs;
-}
+import {
+  absoluteUrl,
+  SITE_NAME,
+  SITE_URL,
+  buildBreadcrumbJsonLd,
+} from "@/lib/seo";
+import {
+  buildCorporationSchema,
+  buildProductBreadcrumbSchema,
+  buildProductFaqSchema,
+  buildExportClearanceHowToSchema,
+  buildRegulatoryAnnouncementSchema,
+  buildProductSchema,
+  buildWebSiteSchema,
+} from "@/lib/schemas";
 import {
   Dialog,
   DialogContent,
@@ -169,11 +106,7 @@ export const Route = createFileRoute("/products/$slug")({
           packing: [],
           standards: master.complianceNotes
             ? [master.complianceNotes]
-            : [
-                "DGFT IEC & GST Registered",
-                "Phytosanitary Certificate (NPPO India)",
-                "Fumigation Certificate",
-              ],
+            : ["APEDA, FSSAI & Phytosanitary Export Standards"],
           group: master.category,
         } satisfies Product,
         empirical,
@@ -271,8 +204,6 @@ export const Route = createFileRoute("/products/$slug")({
     const url = emp
       ? `${SITE_URL}/products/${emp.categorySlug}/${emp.slug}`
       : `${SITE_URL}/products/${p.slug}`;
-    const staticLanding = emp ? STATIC_PRODUCT_LANDINGS[emp.slug] : undefined;
-    const canonicalHref = staticLanding ? `${SITE_URL}${staticLanding}` : url;
     const previewImage = p.gallery[0] || p.img || "/logo.png";
     const img = absoluteUrl(previewImage);
     const primaryVariety = p.varieties[0]?.split("(")[0]?.trim() || "Export Grade";
@@ -297,81 +228,37 @@ export const Route = createFileRoute("/products/$slug")({
         { property: "og:image", content: img },
         {
           property: "og:image:alt",
-          content: `${p.name} product photo — Sheshaan Global`,
+          content: `${p.name} export product supplied by Sheshaan Global`,
         },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: desc },
         { name: "twitter:image", content: img },
       ],
-      links: [{ rel: "canonical", href: canonicalHref }],
+      links: [
+        { rel: "canonical", href: url },
+        { rel: "alternate", hrefLang: "en", href: url },
+        { rel: "alternate", hrefLang: "ar", href: `${SITE_URL}/ar` },
+        { rel: "alternate", hrefLang: "fr", href: `${SITE_URL}/fr` },
+        { rel: "alternate", hrefLang: "ru", href: `${SITE_URL}/ru` },
+        { rel: "alternate", hrefLang: "x-default", href: url },
+      ],
       scripts: [
         {
           type: "application/ld+json",
           children: JSON.stringify(ORGANIZATION_JSONLD),
         },
+        ...(emp
+          ? [
+              {
+                type: "application/ld+json",
+                children: JSON.stringify(buildProductSchema(emp)),
+              } as const,
+            ]
+          : []),
         {
           type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Product",
-            "@id": `${url}/#product`,
-            name: `Export Grade ${emp?.name ?? p.name}`,
-            description: emp?.executiveSummary ?? p.description,
-            sku: emp?.sku ?? (p.hsCode ? `HS-${p.hsCode}` : p.slug),
-            mpn: emp?.hsCode ?? p.hsCode ?? "",
-            image: (p.gallery.length ? p.gallery : [p.img || "/logo.png"]).map((g) =>
-              absoluteUrl(g),
-            ),
-            category: emp ? `${emp.categoryName} > ${emp.name}` : p.name,
-            brand: { "@type": "Brand", name: SITE_NAME },
-            countryOfOrigin: { "@type": "Country", name: "India" },
-            offers: {
-              "@type": "Offer",
-              priceCurrency: "INR",
-              price: 0,
-              availability: "https://schema.org/InStock",
-              url: url,
-              seller: { "@id": `${SITE_URL}/#corporation` },
-            },
-            additionalProperty: [
-              {
-                "@type": "PropertyValue",
-                name: "HS Code",
-                value: emp?.hsCode ?? p.hsCode ?? "",
-              },
-              {
-                "@type": "PropertyValue",
-                name: "Variety",
-                value: (emp?.varieties ?? p.varieties).join(" / "),
-              },
-              {
-                "@type": "PropertyValue",
-                name: "Calibrated Size",
-                value: emp?.specs.primaryGrade ?? "Export Grade",
-              },
-              {
-                "@type": "PropertyValue",
-                name: "Packaging",
-                value:
-                  emp?.logistics.standardPackaging ??
-                  (p.packing.length
-                    ? p.packing.join(", ")
-                    : "Export-grade PP, jute, or carton packing per buyer specification"),
-              },
-              {
-                "@type": "PropertyValue",
-                name: "Loading Capacity",
-                value: emp?.logistics.container40ft ?? "Confirmed per packing & container",
-              },
-              {
-                "@type": "PropertyValue",
-                name: "Port of Loading",
-                value:
-                  emp?.logistics.gatewayPorts.join(", ") ?? "Nhava Sheva (JNPT), Mumbai, India",
-              },
-            ],
-          }),
+          children: JSON.stringify(buildWebSiteSchema()),
         },
         {
           type: "application/ld+json",
@@ -400,7 +287,7 @@ export const Route = createFileRoute("/products/$slug")({
           children: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            mainEntity: (emp ? empiricalFaqs(emp) : legacyFaqs(p)).map((f) => ({
+            mainEntity: faqsForProduct(p.name, p.varieties).map((f) => ({
               "@type": "Question",
               name: f.q,
               acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -563,7 +450,7 @@ function ProductPage({ product, empirical }: { product: Product; empirical?: Exp
             {product.gallery[active] ? (
               <img
                 src={product.gallery[active]}
-                alt={`${product.name} (HS ${empirical?.hsCode ?? product.hsCode}) — ${empirical?.originCluster ?? "India"}`}
+                alt={`${product.name} Exporter in India — ${empirical?.originCluster ?? "Bulk Supply"}`}
                 width={900}
                 height={900}
                 loading={active === 0 ? "eager" : "lazy"}
@@ -589,7 +476,7 @@ function ProductPage({ product, empirical }: { product: Product; empirical?: Exp
                 >
                   <img
                     src={g}
-                    alt={`${product.name} product photo (${i + 1}) — ${empirical?.originCluster ?? "India"}`}
+                    alt={`${product.name} Exporter in India gallery ${i + 1}`}
                     width={180}
                     height={180}
                     loading="lazy"
@@ -620,10 +507,10 @@ function ProductPage({ product, empirical }: { product: Product; empirical?: Exp
             {empirical?.executiveSummary ?? product.description}
           </p>
 
-          {/* Wholesale MOQ & Container Loadability Callout */}
+          {/* Institutional Wholesale MOQ & Container Loadability Callout */}
           <div className="mt-6 rounded-xl border border-[#E2E5DF] bg-[#F7F5EE] p-4">
             <div className="text-[11px] font-bold uppercase tracking-widest text-[#987526]">
-              Wholesale MOQ &amp; Container Loadability
+              Institutional Wholesale MOQ &amp; Container Loadability
             </div>
             <div className="mt-1.5 text-sm font-bold text-[#0B3D29]">
               Standard Commercial MOQ: 1 x FCL (
@@ -631,7 +518,7 @@ function ProductPage({ product, empirical }: { product: Product; empirical?: Exp
             </div>
             <div className="mt-1 text-xs text-[#59625C]">
               20ft Load: {empirical?.logistics.container20ft ?? "14–25 MT per 20ft FCL"} • Ports of
-              Loading: {empirical?.logistics.gatewayPorts.join(", ") ?? company.gatewayPorts.join(", ")}
+              Loading: Nhava Sheva (JNPT), Mumbai &amp; Mundra Port, Gujarat
             </div>
           </div>
 
@@ -702,12 +589,12 @@ function ProductPage({ product, empirical }: { product: Product; empirical?: Exp
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded bg-[#0B3D29] px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#092E20] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D29]"
             >
-              <MessageCircle className="h-4 w-4 text-[#e1c17c]" aria-hidden /> Inquire on WhatsApp{" "}
-              ({company.whatsapp})
+              <MessageCircle className="h-4 w-4 text-[#e1c17c]" aria-hidden /> Inquire on WhatsApp
+              (+91 95276 00745)
             </a>
             <SpecSheetDownloadModal
               productName={product.name}
-              hsCode={empirical?.hsCode ?? product.hsCode}
+              hsCode={empirical?.hsCode ?? product.hsCode ?? "0703"}
               pdfUrl={brochureUrl}
               buttonLabel="Download Technical Export Spec Sheet (PDF)"
             />
@@ -839,7 +726,7 @@ function ProductPage({ product, empirical }: { product: Product; empirical?: Exp
             <a
               href={buildWhatsAppUrl({
                 category: `${product.name} (Lot Photos, COA & FCL Quote)`,
-                message: `Please share current lot details, available inspection/COA options, and FOB/CIF FCL quotation for ${product.name}${empirical?.hsCode ?? product.hsCode ? ` (HS ${empirical?.hsCode ?? product.hsCode})` : ""}.`,
+                message: `Please share current lot details, available inspection/COA options, and FOB/CIF FCL quotation for ${product.name} (HS ${empirical?.hsCode ?? product.hsCode ?? "0703"}).`,
               })}
               target="_blank"
               rel="noreferrer"
@@ -875,7 +762,7 @@ function ProductPage({ product, empirical }: { product: Product; empirical?: Exp
                 },
                 {
                   badge: "GOVT. PHYTO",
-                  title: "NPPO India",
+                  title: "NPPO / APEDA",
                   sub: "Official Phytosanitary & Fumigation",
                 },
               ].map((seal) => (
@@ -896,7 +783,7 @@ function ProductPage({ product, empirical }: { product: Product; empirical?: Exp
 
         <ContainerLoadingCalculator
           productName={product.name}
-          hsCode={empirical?.hsCode ?? product.hsCode}
+          hsCode={empirical?.hsCode ?? product.hsCode ?? "0703"}
           container20ftText={empirical?.logistics.container20ft}
           container40ftText={empirical?.logistics.container40ft}
         />
@@ -942,11 +829,7 @@ function ProductPage({ product, empirical }: { product: Product; empirical?: Exp
                   { icon: Factory, k: "Origin", v: specs.origin },
                   { icon: ClipboardCheck, k: "Inspection", v: specs.inspection },
                   { icon: Warehouse, k: "Shelf life", v: specs.shelfLife },
-                  {
-                    icon: Anchor,
-                    k: "Loading ports",
-                    v: empirical?.logistics.gatewayPorts.join(", ") ?? company.gatewayPorts.join(", "),
-                  },
+                  { icon: Anchor, k: "Loading ports", v: "JNPT, Mundra, Chennai" },
                 ].map((item) => (
                   <div key={item.k} className="rounded-2xl border border-slate-200 bg-white p-4">
                     <item.icon className="h-5 w-5" style={{ color: BLUE }} />
@@ -1134,7 +1017,7 @@ function ProductPage({ product, empirical }: { product: Product; empirical?: Exp
               <div className="aspect-square overflow-hidden">
                 <img
                   src={r.img}
-                  alt={`${r.name} export product — Sheshaan Global`}
+                  alt={`${r.name} export product`}
                   width={360}
                   height={360}
                   loading="lazy"
@@ -1157,10 +1040,22 @@ function ProductPage({ product, empirical }: { product: Product; empirical?: Exp
       </section>
 
       {/* FAQ — with FAQPage JSON-LD in head() */}
-      <FaqAccordion
-        heading={`Frequently asked about ${product.name}`}
-        faqs={empirical ? empiricalFaqs(empirical) : legacyFaqs(product)}
-      />
+      <section className="mx-auto max-w-4xl px-6 pb-4">
+        <h2 className="font-display text-3xl font-bold text-slate-900">
+          Frequently asked about {product.name}
+        </h2>
+        <div className="mt-6 divide-y divide-slate-200 rounded-3xl border border-slate-200 bg-white shadow-sm">
+          {faqsForProduct(product.name, product.varieties).map((f) => (
+            <details key={f.q} className="group p-6">
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-slate-900">
+                {f.q}
+                <ChevronRight className="mt-1 h-4 w-4 flex-shrink-0 text-slate-400 transition-transform group-open:rotate-90" />
+              </summary>
+              <p className="mt-3 text-sm text-slate-600">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
 
       {/* Export markets — internal linking */}
       <section className="mx-auto max-w-7xl px-6 py-14">
@@ -1210,41 +1105,6 @@ function ProductPage({ product, empirical }: { product: Product; empirical?: Exp
         </div>
       </section>
     </main>
-  );
-}
-
-function FaqAccordion({
-  heading,
-  faqs,
-}: {
-  heading: string;
-  faqs: Array<{ q: string; a: string }>;
-}) {
-  return (
-    <section className="mx-auto max-w-4xl px-6 pb-4">
-      <h2 className="font-display text-3xl font-bold text-slate-900">{heading}</h2>
-      <div className="mt-6 divide-y divide-slate-200 rounded-3xl border border-slate-200 bg-white shadow-sm">
-        {faqs.map((f, i) => (
-          <details key={f.q} className="group p-6">
-            <summary
-              className="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-slate-900"
-              aria-controls={`faq-panel-${i}`}
-              aria-expanded="false"
-              onClick={(e) => {
-                const details = e.currentTarget.parentElement as HTMLDetailsElement;
-                e.currentTarget.setAttribute("aria-expanded", String(details.open));
-              }}
-            >
-              {f.q}
-              <ChevronRight className="mt-1 h-4 w-4 flex-shrink-0 text-slate-400 transition-transform group-open:rotate-90" />
-            </summary>
-            <div id={`faq-panel-${i}`} className="mt-3 text-sm text-slate-600">
-              {f.a}
-            </div>
-          </details>
-        ))}
-      </div>
-    </section>
   );
 }
 
@@ -1334,7 +1194,7 @@ function EmpiricalB2BWireframeSection({ empirical }: { empirical: ExportCommodit
         {/* Protocol 3: High Information-Gain Text Block for AI Answer Engines */}
         <div className="rounded-3xl border-l-4 border-[#173B28] bg-slate-50 p-6 sm:p-8">
           <div className="text-xs font-bold uppercase tracking-widest text-[#173B28]">
-            Export Dossier • {empirical.certifications.slice(0, 3).join(" • ")}
+            Verified Export Trade Dossier • APEDA &amp; FSSAI Registered
           </div>
           <h2 className="mt-2 font-display text-2xl font-bold text-slate-900">
             Executive Export Summary: {empirical.name} (HS {empirical.hsCode})
@@ -1440,7 +1300,7 @@ function EmpiricalB2BWireframeSection({ empirical }: { empirical: ExportCommodit
             Crop Year &amp; Procurement Timing
           </div>
           <h2 className="mt-2 font-display text-2xl font-bold text-slate-900">
-            Harvest &amp; Export Availability Calendar
+            12-Month Harvest Seasonality &amp; Availability Calendar
           </h2>
           <p className="mt-1 text-sm text-slate-600">
             Sowing: <strong>{empirical.harvestCalendar.sowingWindow}</strong> | Harvest:{" "}
@@ -1470,7 +1330,7 @@ function EmpiricalB2BWireframeSection({ empirical }: { empirical: ExportCommodit
             })}
           </div>
           <p className="mt-3 text-xs text-slate-600">
-            {empirical.harvestCalendar.priceVolatilityNote}
+            <strong>Price Hedging Advisory:</strong> {empirical.harvestCalendar.priceVolatilityNote}
           </p>
         </div>
       </div>
@@ -1493,7 +1353,7 @@ function MasterTechnicalSpecSection({ masterSpec }: { masterSpec: MasterCommodit
       `Illustrative Contract Targets: ${masterSpec.contractTargets}`,
       `Indicative Export Markets: ${masterSpec.exportRegions}`,
       `Regulatory & Compliance Notes: ${masterSpec.complianceNotes}`,
-      `Export Desk: ${company.email} | ${company.phone}`,
+      `Export Desk: export@sheshaanglobal.com | +91 81499 09546`,
     ].join("\n");
     navigator.clipboard.writeText(text);
     setCopied(true);

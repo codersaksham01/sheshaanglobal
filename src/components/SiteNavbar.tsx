@@ -4,7 +4,6 @@ import { ArrowRight, ChevronDown, Menu } from "lucide-react";
 import { BROCHURE_URL, EMAIL, PHONE, PHONE_RAW } from "@/lib/site";
 import logo from "@/assets/logo.png";
 import { portfolio, portfolioLink } from "@/lib/portfolio";
-import { LanguageSwitcher } from "./LanguageSwitcher";
 
 export const corporateLinks = [
   ["Home", "/"],
@@ -46,19 +45,12 @@ export function SiteNavbar() {
       </a>
       <div className="sg-utility">
         <div className="sg-container">
-          <span className="sg-utility-tag">
-            Indian Agricultural Commodities Exporter · JNPT · Mundra · Chennai
-          </span>
-          <a className="sg-utility-link" href={`mailto:${EMAIL}`}>
-            {EMAIL}
-          </a>
-          <a className="sg-utility-link" href={`tel:+${PHONE_RAW}`}>
-            {PHONE}
-          </a>
-          <a className="sg-utility-link" href={BROCHURE_URL} download>
+          <span>Indian Agricultural Commodities Exporter</span>
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <a href={`tel:+${PHONE_RAW}`}>{PHONE}</a>
+          <a href={BROCHURE_URL} download>
             Download Catalogue
           </a>
-          <LanguageSwitcher />
         </div>
       </div>
       <div className="sg-nav-inner">
@@ -89,7 +81,7 @@ export function SiteNavbar() {
                   ))}
                   <div className="sg-mega-feature">
                     <strong>Featured commodities</strong>
-                    <a href="/products/indian-basmati-rice">Indian Basmati rice</a>
+                    <a href="/products/grains-pulses/basmati-rice-exporter-india">Indian Basmati rice</a>
                     <a href="/products/fresh-onions-exporter-india">Fresh Nashik onions</a>
                     <a href="/products/pulses-lentils-exporter">Pulses and lentils</a>
                   </div>

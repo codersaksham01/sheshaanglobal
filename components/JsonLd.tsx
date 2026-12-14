@@ -2,7 +2,6 @@ import React from "react";
 import type { ExportCommodity } from "../data/products";
 import {
   buildCorporationSchema,
-  buildProductSchema,
   buildProductBreadcrumbSchema,
   buildProductFaqSchema,
   buildCategoryCollectionSchema,
@@ -10,11 +9,13 @@ import {
   buildRegulatoryAnnouncementSchema,
   buildTradeCorridorSchema,
   buildProductImageObject,
+  buildWebSiteSchema,
+  buildProductSchema,
+  buildWebPageSchema,
 } from "../data/schemas";
 
 export {
   buildCorporationSchema,
-  buildProductSchema,
   buildProductBreadcrumbSchema,
   buildProductFaqSchema,
   buildCategoryCollectionSchema,
@@ -22,6 +23,9 @@ export {
   buildRegulatoryAnnouncementSchema,
   buildTradeCorridorSchema,
   buildProductImageObject,
+  buildWebSiteSchema,
+  buildProductSchema,
+  buildWebPageSchema,
 };
 
 interface JsonLdProps {
@@ -53,7 +57,6 @@ export function ProductJsonLd({ product, faqs }: ProductJsonLdProps) {
     <JsonLd
       data={[
         buildCorporationSchema(),
-        buildProductSchema(product),
         buildProductBreadcrumbSchema(product),
         buildProductFaqSchema(product, faqs),
         buildExportClearanceHowToSchema(product),

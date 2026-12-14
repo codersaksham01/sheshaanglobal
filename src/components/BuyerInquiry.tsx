@@ -2,7 +2,7 @@ import { useId, useRef, useState, type FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
 import { trackTradeEvent } from "@/lib/analytics";
 import { incoterms, quantityUnits, submitInquiry, type InquiryResult } from "@/lib/inquiry";
-import { EMAIL, PRODUCTS, WHATSAPP_URL } from "@/lib/site";
+import { PRODUCTS, WHATSAPP_URL } from "@/lib/site";
 
 export function BuyerInquiry({
   product = "",
@@ -72,7 +72,8 @@ export function BuyerInquiry({
       </label>
       <p className="sg-form-wide text-xs text-slate-600">
         Have product specifications, packaging artwork or an L/C draft? Share it directly once
-        WhatsApp opens, or email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+        WhatsApp opens or email <a href="mailto:info@sheshaanglobal.com">info@sheshaanglobal.com</a>
+        .
       </p>
     </>
   );
@@ -81,20 +82,20 @@ export function BuyerInquiry({
     <section className="sg-procurement" id="inquiry">
       <div className="sg-container sg-section sg-split sg-align-start">
         <div>
-          {homepage && <p className="sg-mock-label">Request a quotation</p>}
+          {homepage && <p className="sg-mock-label">Get Started</p>}
           <h2 className="sg-inquiry-title">
-            {homepage ? "Send the requirement, get a named port and Incoterm." : "Request a Quotation"}
+            {homepage ? "Let’s Discuss Your Import Requirements." : "Request a Quotation"}
           </h2>
           <p className="sg-inquiry-intro">
             {homepage
-              ? "Share the commodity, quantity, packing and destination. We confirm the grade and Incoterm, then prepare a commercial offer."
+              ? "Share your commodity specifications, required quantity and destination. Our export team will review your requirements and prepare a suitable commercial offer."
               : "Share the commodity, required quantity and destination. Include any grade or packing requirements that will affect the quotation."}
           </p>
           {homepage && (
             <ul className="sg-mock-quote-points">
-              <li>FOB / CIF named port and Incoterm in the offer</li>
-              <li>Grade, moisture & packing confirmed against your specification</li>
-              <li>Replies on working days, within 24 hours</li>
+              <li>Buyer-specific quotations</li>
+              <li>Transparent commercial communication</li>
+              <li>Professional export coordination</li>
             </ul>
           )}
           <a className="sg-text-link" href={WHATSAPP_URL}>
@@ -159,9 +160,6 @@ export function BuyerInquiry({
                 {PRODUCTS.map((item) => (
                   <option key={item.slug} value={item.name} />
                 ))}
-                <option value="Grains & Cereals (Wheat, Maize, Millets)" />
-                <option value="Oilseeds (Sesame, Mustard, Flaxseed, Groundnuts)" />
-                <option value="Other Commodities (Jaggery, Sugar, Tea, Coffee)" />
               </datalist>
               <label>
                 Required quantity *

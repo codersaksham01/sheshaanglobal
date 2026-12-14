@@ -14,6 +14,14 @@ function extractLocs(xmlFile) {
   );
 }
 
+function hasIncompleteProduct(value) {
+  if (!value || typeof value !== "object") return false;
+  const types = [value["@type"]].flat();
+  const isProduct = types.some((type) => /^(?:https?:\/\/schema\.org\/)?Product$/.test(type));
+  if (isProduct && !value.offers && !value.review && !value.aggregateRating) return true;
+  return Object.values(value).some(hasIncompleteProduct);
+}
+
 const staticUrls = extractLocs("sitemap-static.xml");
 const categoryUrls = extractLocs("sitemap-categories.xml");
 const productUrls = extractLocs("sitemap-products.xml");
@@ -87,9 +95,10 @@ async function crawlOne(urlPath) {
       ),
     ];
     let invalidJsonLd = 0;
+    let incompleteProductJsonLd = 0;
     for (const block of jsonLdBlocks) {
       try {
-        JSON.parse(block[1]);
+        if (hasIncompleteProduct(JSON.parse(block[1]))) incompleteProductJsonLd++;
       } catch {
         invalidJsonLd++;
       }
@@ -111,6 +120,7 @@ async function crawlOne(urlPath) {
       hasRfqCta,
       jsonLdCount: jsonLdBlocks.length,
       invalidJsonLd,
+      incompleteProductJsonLd,
       imgCount: imgs.length,
       imgsMissingAlt,
     };
@@ -138,7 +148,7 @@ for (const r of results) {
   if (!r.canonical) issues.push({ path: r.path, issue: "Missing canonical" });
   if (r.canonical) {
     const expected = `https://www.sheshaanglobal.com${r.path === "/" ? "/" : r.path}`;
-    if (r.canonical !== expected && r.robots && !r.robots.includes("noindex")) {
+    if (r.canonical !== expected) {
       issues.push({
         path: r.path,
         issue: `Sitemap URL has non-self canonical (${r.canonical})`,
@@ -147,6 +157,10 @@ for (const r of results) {
   }
   if (r.invalidJsonLd > 0)
     issues.push({ path: r.path, issue: `${r.invalidJsonLd} invalid JSON-LD` });
+  if (r.incompleteProductJsonLd > 0)
+    issues.push({ path: r.path, issue: "Product JSON-LD missing offers, reviews or ratings" });
+  if (r.robots?.includes("noindex"))
+    issues.push({ path: r.path, issue: "Sitemap URL has noindex" });
   if (r.imgsMissingAlt > 0)
     issues.push({ path: r.path, issue: `${r.imgsMissingAlt} imgs missing alt` });
 

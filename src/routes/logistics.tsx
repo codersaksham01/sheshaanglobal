@@ -1,190 +1,97 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
-import { buildBreadcrumbJsonLd, buildPageHead } from "@/lib/seo";
+import { Anchor, ArrowRight, FileText, Plane, Ship } from "lucide-react";
+import { BLUE, ORANGE, NAVY } from "@/lib/site";
+import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
 
-const TITLE = "Export Logistics from India | Ports, Reefer & Transit | Sheshaan Global";
+const TITLE = "Export Logistics - Ports, Freight and Documents | Sheshaan Global";
 const DESC =
-  "Gateway ports, container types, transit windows and Incoterms for agricultural exports from India — FOB or CIF from JNPT, Mundra and Chennai, with reefer and dry options.";
-
-const HEAD = buildPageHead({
-  title: TITLE,
-  description: DESC,
-  path: "/logistics",
-});
-
-const BREADCRUMB = buildBreadcrumbJsonLd([
-  { name: "Home", path: "/" },
-  { name: "Logistics", path: "/logistics" },
-]);
+  "Sheshaan Global logistics information for agricultural exports from India: loading ports, ocean/air freight planning, Incoterms and shipment documents.";
 
 export const Route = createFileRoute("/logistics")({
   head: () => ({
-    meta: HEAD.meta,
-    links: HEAD.links,
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify(BREADCRUMB),
-      },
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESC },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESC },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: `${SITE_URL}/logistics` },
+      { property: "og:image", content: DEFAULT_OG_IMAGE },
     ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/logistics` }],
   }),
   component: LogisticsPage,
 });
 
-const portTable: [string, string, string][] = [
-  [
-    "Nhava Sheva (JNPT), Mumbai",
-    "INNSA",
-    "Fresh produce (onions, chillies), rice, spices, coconuts — primary reefer terminal.",
-  ],
-  [
-    "Mundra, Gujarat",
-    "INMUN",
-    "Grains, pulses, rice and dehydrated produce; western-gulf and EU routings.",
-  ],
-  [
-    "Chennai, Tamil Nadu",
-    "INMAD",
-    "Southern-origin rice, nuts and dry produce; Gulf and Southeast-Asia services.",
-  ],
-];
-
-const laneTable: [string, string, string][] = [
-  ["JNPT → Jebel Ali, UAE", "3–4 days", "Daily reefer sailings"],
-  ["JNPT / Mundra → Dammam, Saudi Arabia", "5–6 days", "Scheduled Gulf service"],
-  ["JNPT → Singapore", "7–9 days", "Southeast-Asia service"],
-  ["JNPT → Felixstowe / Rotterdam, EU", "21–24 days", "Weekly EU reefer service"],
-];
-
-const containerTable: [string, string, string][] = [
-  [
-    "Dry 20ft / 40ft",
-    "Grains, pulses, spices, oilseeds",
-    "24–26 MT bagged; bulk-in-container with food-grade liner.",
-  ],
-  [
-    "Reefer 20ft / 40ft HC",
-    "Fresh onions, chillies, coconuts, produce",
-    "28–29 MT onions; +2 to +4°C, 65–70% RH, 25–30 CBM/hr air exchange.",
-  ],
-  [
-    "Air cargo (BOM / DEL / MAA)",
-    "Samples, urgent or high-value perishables",
-    "1,000 kg palletised lots where commercially practical.",
-  ],
-];
-
 function LogisticsPage() {
+  const items = [
+    {
+      Icon: Anchor,
+      title: "Loading ports",
+      body: "Quotations may use Indian loading ports such as Nhava Sheva, Mundra, Chennai or other practical ports based on product and route.",
+    },
+    {
+      Icon: Ship,
+      title: "Ocean freight",
+      body: "FCL and LCL options are reviewed against volume, packaging, lead time and destination port requirements.",
+    },
+    {
+      Icon: Plane,
+      title: "Air freight",
+      body: "Air freight can be considered for samples, urgent shipments and selected perishable products where commercially practical.",
+    },
+    {
+      Icon: FileText,
+      title: "Documents",
+      body: "Shipment documents are coordinated according to buyer, customs broker and destination requirements.",
+    },
+  ];
   return (
-    <main className="sg-home sg-enterprise">
-      <section className="sg-container sg-section">
-        <nav className="sg-breadcrumb" aria-label="Breadcrumb">
-          <Link to="/">Home</Link> / <span aria-current="page">Logistics</span>
-        </nav>
-        <h1>Export Logistics From India</h1>
-        <p className="sg-lead">
-          Consignments move by sea or air through three gateway ports. We quote FOB, CFR or CIF
-          against the destination, and match container type, set-point and documents to each
-          commodity.
-        </p>
-      </section>
-
-      <section className="sg-container sg-section" id="ports">
-        <h2>Gateway Ports</h2>
-        <p>The loading port is set per quotation against the commodity, destination and route.</p>
-        <div className="about-table-scroll" role="region" aria-label="Gateway ports">
-          <table className="about-table">
-            <thead>
-              <tr>
-                <th scope="col">Port</th>
-                <th scope="col">UN/LOCODE</th>
-                <th scope="col">Primary Cargo</th>
-              </tr>
-            </thead>
-            <tbody>
-              {portTable.map(([port, code, cargo]) => (
-                <tr key={port}>
-                  <th scope="row">{port}</th>
-                  <td>{code}</td>
-                  <td>{cargo}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+    <main className="bg-white">
+      <section
+        className="px-6 pb-16 pt-28 text-white"
+        style={{ background: NAVY }}
+      >
+        <div className="mx-auto max-w-7xl">
+          <nav aria-label="Breadcrumb" className="mb-6 text-xs text-white/65">
+            <Link to="/" className="hover:text-white">
+              Home
+            </Link>
+            <span className="px-2">/</span>
+            <span>Logistics</span>
+          </nav>
+          <h1 className="max-w-4xl font-display text-4xl font-bold leading-tight md:text-5xl">
+            Export logistics planning for international buyers
+          </h1>
+          <p className="mt-5 max-w-3xl text-base leading-relaxed text-white/78">{DESC}</p>
         </div>
       </section>
-
-      <section className="sg-container sg-section" id="lanes">
-        <h2>Indicative Ocean Transit Windows</h2>
-        <p>
-          Transit times from Nhava Sheva (JNPT) and Mundra on scheduled GCC and EU services.
-          Vessel availability and port dwell are confirmed for the specific sailing at booking.
-        </p>
-        <div className="about-table-scroll" role="region" aria-label="Transit windows">
-          <table className="about-table">
-            <thead>
-              <tr>
-                <th scope="col">Route</th>
-                <th scope="col">Ocean Transit</th>
-                <th scope="col">Service</th>
-              </tr>
-            </thead>
-            <tbody>
-              {laneTable.map(([lane, transit, freq]) => (
-                <tr key={lane}>
-                  <th scope="row">{lane}</th>
-                  <td>{transit}</td>
-                  <td>{freq}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      <section className="mx-auto max-w-7xl px-6 py-16">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {items.map((item) => (
+            <article
+              key={item.title}
+              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+            >
+              <div
+                className="grid h-11 w-11 place-items-center rounded-xl text-white"
+                style={{ background: BLUE }}
+              >
+                <item.Icon className="h-5 w-5" />
+              </div>
+              <h2 className="mt-5 font-display text-lg font-bold text-slate-900">{item.title}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.body}</p>
+            </article>
+          ))}
         </div>
-      </section>
-
-      <section className="sg-container sg-section" id="containers">
-        <h2>Container Types &amp; Load</h2>
-        <p>Container format is chosen for the packing and the cold-chain requirement.</p>
-        <div className="about-table-scroll" role="region" aria-label="Container types">
-          <table className="about-table">
-            <thead>
-              <tr>
-                <th scope="col">Container</th>
-                <th scope="col">Best For</th>
-                <th scope="col">Indicative Load &amp; Setting</th>
-              </tr>
-            </thead>
-            <tbody>
-              {containerTable.map(([type, best, load]) => (
-                <tr key={type}>
-                  <th scope="row">{type}</th>
-                  <td>{best}</td>
-                  <td>{load}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section className="sg-container sg-section sg-split" id="documents">
-        <div>
-          <h2>Shipment Documents &amp; Incoterms</h2>
-          <p>
-            FOB, CFR and CIF are the standard bases; the loading port and named terms are stated
-            in each quotation. Shipment documents — commercial invoice, packing list, certificate
-            of origin, bill of lading, and any phytosanitary, fumigation or certificate of
-            analysis — are coordinated to the destination.
-          </p>
-        </div>
-        <div className="sg-actions">
-          <Link to="/contact" hash="inquiry" className="sg-button">
-            Request a Freight Basis <ArrowRight size={17} aria-hidden="true" />
-          </Link>
-          <Link to="/trade-compliance" className="sg-button sg-button-outline">
-            Trade Documentation
-          </Link>
-        </div>
+        <Link
+          to="/contact"
+          className="mt-10 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white"
+          style={{ background: ORANGE }}
+        >
+          Request freight basis <ArrowRight className="h-4 w-4" />
+        </Link>
       </section>
     </main>
   );

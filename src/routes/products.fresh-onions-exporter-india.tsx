@@ -35,34 +35,12 @@ import {
   buildWhatsAppUrl,
 } from "@/lib/site";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
-import { company } from "@/lib/company";
 
 const CANONICAL_URL = `${SITE_URL}/products/fresh-onions-exporter-india`;
-const OG_IMAGE = `${SITE_URL}/assets/products/fresh-red-onion-nashik.jpg`;
-const TITLE = "Fresh Onion Exporter in India | Nashik Red Onions | Sheshaan Global";
+const TITLE =
+  "Fresh Onions Exporter in India | Nashik Red Onions Bulk Supplier — Sheshaan Global";
 const DESCRIPTION =
-  "Fresh red onions from Nashik, Lasalgaon & Pune farms. 45-55mm & 55-65mm grades in 25kg mesh bags; 28-29 MT reefer FCL. JNPT & Mundra sailings to Gulf & Europe. IEC & GST registered.";
-
-const FRESH_ONIONS_PRODUCT_JSONLD = {
-  "@context": "https://schema.org",
-  "@type": "Product",
-  name: "Fresh Red Onions (Nashik, India)",
-  image: [OG_IMAGE],
-  description:
-    "Fresh Nashik red onions, 45-55mm and 55-65mm grades in 25kg red leno mesh bags, shipped in 28-29 MT 40ft reefer containers from JNPT and Mundra.",
-  sku: "SG-FRT-ONN",
-  mpn: "07031010",
-  brand: { "@type": "Brand", name: SITE_NAME },
-  countryOfOrigin: { "@type": "Country", name: "India" },
-  offers: {
-    "@type": "Offer",
-    priceCurrency: "INR",
-    price: 0,
-    availability: "https://schema.org/InStock",
-    url: CANONICAL_URL,
-    seller: { "@id": `${SITE_URL}/#corporation` },
-  },
-};
+  "APEDA-certified Indian fresh onions exporter. Direct farm sourcing from Nashik, Lasalgaon & Pune. Grades 45-55mm & 55-65mm in mesh bags. FCL reefer shipping via JNPT to UAE, Gulf & Europe.";
 
 const FAQS = [
   {
@@ -88,7 +66,7 @@ const FAQS = [
   {
     question: "Which quality and statutory export certificates accompany onion consignments?",
     answer:
-      "Every export shipment includes an official Phytosanitary Certificate issued by the Ministry of Agriculture (NPPO India), Certificate of Origin (COO), Commercial Invoice, Packing List, Methyl Bromide (MBr) Fumigation Certificate, and optional pre-shipment inspection reports from SGS, Bureau Veritas, or Geo-Chem.",
+      "Every export shipment includes an official Phytosanitary Certificate issued by the Ministry of Agriculture (NPPO India), Certificate of Origin (COO), Commercial Invoice, Packing List, Methyl Bromide (MBr) Fumigation Certificate, APEDA RCMC registration compliance, and optional pre-shipment quality inspection reports from SGS, Bureau Veritas, or Geo-Chem.",
   },
   {
     question: "What is the difference between Pol (Kharif) and Garwa (Rabi) onions?",
@@ -114,22 +92,17 @@ export const Route = createFileRoute("/products/fresh-onions-exporter-india")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "product" },
       { property: "og:url", content: CANONICAL_URL },
-      { property: "og:image", content: OG_IMAGE },
-      { property: "og:image:alt", content: "Nashik red onions in 25kg red leno mesh bags — Sheshaan Global" },
+      { property: "og:image", content: "https://www.sheshaanglobal.com/assets/products/fresh-onions.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESCRIPTION },
-      { name: "twitter:image", content: OG_IMAGE },
+      { name: "twitter:image", content: "https://www.sheshaanglobal.com/assets/products/fresh-onions.jpg" },
     ],
     links: [{ rel: "canonical", href: CANONICAL_URL }],
     scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify(ORGANIZATION_JSONLD),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify(FRESH_ONIONS_PRODUCT_JSONLD),
       },
       {
         type: "application/ld+json",
@@ -184,10 +157,10 @@ function FreshOnionsProductPage() {
         <div className="mx-auto max-w-7xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-orange-400/30 bg-orange-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#806023]">
             <ShieldCheck className="h-4 w-4" />
-            IEC & GST Registered — NPPO Phytosanitary per Shipment
+            APEDA RCMC & NPPO Phytosanitary Certified
           </div>
           <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl max-w-4xl leading-tight">
-            Fresh Onion Exporter in India: Nashik Red & Garwa Onions (HS 07031010)
+            APEDA-Certified Fresh Onion Exporter in India: Premium Nashik Red & Garwa Onions
           </h1>
           <Link to="/contact" search={{ product: "Fresh Nashik red onions" }} hash="inquiry" className="sg-button sg-button-on-dark mt-5">
             Request a Quote <ArrowRight size={17} />
@@ -195,10 +168,7 @@ function FreshOnionsProductPage() {
 
           {/* GEO Declarative Definition Paragraph */}
           <p className="mt-6 text-lg sm:text-xl text-slate-200 max-w-3xl leading-relaxed">
-            <strong>Sheshaan Global exports Nashik red onions</strong> sourced directly from
-            Maharashtra farm clusters, supplying wholesale importers and food-processing
-            distributors in the Gulf, Europe and Southeast Asia. Registration: DGFT IEC &amp; GST;
-            every consignment ships with an NPPO phytosanitary certificate.
+            <strong>Sheshaan Global is an APEDA-certified Indian exporter of Nashik red onions</strong>, supplying wholesale importers, supermarket chains, and food processing distributors across the UAE, Saudi Arabia, Europe, the United Kingdom, and Southeast Asia directly from Maharashtra farm clusters.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-4">
@@ -209,7 +179,7 @@ function FreshOnionsProductPage() {
               className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#25D366]/20 transition hover:bg-[#1fae53]"
             >
               <Phone className="h-4 w-4" />
-              Request Instant Quote via WhatsApp ({company.whatsapp})
+              Request Instant Quote via WhatsApp (+91 95276 00745)
             </a>
             <a
               href="#procurement-specifications"
@@ -218,18 +188,6 @@ function FreshOnionsProductPage() {
               View Technical Procurement Data Table
               <ArrowRight className="h-4 w-4" />
             </a>
-          </div>
-
-          <div className="mt-10 rounded-2xl border border-white/15 bg-white/10 p-3">
-            <img
-              src={OG_IMAGE.replace(SITE_URL, "")}
-              alt="Nashik red onions in 25kg red leno mesh bags — Sheshaan Global"
-              width={900}
-              height={600}
-              loading="eager"
-              decoding="async"
-              className="aspect-[3/2] w-full max-w-2xl object-cover"
-            />
           </div>
 
           <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4 border-t border-white/10 pt-6 text-xs text-slate-300">
@@ -269,20 +227,6 @@ function FreshOnionsProductPage() {
           </div>
 
           {/* Semantic HTML Table */}
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-            <p className="text-sm text-slate-600">
-              Need the full empirical spec sheet — moisture, purity, crop calendar, 20/40ft load
-              matrix and container calculator?
-            </p>
-            <Link
-              to="/products/$category/$slug"
-              params={{ category: "fresh-vegetables", slug: "fresh-onion-exporter-india" }}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-800 hover:border-[#173B28] hover:text-[#173B28]"
-            >
-              Open Full Onion Spec Sheet <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
-
           <div className="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
             <div className="bg-slate-100 px-6 py-4 border-b border-slate-200 flex items-center justify-between">
               <h3 className="font-bold text-slate-800 text-sm uppercase tracking-wider">
@@ -361,9 +305,9 @@ function FreshOnionsProductPage() {
                     </td>
                   </tr>
                   <tr>
-                    <th scope="row" className="px-6 py-4 font-semibold text-slate-900 bg-slate-50/50">Registration &amp; Documents per Shipment</th>
+                    <th scope="row" className="px-6 py-4 font-semibold text-slate-900 bg-slate-50/50">Statutory Certifications</th>
                     <td className="px-6 py-4">
-                      DGFT IEC &amp; GST registered, Phytosanitary Certificate (NPPO), Methyl Bromide Fumigation (MBr), Certificate of Origin (COO), L/C-at-sight / TT payment terms
+                      <a href="https://apeda.gov.in" target="_blank" rel="noopener noreferrer" className="text-blue-700 underline font-medium">APEDA RCMC</a>, DGFT IEC, Phytosanitary Certificate (NPPO), Methyl Bromide Fumigation (MBr), Certificate of Origin (COO)
                     </td>
                   </tr>
                 </tbody>
@@ -393,10 +337,7 @@ function FreshOnionsProductPage() {
               Indian Onion Crop Cycles: Pol (Kharif) vs. Garwa (Rabi)
             </h2>
             <p className="mt-3 text-slate-600 leading-relaxed">
-              Sheshaan Global procures directly from farm clusters around Lasalgaon and Pimpalgaon,
-              Maharashtra's main onion trading hubs. Understanding the two seasonal crops — Pol
-              (Kharif) and Garwa (Rabi) — is essential for planning container procurement, preventing
-              en-route rot, and timing purchases to seasonal price cycles.
+              Sheshaan Global procures directly from audited farm clusters in Lasalgaon and Pimpalgaon — Asia's largest onion trading hub. Understanding Maharashtra's seasonal crop variations is essential for international buyers to plan container procurement, prevent en-route rotting, and negotiate seasonal price cycles.
             </p>
           </div>
 
@@ -470,9 +411,7 @@ function FreshOnionsProductPage() {
               5-Stage Packhouse Grading, Pre-Cooling &amp; Loading Workflow
             </h2>
             <p className="mt-3 text-slate-600 leading-relaxed">
-              Every export consignment runs this 5-stage packhouse workflow before port handover:
-              sorting, sizing, fungal screening, bagging and reefer stowage, so lots arrive clean
-              at destination.
+              Every export consignment undergoes an institutional packhouse procedure before port handover to ensure zero rejection at destination customs.
             </p>
           </div>
 
@@ -534,7 +473,7 @@ function FreshOnionsProductPage() {
                 transit: "3–4 Days",
                 freq: "Daily Sailings",
                 specs: "45–55mm & 55mm+ in 25kg Leno Bags. Dubai Municipality compliant.",
-                link: "/markets/export-to-uae",
+                link: "/export-to/uae",
               },
               {
                 lane: "India → Saudi Arabia (Dammam)",
@@ -690,7 +629,7 @@ function FreshOnionsProductPage() {
         <section className="space-y-6">
           <div className="max-w-3xl">
             <div className="text-xs font-bold uppercase tracking-widest text-[#806023]">
-              Onion Export FAQ
+              Institutional FAQ
             </div>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
               Frequently Asked Questions: Indian Onion Export Procedures

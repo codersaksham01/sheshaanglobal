@@ -13,13 +13,14 @@ import { useEffect, useState, type ReactNode } from "react";
 
 import { SiteFooter } from "../components/SiteFooter";
 import { FloatingWhatsApp } from "../components/FloatingWhatsApp";
+import { LoadingScreen } from "../components/LoadingScreen";
 import { ScrollProgress } from "../components/ScrollProgress";
 import { MotionController } from "../components/MotionController";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteNavbar } from "../components/SiteNavbar";
 import { Toaster } from "../components/ui/sonner";
-import { DEFAULT_KEYWORDS, SITE_NAME } from "../lib/seo";
+import { DEFAULT_KEYWORDS, DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "../lib/seo";
 import { ORGANIZATION_JSONLD } from "../lib/site";
 
 function NotFoundComponent() {
@@ -94,24 +95,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
       { property: "og:site_name", content: SITE_NAME },
       { property: "og:type", content: "website" },
-      { name: "theme-color", content: "#0C241B" },
+      { property: "og:url", content: SITE_URL + "/" },
+      { property: "og:image", content: DEFAULT_OG_IMAGE },
+      { property: "og:image:alt", content: "Sheshaan Global agricultural export company logo" },
+      { property: "og:locale", content: "en_US" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: DEFAULT_OG_IMAGE },
+      { name: "theme-color", content: "#173B28" },
       { name: "format-detection", content: "telephone=yes" },
+      { name: "msvalidate.01", content: "220260664B862A3A28DB3917C5DCE05C" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
-        rel: "preload",
-        as: "font",
-        type: "font/woff2",
-        href: "/fonts/inter-400.woff2",
-        crossOrigin: "anonymous",
-      },
-      {
-        rel: "preload",
-        as: "font",
-        type: "font/woff2",
-        href: "/fonts/libre-baskerville-700.woff2",
-        crossOrigin: "anonymous",
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap",
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
       { rel: "icon", href: "/favicon-192.png", type: "image/png", sizes: "192x192" },
@@ -135,7 +135,6 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
-        {/* Bing site-verification (kept inline so the head() array stays lean) */}
         <meta name="msvalidate.01" content="220260664B862A3A28DB3917C5DCE05C" />
         {/* Anti-Duplicate Staging Defense: Strictly block lovable.app staging domain from search engine indexing */}
         <script
@@ -197,6 +196,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <LoadingScreen />
       <ScrollProgress />
       <MotionController />
       <SiteNavbar />
@@ -205,9 +205,9 @@ function RootComponent() {
       <div className="sg-route" id="main-content" tabIndex={-1}>
         <motion.div
           key={pathname}
-          initial={hasMounted && !reducedMotion ? { opacity: 0 } : false}
-          animate={hasMounted && !reducedMotion ? { opacity: 1 } : undefined}
-          transition={{ duration: 0.18, ease: "easeOut" }}
+          initial={!hasMounted || reducedMotion ? false : { opacity: 0, y: 10 }}
+          animate={hasMounted && !reducedMotion ? { opacity: 1, y: 0 } : undefined}
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
         >
           <Outlet />
         </motion.div>

@@ -19,8 +19,7 @@ export function MotionController() {
     document.documentElement.classList.add("sg-motion-ready");
 
     let observer: IntersectionObserver | null = null;
-    // Defer DOM attribute annotation slightly so React hydration completes cleanly with zero mismatches.
-    const timer = setTimeout(() => {
+    const raf = requestAnimationFrame(() => {
       const targets = Array.from(document.querySelectorAll<HTMLElement>(REVEAL_SELECTOR));
       if (targets.length === 0) return;
 
@@ -42,11 +41,14 @@ export function MotionController() {
             }
           }
         },
-        { threshold: 0.15 },
+        {
+          threshold: 0.06,
+          rootMargin: "0px 0px -32px 0px",
+        },
       );
 
       for (const el of targets) {
-        el.setAttribute("data-sg-reveal", "item");
+        el.classList.add("sg-reveal-item");
         const rect = el.getBoundingClientRect();
         if (rect.top <= viewportThreshold) {
           el.setAttribute("data-revealed", "true");
@@ -54,10 +56,10 @@ export function MotionController() {
           observer.observe(el);
         }
       }
-    }, 120);
+    });
 
     return () => {
-      clearTimeout(timer);
+      cancelAnimationFrame(raf);
       observer?.disconnect();
     };
   }, [pathname]);

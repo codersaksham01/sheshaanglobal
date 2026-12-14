@@ -49,7 +49,7 @@ export function CatalogueToolbar({
             {heading} <em>Specifications &amp; Supply</em>
           </h2>
           <p className="cat-count" role="status">
-            Showing {filteredCount} of {totalCount} verified commodities
+            Showing {filteredCount} of {totalCount} catalogued lines
           </p>
         </div>
         <div className="cat-toolbar-actions">

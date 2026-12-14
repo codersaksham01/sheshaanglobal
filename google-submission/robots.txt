@@ -1,0 +1,39 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+
+# Explicit Allow for Search Discovery Agents (AI Search Retrieval Bots)
+# Training crawlers are blocked below per official provider documentation.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+# ─── Training Crawlers — explicitly disallowed ──────────────────────────────────
+# GPTBot = OpenAI model-training crawler (not a search discovery agent)
+User-agent: GPTBot
+Disallow: /
+
+# Google-Extended = Google's AI training extension (block training, allow search via Googlebot above)
+User-agent: Google-Extended
+Disallow: /
+
+# Applebot-Extended = Apple AI training crawler
+User-agent: Applebot-Extended
+Disallow: /
+
+# Bingbot search is allowed in the wildcard rule above; Bing's training bot
+# (bingbot) is handled by the wildcard — training-specific agents are disallowed here.
+
+# Standard search engine crawlers are covered by the wildcard User-agent: * rule above.
+# Bingbot explicitly allowed for clarity (search discovery only).
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://www.sheshaanglobal.com/sitemap.xml
+Sitemap: https://www.sheshaanglobal.com/sitemap-index.xml

@@ -284,7 +284,7 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Which countries does Sheshaan Global export to?",
-    a: "We export to 25+ countries across the Middle East, Europe, Asia-Pacific, Africa and the Americas — including UAE, Saudi Arabia, UK, USA, Singapore, Malaysia, Bangladesh, South Africa and Australia.",
+    a: "We work with international buyers across the Middle East, Europe, Asia, Africa and the Americas. Share your destination so we can confirm route, documentation and shipping options for your order.",
   },
   {
     q: "What certifications do you hold?",
@@ -315,7 +315,7 @@ export const ORGANIZATION_JSONLD = {
       url: "https://www.sheshaanglobal.com/",
       logo: "https://www.sheshaanglobal.com/assets/logo.png",
       description:
-        "APEDA and IEC certified Indian agricultural export enterprise supplying fresh produce, Nashik red onions, Basmati rice, spices, pulses, and agro commodities to 25+ countries worldwide.",
+        "India-based merchant exporter supplying Basmati rice, pulses, spices, fresh produce, nuts and oilseeds to international buyers.",
       foundingDate: "2022",
       founder: {
         "@type": "Person",
@@ -368,49 +368,6 @@ export const ORGANIZATION_JSONLD = {
         "https://freshdi.com/supplier/Sheshaan-Global",
         "https://www.tradekey.com/company/Sheshaan-Global-14840241.html",
       ],
-    },
-  ],
-};
-
-export const FRESH_ONIONS_PRODUCT_JSONLD = {
-  "@context": "https://schema.org/",
-  "@type": "Product",
-  "@id": "https://www.sheshaanglobal.com/products/fresh-onions-exporter-india/#product",
-  name: "Indian Fresh Red Onions (Nashik Origin)",
-  image: ["https://www.sheshaanglobal.com/assets/products/fresh-red-onion-nashik.jpg"],
-  description:
-    "Bulk export quality fresh Nashik red onions. Graded 45mm to 65mm in 25kg red mesh bags. Shipped in 40ft reefer containers under cold-chain management from JNPT port to international destinations.",
-  sku: "SG-IND-ONION-07031010",
-  mpn: "07031010",
-  category: "Agricultural Produce > Vegetables > Onions",
-  brand: {
-    "@type": "Brand",
-    name: "Sheshaan Global",
-  },
-  countryOfOrigin: {
-    "@type": "Country",
-    name: "India",
-  },
-  additionalProperty: [
-    {
-      "@type": "PropertyValue",
-      name: "HS Code",
-      value: "07031010",
-    },
-    {
-      "@type": "PropertyValue",
-      name: "Origin",
-      value: "Nashik / Maharashtra, India",
-    },
-    {
-      "@type": "PropertyValue",
-      name: "Calibration Sizes",
-      value: "45-55 mm, 55-65 mm, 60 mm+",
-    },
-    {
-      "@type": "PropertyValue",
-      name: "Standard Packing",
-      value: "5kg, 10kg, 20kg, 25kg Leno Mesh Bags",
     },
   ],
 };
@@ -2571,7 +2528,7 @@ export const CATALOG: Product[] = CATALOG_SEEDS.map((c) => {
     tagline: c.tagline,
     img,
     gallery,
-    description: `Export-grade ${c.name.toLowerCase()} (HS Code ${c.hs}) supplied by Sheshaan Global from India. Sourced from established growing belts, graded and quality-checked before dispatch, with complete export documentation and buyer-specified packing for shipments to 25+ countries across the Middle East, Europe, UK, USA and Asia.`,
+    description: `Export-grade ${c.name.toLowerCase()} (HS Code ${c.hs}) supplied by Sheshaan Global from India. Sourced from established growing belts, graded and quality-checked before dispatch, with shipment-specific documentation and packing agreed with the buyer.`,
     varieties: c.varieties,
     packing: GROUP_PACKING[c.g],
     standards: GROUP_STANDARDS[c.g],
@@ -2888,7 +2845,7 @@ export const REGIONS: Region[] = [
       "fresh-fruits",
     ],
     incoterms: ["FOB Nhava Sheva", "CIF Jebel Ali", "CFR Khalifa Port", "DDP Dubai"],
-    transitDays: "5–8 days from Nhava Sheva",
+    transitDays: "Indicative only, confirm the carrier schedule",
     keywords: [
       "onion exporter to UAE",
       "green chillies supplier Dubai",
@@ -2897,20 +2854,20 @@ export const REGIONS: Region[] = [
       "APEDA exporter Dubai",
     ],
     intro:
-      "Trusted Indian exporter to the UAE — fresh onions, green chillies, premium rice and coconut delivered to Jebel Ali, Khalifa Port and Sharjah with weekly consolidated & FCL sailings.",
-    hero: "The UAE is one of our largest export markets. Sheshaan Global ships weekly FCL and LCL consignments of Nashik red onions, G4 green chillies, 1121 Basmati rice and CDB-registered brown husked coconut to Dubai, Abu Dhabi and Sharjah — with full APEDA, FSSAI, Phytosanitary and Fumigation documentation issued for every shipment.",
+      "Source Indian onions, green chillies, Basmati rice and coconut for the UAE. Compare Jebel Ali, Khalifa Port and Sharjah and request a shipment quote.",
+    hero: "Sheshaan Global sources Nashik red onions, G4 green chillies, 1121 Basmati rice and coconut for UAE importers. We confirm packing, routing and the applicable shipment documents with the buyer before booking.",
     advantages: [
       {
-        title: "Weekly Jebel Ali sailings",
-        body: "Consolidated LCL every week and dedicated FCL twin-40' pairs — 5–8 day transit from Nhava Sheva.",
+        title: "Jebel Ali routing",
+        body: "FCL and consolidated freight options depend on the commodity, booking date and carrier schedule.",
       },
       {
-        title: "Halal-compliant supply chain",
-        body: "Product handling, packaging and storage aligned with UAE MOCCAE and ESMA import requirements.",
+        title: "Import documentation",
+        body: "Confirm applicable food import, labeling and inspection requirements with the UAE importer for the specific commodity.",
       },
       {
         title: "Cold-chain to Gulf",
-        body: "Reefer container 2–4°C for green chillies, fruits and vegetables; ambient for onions and coconut.",
+        body: "Agree the temperature, ventilation and handling plan for each lot before loading.",
       },
       {
         title: "Arabic-labelled retail",
@@ -2919,12 +2876,12 @@ export const REGIONS: Region[] = [
     ],
     faqs: [
       {
-        q: "Do you ship onions from India to Dubai every week?",
-        a: "Yes — we operate weekly Nashik red onion sailings to Jebel Ali via Nhava Sheva. Typical transit is 5–8 days. Both FCL and LCL are supported.",
+        q: "How do I confirm the sailing schedule for onions to Dubai?",
+        a: "Send your required delivery window and volume. We can check current sailings from India to Jebel Ali and confirm options with the freight provider.",
       },
       {
         q: "Which port is best for green chillies to the UAE?",
-        a: "Jebel Ali is the fastest and most cost-efficient for reefer green chillies. Khalifa Port and Sharjah are also serviced for Abu Dhabi and Northern Emirates buyers.",
+        a: "Jebel Ali is an option for Dubai. Compare Khalifa Port for Abu Dhabi and Sharjah for the Northern Emirates using current reefer availability and delivery requirements.",
       },
       {
         q: "What documents do you provide for UAE customs clearance?",

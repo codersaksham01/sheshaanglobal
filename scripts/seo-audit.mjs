@@ -70,8 +70,7 @@ for (const file of routeFiles) {
   for (const jsonld of source.matchAll(/JSON\.stringify\((\{[\s\S]*?\})\)/g)) {
     if (
       !jsonld[1].includes('"@context"') &&
-      !jsonld[1].includes("'@context'") &&
-      !jsonld[1].includes("...buildProductSchema(")
+      !jsonld[1].includes("'@context'")
     ) {
       issues.push(`${rel}: JSON-LD block may be missing @context`);
     }
