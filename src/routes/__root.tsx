@@ -9,7 +9,7 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { SiteFooter } from "../components/SiteFooter";
 import { FloatingWhatsApp } from "../components/FloatingWhatsApp";
@@ -123,6 +123,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         type: "application/ld+json",
         children: JSON.stringify(ORGANIZATION_JSONLD),
       },
+      // Google tag (GA4) — site-wide analytics. G-XXXX IDs are GA4 measurement
+      // IDs and must load via gtag/js (gtm.js is only for GTM containers).
+      {
+        async: true,
+        src: "https://www.googletagmanager.com/gtag/js?id=G-FH3WGWNQYF",
+      },
+      {
+        children: `
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-FH3WGWNQYF', { page_path: window.location.pathname + window.location.search });
+        `,
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -193,6 +207,26 @@ function RootComponent() {
       }
     }
   }, []);
+
+  // SPA navigation → send a GA4 pageview on every client-side route change.
+  // Without this, gtag('config') only fires on the initial document load and
+  // Google Analytics misses ~all in-app navigation (the bulk of visits here).
+  const lastPathnameRef = useRef(typeof window !== "undefined" ? window.location.pathname : "");
+  useEffect(() => {
+    const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+    const full = `${pathname}${window.location.search}`;
+    if (lastPathnameRef.current !== pathname) {
+      lastPathnameRef.current = pathname;
+      // Skip the staging noindex hosts so we don't pollute GA4 with lovable.app traffic
+      const host = window.location.hostname;
+      if (!host.includes("lovable.app") && !host.includes("lovableproject.com")) {
+        w.gtag?.("event", "page_view", {
+          page_path: full,
+          page_title: document.title,
+        });
+      }
+    }
+  }, [pathname]);
 
   return (
     <QueryClientProvider client={queryClient}>

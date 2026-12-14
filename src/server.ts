@@ -103,10 +103,7 @@ export default {
       const normalized = await normalizeCatastrophicSsrResponse(response);
 
       // Apply production security headers
-      const isLovableHost =
-        url.hostname.includes("lovable.app") ||
-        url.hostname.includes("lovableproject.com");
-
+      // (isLovableHost was declared above in the same scope — reuse it.)
       const securityHeaders = new Headers(normalized.headers);
       securityHeaders.set("X-Content-Type-Options", "nosniff");
       securityHeaders.set("Referrer-Policy", "strict-origin-when-cross-origin");
