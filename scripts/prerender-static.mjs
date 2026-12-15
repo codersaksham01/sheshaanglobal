@@ -148,7 +148,7 @@ function htmlLayout({ title, description, canonicalUrl, keywords, schemas = [], 
   <meta name="twitter:title" content="${title}" />
   <meta name="twitter:description" content="${description}" />
   <meta name="twitter:image" content="https://www.sheshaanglobal.com/assets/logo.png" />
-  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+  <link rel="icon" href="/official-emblem.png" type="image/png" />
   <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />

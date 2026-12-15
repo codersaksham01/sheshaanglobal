@@ -79,8 +79,7 @@ export default {
       }
 
       const isLovableHost =
-        url.hostname.includes("lovable.app") ||
-        url.hostname.includes("lovableproject.com");
+        url.hostname.includes("lovable.app") || url.hostname.includes("lovableproject.com");
 
       // 301 Redirect lovable.app public traffic directly to production domain (except editor preview)
       if (
@@ -103,12 +102,14 @@ export default {
       const normalized = await normalizeCatastrophicSsrResponse(response);
 
       // Apply production security headers
-      // (isLovableHost was declared above in the same scope — reuse it.)
       const securityHeaders = new Headers(normalized.headers);
       securityHeaders.set("X-Content-Type-Options", "nosniff");
       securityHeaders.set("Referrer-Policy", "strict-origin-when-cross-origin");
       securityHeaders.set("X-Frame-Options", "DENY");
-      securityHeaders.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(self), payment=()");
+      securityHeaders.set(
+        "Permissions-Policy",
+        "camera=(), microphone=(), geolocation=(self), payment=()",
+      );
 
       if (!isLovableHost) {
         securityHeaders.set(

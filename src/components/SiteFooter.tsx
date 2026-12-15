@@ -1,5 +1,5 @@
 import { LanguageSwitcher } from "./LanguageSwitcher";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/official-logo.png";
 import { BROCHURE_URL, EMAIL, PHONE, PHONE_RAW, SOCIAL_AND_TRADE_PROFILES } from "@/lib/site";
 import { portfolio, portfolioLink } from "@/lib/portfolio";
 import { corporateLinks } from "./SiteNavbar";
@@ -12,8 +12,12 @@ export function SiteFooter() {
       <div className="sg-container sg-footer-grid">
         <div>
           <a className="sg-footer-brand" href="/">
-            <img src={logo} alt="" width="74" height="60" />
-            <strong>Sheshaan Global</strong>
+            <img
+              src={logo}
+              alt="Sheshaan Global — Agricultural Exports Worldwide"
+              width="250"
+              height="84"
+            />
           </a>
           <p>
             Indian merchant exporter of agricultural commodities for importers, distributors and

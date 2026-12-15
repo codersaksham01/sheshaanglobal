@@ -38,7 +38,7 @@ import {
   ChevronRight,
   HelpCircle,
 } from "lucide-react";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/official-logo.png";
 import {
   BLUE,
   ORANGE,

@@ -37,7 +37,7 @@ import {
 import founderPortrait from "@/assets/team-sana-zeba-bakshi.jpg";
 import operationsPortrait from "@/assets/team-juned-barade.jpg";
 import commercialPortrait from "@/assets/team-saksham-singh.jpg";
-import aboutHeroLogo from "@/assets/about-hero-logo.jpg";
+import aboutHeroLogo from "@/assets/official-logo.png";
 import { company } from "@/lib/company";
 import { MASTER_COMMODITIES } from "@/lib/master-catalog-data";
 import { matchPortfolio, portfolio, portfolioLink } from "@/lib/portfolio";

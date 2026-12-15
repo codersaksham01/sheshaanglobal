@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowRight, ChevronDown, Menu } from "lucide-react";
 import { BROCHURE_URL, EMAIL, PHONE, PHONE_RAW } from "@/lib/site";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/official-logo.png";
 import { portfolio, portfolioLink } from "@/lib/portfolio";
 
 export const corporateLinks = [
@@ -55,10 +55,12 @@ export function SiteNavbar() {
       </div>
       <div className="sg-nav-inner">
         <Link to="/" className="sg-brand" aria-label="Sheshaan Global home">
-          <img src={logo} alt="" width="68" height="62" />
-          <span className="sg-brand-name">
-            Sheshaan <span>Global</span>
-          </span>
+          <img
+            src={logo}
+            alt="Sheshaan Global — Agricultural Exports Worldwide"
+            width="230"
+            height="78"
+          />
         </Link>
         <nav className="sg-nav" aria-label="Main navigation">
           {navbarLinks.map(([label, href]) =>

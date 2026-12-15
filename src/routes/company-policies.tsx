@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { ArrowLeft, Building2, FlaskConical, Lock, PackageSearch } from "lucide-react";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/official-logo.png";
 import { BLUE, ORANGE, NAVY, EMAIL, PHONE } from "@/lib/site";
 import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
 

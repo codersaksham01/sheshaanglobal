@@ -1889,6 +1889,36 @@ html {
     height: 120px;
   }
 }
+
+/* Official Sheshaan Global artwork: use the supplied wordmark in brand slots
+   and keep the supplied emblem readable in compact/loading contexts. */
+.sg-header .sg-brand {
+  gap: 0;
+  min-width: 0;
+}
+.sg-header .sg-brand img {
+  width: clamp(180px, 15vw, 230px);
+  height: auto;
+  max-height: 58px;
+  object-fit: contain;
+  object-position: left center;
+}
+.sg-footer .sg-footer-brand {
+  display: inline-flex;
+  padding: 6px 10px;
+  background: #fff;
+}
+.sg-footer .sg-footer-brand img {
+  width: min(250px, 100%);
+  height: auto;
+  object-fit: contain;
+}
+@media (max-width: 690px) {
+  .sg-header .sg-brand img {
+    width: min(190px, 54vw);
+    max-height: 48px;
+  }
+}
 .sg-footer-grid {
   grid-template-columns: 1.4fr 1fr 1.05fr 1.05fr 1.1fr;
   gap: clamp(14px, 2vw, 36px);
