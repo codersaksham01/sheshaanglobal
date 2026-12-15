@@ -1,4 +1,5 @@
 import type { ExportCommodity, ProductCategory } from "./products.ts";
+import { MASTER_COMMODITIES } from "../src/lib/master-catalog-data.ts";
 
 const BASE_URL = "https://www.sheshaanglobal.com";
 
@@ -267,7 +268,7 @@ export function buildRegulatoryAnnouncementSchema(product?: ExportCommodity) {
     : "2026 Indian Agricultural Export Policy, Harvest Seasonality & Port Dispatch Advisory";
   const text = product
     ? `${product.name} (ITC-HS Code ${product.hsCode}) from ${product.originCluster} is actively open for 20ft/40ft FCL export bookings via ${product.logistics.gatewayPorts.join(", ")}. ${product.harvestCalendar.priceVolatilityNote} Cleared via licensed CHA and mainline third-party ocean carriers.`
-    : "All 49 Sheshaan Global agricultural export lines are active for FOB, CFR, and CIF international container bookings via Nhava Sheva (JNPT) and Mundra with full APEDA, FSSAI, CDB, and licensed CHA customs clearance.";
+    : "Every Sheshaan Global agricultural export line in the catalogue is active for FOB, CFR, and CIF international container bookings via Nhava Sheva (JNPT) and Mundra with full APEDA, FSSAI, CDB, and licensed CHA customs clearance.";
   return {
     "@context": "https://schema.org",
     "@type": "SpecialAnnouncement",
@@ -395,8 +396,7 @@ export function buildWebSiteSchema() {
     "@id": `${BASE_URL}/#website`,
     name: "Sheshaan Global",
     url: BASE_URL,
-    description:
-      "APEDA, FSSAI & CDB certified agricultural commodity exporter in India supplying 49 export lines including Basmati rice, spices, pulses, fresh produce, nuts and oilseeds.",
+    description: `APEDA, FSSAI & CDB certified agricultural commodity exporter in India supplying ${MASTER_COMMODITIES.length} catalogued commodities including Basmati rice, spices, pulses, fresh produce, nuts and oilseeds.`,
     publisher: { "@id": `${BASE_URL}/#corporation` },
     potentialAction: {
       "@type": "SearchAction",

@@ -33,7 +33,12 @@ import { CompanyDocuments } from "@/components/CompanyDocuments";
 import { company } from "@/lib/company";
 import { PRODUCTS, buildFaqPageSchema, CERTIFICATES } from "@/lib/site";
 import { getProductBySlugOrLegacy } from "@/lib/empirical-products";
-import { sourcingRegions, valuePillars } from "@/lib/about-content";
+import {
+  sourcingRegions,
+  valuePillars,
+  commercialTerms,
+  shipmentDocuments,
+} from "@/lib/about-content";
 import {
   buildWebSiteSchema,
   buildCorporationSchema,
@@ -600,7 +605,7 @@ export const Route = createFileRoute("/")({
       },
       {
         type: "application/ld+json",
-        children: JSON.stringify(buildWebPageSchema(title, description, "/", "AboutPage")),
+        children: JSON.stringify(buildWebPageSchema(title, description, "/")),
       },
       {
         type: "application/ld+json",
@@ -1126,6 +1131,47 @@ function HomePage() {
         <h2>A Simple &amp; Transparent Export Process</h2>
         <p>From your first requirement to shipment coordination.</p>
         <ExportProcess detailed />
+      </section>
+
+      <section className="sg-mock-band" id="commercial">
+        <div className="sg-container sg-section sg-mock-editorial">
+          <div>
+            <SectionLabel>Commercial Framework</SectionLabel>
+            <h2>
+              Terms That Back <span>Every Order</span>
+            </h2>
+            <p>
+              The commercial ground rules we work under, stated up front so buyers know exactly what
+              to expect from quotation to post-shipment.
+            </p>
+            <ul className="sg-terms-list" data-stagger>
+              {commercialTerms.map(([term, detail]) => (
+                <li key={term}>
+                  <CircleCheck size={17} aria-hidden="true" />
+                  <div>
+                    <strong>{term}</strong>
+                    <span>{detail}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="sg-docs-title">Documents We prepare</h3>
+            <p>
+              The commercial and export documentation we can prepare for an order, confirmed in
+              writing before procurement.
+            </p>
+            <ul className="sg-docs-list" data-stagger>
+              {shipmentDocuments.map(([doc, note]) => (
+                <li key={doc}>
+                  <FileText size={15} aria-hidden="true" />
+                  <span>{doc}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </section>
 
       <section className="sg-container sg-section" id="resources">
