@@ -2,6 +2,9 @@
 @source "../src";
 @import "tw-animate-css";
 @import "./corporate.css";
+/* Cinematic premium layer — reconciles the three CSS generations into one
+   editorial trading-house system and adds homepage motion. Last-wins. */
+@import "./sg-premium.css";
 
 @theme {
   --font-display: "Libre Baskerville", Georgia, serif;

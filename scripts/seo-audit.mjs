@@ -79,7 +79,25 @@ for (const file of routeFiles) {
 
 const robots = readFileSync(join(root, "public", "robots.txt"), "utf8");
 if (!robots.includes("Sitemap:")) issues.push("public/robots.txt: missing Sitemap directive");
-if (/Disallow:\s*\/\s*$/m.test(robots)) issues.push("public/robots.txt: blocks the full site");
+// Only flag when the wildcard (User-agent: *) section disallows the whole site.
+// Targeted blocks (e.g. AI-training bots like GPTBot/Google-Extended/Applebot-Extended)
+// are intentional and must not trip this check.
+{
+  let inWildcard = false;
+  let wildcardDisallowsAll = false;
+  for (const rawLine of robots.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith("#")) continue;
+    if (/^user-agent:\s*\*\s*$/i.test(line)) {
+      inWildcard = true;
+    } else if (/^user-agent:/i.test(line)) {
+      inWildcard = false;
+    } else if (inWildcard && /^disallow:\s*\/\s*$/i.test(line)) {
+      wildcardDisallowsAll = true;
+    }
+  }
+  if (wildcardDisallowsAll) issues.push("public/robots.txt: blocks the full site");
+}
 
 const sitemapTs = readFileSync(join(root, "src", "routes", "sitemap[.]xml.ts"), "utf8");
 if (sitemapTs.includes('"/company-policies"')) {

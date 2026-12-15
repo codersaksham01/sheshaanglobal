@@ -3,20 +3,26 @@ import {
   ArrowRight,
   BadgeCheck,
   ChevronRight,
+  ChevronLeft,
   CircleCheck,
   ClipboardCheck,
+  Compass,
   FileText,
   Globe2,
   Headphones,
+  Landmark,
+  MapPin,
   Package,
   Search,
   ShieldCheck,
   Sprout,
   Truck,
   Users,
+  Phone,
 } from "lucide-react";
+import { useMemo, useState } from "react";
+import { EXPORT_CORRIDOR_LANES, getTradeCorridorBySlug } from "../../data/corridors";
 import { MASTER_COMMODITIES } from "@/lib/master-catalog-data";
-
 import { portfolio, portfolioLink } from "@/lib/portfolio";
 import { sheshaanImage } from "@/lib/sheshaan-images";
 import { SITE_URL } from "@/lib/seo";
@@ -24,7 +30,16 @@ import { ExportProcess } from "@/components/ExportProcess";
 import { MarketRegions } from "@/components/MarketRegions";
 import { BuyerInquiry } from "@/components/BuyerInquiry";
 import { CompanyDocuments } from "@/components/CompanyDocuments";
-import { buildWebSiteSchema, buildCorporationSchema } from "@/lib/schemas";
+import { company } from "@/lib/company";
+import { PRODUCTS, buildFaqPageSchema, CERTIFICATES } from "@/lib/site";
+import { getProductBySlugOrLegacy } from "@/lib/empirical-products";
+import { sourcingRegions, valuePillars } from "@/lib/about-content";
+import {
+  buildWebSiteSchema,
+  buildCorporationSchema,
+  buildExportClearanceHowToSchema,
+  buildWebPageSchema,
+} from "@/lib/schemas";
 
 const title = "Sheshaan Global | Agricultural Commodities Exporter from India";
 const description =
@@ -49,41 +64,108 @@ const categoryImages = {
   other: "other-commodities",
 } satisfies Record<(typeof portfolio)[number]["filters"], string>;
 
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:image", content: SITE_URL + hero.src },
-      { property: "og:image:alt", content: "Indian rice, pulses, spices and onions at harvest" },
-      { name: "twitter:image", content: SITE_URL + hero.src },
-    ],
-    links: [
-      { rel: "canonical", href: SITE_URL + "/" },
-      { rel: "alternate", hrefLang: "en", href: SITE_URL + "/" },
-      { rel: "alternate", hrefLang: "ar", href: SITE_URL + "/ar" },
-      { rel: "alternate", hrefLang: "fr", href: SITE_URL + "/fr" },
-      { rel: "alternate", hrefLang: "ru", href: SITE_URL + "/ru" },
-      { rel: "alternate", hrefLang: "x-default", href: SITE_URL + "/" },
-      {
-        rel: "preload",
-        as: "image",
-        href: hero.src,
-        imageSrcSet: heroSrcSet,
-        imageSizes: heroSizes,
-      },
-    ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify(buildWebSiteSchema()),
-      },
-    ],
-  }),
-  component: HomePage,
-});
+// Real data only — every figure is computed from an exported source of truth.
+const stats = [
+  {
+    value: MASTER_COMMODITIES.length,
+    suffix: "",
+    label: "catalogue commodities",
+    eyebrow: "Catalogue",
+  },
+  {
+    value: portfolio.length,
+    suffix: "",
+    label: "commodity groups",
+    eyebrow: "Range",
+  },
+  {
+    value: sourcingRegions.length,
+    suffix: "",
+    label: "Indian sourcing regions",
+    eyebrow: "Sourcing",
+  },
+  {
+    value: company.gatewayPorts.length,
+    suffix: "",
+    label: "gateway export ports",
+    eyebrow: "Logistics",
+  },
+];
+
+// Flagship lines pull straight from the real product catalogue.
+const flagships = PRODUCTS.slice(0, 8);
+
+// Commodity marquee: real group names from the catalogue.
+const marqueeGroups = [
+  "Basmati & Non-Basmati Rice",
+  "Pulses & Lentils",
+  "Whole & Ground Spices",
+  "Fresh Onions & Produce",
+  "Coconut (CDB)",
+  "Nuts & Dry Fruits",
+  "Grains & Cereals",
+  "Oilseeds & Seeds",
+];
+
+// Real registrations only — pulled straight from the certificate ledger.
+const credentials = CERTIFICATES.map((cert) => ({
+  id: cert.id,
+  name: cert.name,
+  short: cert.fullName,
+  issuer: cert.issuer,
+}));
+
+const credentialIcons = {
+  gst: Landmark,
+  iec: BadgeCheck,
+  cdb: Sprout,
+  apeda: Package,
+  fssai: ShieldCheck,
+} as const;
+
+// Six operating principles, straight from the about-content pillars.
+const valueIcons = [Landmark, BadgeCheck, ClipboardCheck, Users, Compass, Globe2] as const;
+
+// Real dedicated trade lanes — port, transit, authority and HS data all come
+// from the corridor dataset; product labels resolve from the live catalogue.
+const corridors = EXPORT_CORRIDOR_LANES.map((lane) => {
+  const region = getTradeCorridorBySlug(lane.regionSlug);
+  const product = getProductBySlugOrLegacy(lane.productSlug);
+  return region && product ? { lane, region, product } : undefined;
+}).filter((corridor): corridor is NonNullable<typeof corridor> => Boolean(corridor));
+
+// One buyer segment per destination, deduped from the real lane dataset.
+const buyerSegments = corridors
+  .filter(
+    (corridor, index, list) =>
+      list.findIndex((c) => c.region.slug === corridor.region.slug) === index,
+  )
+  .map(({ lane, region }) => ({
+    region,
+    segment: lane.targetBuyerSegment,
+    href: `/exports/${lane.slug}`,
+  }));
+
+const leadership = [
+  {
+    name: "Sana Zeba Bakshi",
+    role: "Founder & Chief Executive Officer",
+    initials: "SZ",
+    note: "Leads commercial strategy, buyer relationships and institutional export operations.",
+  },
+  {
+    name: "Juned Barade",
+    role: "Chief Operating Officer",
+    initials: "JB",
+    note: "Owns trade exhibitions, shipment logistics and day-to-day export execution.",
+  },
+  {
+    name: "Saksham Singh",
+    role: "Managing Director",
+    initials: "SS",
+    note: "Drives business development, sourcing networks and partner expansion.",
+  },
+];
 
 const capabilities = [
   {
@@ -207,9 +289,375 @@ const questions = [
   ],
 ];
 
-function SectionLabel({ children }: { children: string }) {
-  return <p className="sg-mock-label">{children}</p>;
+function SectionLabel({ children, className }: { children: string; className?: string }) {
+  return <p className={className ? `sg-mock-label ${className}` : "sg-mock-label"}>{children}</p>;
 }
+
+function StatFigure({ value, suffix, label, eyebrow }: (typeof stats)[number]) {
+  return (
+    <div className="sg-stat">
+      <span className="sg-stat-eyebrow">{eyebrow}</span>
+      <span className="sg-stat-value" data-count={value} data-suffix={suffix}>
+        {value}
+        {suffix && <span className="sg-stat-suffix">{suffix}</span>}
+      </span>
+      <span className="sg-stat-label">{label}</span>
+    </div>
+  );
+}
+
+function FlagshipCarousel() {
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
+
+  function scroll(dir: 1 | -1) {
+    const el = document.querySelector(".sg-carousel-viewport");
+    if (!el) return;
+    const card = el.querySelector(".sg-flag-card");
+    const amount = card ? (card as HTMLElement).offsetWidth + 18 : 300;
+    el.scrollBy({ left: dir * amount, behavior: "smooth" });
+  }
+
+  function onScroll() {
+    const el = document.querySelector(".sg-carousel-viewport") as HTMLElement | null;
+    if (!el) return;
+    setAtStart(el.scrollLeft < 8);
+    setAtEnd(el.scrollLeft + el.clientWidth > el.scrollWidth - 8);
+  }
+
+  return (
+    <div className="sg-carousel">
+      <div className="sg-carousel-viewport" onScroll={onScroll}>
+        {flagships.map((p) => (
+          <a className="sg-flag-card" key={p.slug} href={`/products/${p.slug}`}>
+            <div className="sg-flag-media">
+              <img src={p.img} alt={p.name} loading="lazy" decoding="async" />
+              {p.hsCode && <span className="sg-flag-hs">HS {p.hsCode}</span>}
+            </div>
+            <div className="sg-flag-card-body">
+              <span className="sg-flag-group">{p.group ?? "Export line"}</span>
+              <h3>{p.name}</h3>
+              <p>{p.tagline}</p>
+              <span className="sr-only">View {p.name} export details</span>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div className="sg-carousel-nav sg-carousel-nav--start" aria-hidden="true">
+        <button
+          type="button"
+          className="sg-carousel-btn"
+          onClick={() => scroll(-1)}
+          disabled={atStart}
+          aria-label="Previous products"
+        >
+          <ChevronLeft size={18} />
+        </button>
+      </div>
+      <div className="sg-carousel-nav sg-carousel-nav--end" aria-hidden="true">
+        <button
+          type="button"
+          className="sg-carousel-btn"
+          onClick={() => scroll(1)}
+          disabled={atEnd}
+          aria-label="Next products"
+        >
+          <ChevronRight size={18} />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+const finderGroups: Array<{ key: MasterCommoditySpec["group"] | "all"; label: string }> = [
+  { key: "all", label: "All commodities" },
+  { key: "grain", label: "Grains & Cereals" },
+  { key: "pulse", label: "Pulses & Legumes" },
+  { key: "spice", label: "Spices" },
+  { key: "vegetable", label: "Fresh Vegetables" },
+  { key: "fruit", label: "Fruits & Produce" },
+  { key: "nut", label: "Nuts & Dry Fruits" },
+];
+
+type MasterCommoditySpec = (typeof MASTER_COMMODITIES)[number];
+
+// Finder group chips → the portfolio filters the /products catalogue honours.
+const groupToPortfolio: Record<MasterCommoditySpec["group"], string> = {
+  grain: "grains",
+  pulse: "pulses",
+  spice: "spices",
+  vegetable: "produce",
+  fruit: "produce",
+  nut: "nuts",
+  other: "other",
+};
+
+function CommodityFinder() {
+  const [query, setQuery] = useState("");
+  const [group, setGroup] = useState<"all" | MasterCommoditySpec["group"]>("all");
+
+  const catalogueHref = () => {
+    const params = new URLSearchParams();
+    if (query.trim()) params.set("q", query.trim());
+    if (group !== "all") params.set("portfolio", groupToPortfolio[group]);
+    const qs = params.toString();
+    return qs ? `/products?${qs}` : "/products";
+  };
+
+  const matches = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    return MASTER_COMMODITIES.filter((c) => {
+      if (group !== "all" && c.group !== group) return false;
+      if (!needle) return true;
+      return [c.name, c.category, c.hsCode, c.group, c.productForm]
+        .join(" ")
+        .toLowerCase()
+        .includes(needle);
+    });
+  }, [query, group]);
+
+  const visible = matches.slice(0, 6);
+
+  return (
+    <div className="sg-finder" role="search" aria-label="Search the commodity catalogue">
+      <label htmlFor="commodity-finder-input" className="sg-finder-label">
+        Find a commodity in the {MASTER_COMMODITIES.length}-item catalogue
+      </label>
+      <div className="sg-finder-row">
+        <input
+          id="commodity-finder-input"
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="e.g. Basmati rice, cumin, coconut, makhana…"
+          autoComplete="off"
+          spellCheck={false}
+        />
+        <a className="sg-button" href={catalogueHref()}>
+          Search <ArrowRight size={16} aria-hidden="true" />
+        </a>
+      </div>
+      <div className="sg-finder-chips">
+        {finderGroups.map(({ key, label }) => (
+          <button
+            key={key}
+            type="button"
+            className="sg-finder-chip"
+            aria-pressed={group === key}
+            onClick={() => setGroup(key)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <p className="sg-finder-count" aria-live="polite">
+        {matches.length === MASTER_COMMODITIES.length || !query.trim()
+          ? `${matches.length} commodities in this view`
+          : `${matches.length} of ${MASTER_COMMODITIES.length} commodities match “${query.trim()}”`}
+      </p>
+      {matches.length > 0 && (
+        <ul className="sg-finder-results" data-stagger>
+          {visible.map((item) => (
+            <li key={item.id}>
+              <a href={`/products/${item.slug}`}>
+                <span className="sg-finder-name">{item.name}</span>
+                <span className="sg-finder-meta">
+                  {item.category} · HS {item.hsCode}
+                </span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+          {matches.length > 6 && (
+            <li className="sg-finder-more">
+              <a href={catalogueHref()}>
+                See all {matches.length} results in the catalogue{" "}
+                <ArrowRight size={15} aria-hidden="true" />
+              </a>
+            </li>
+          )}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function CorridorsExplorer() {
+  const [active, setActive] = useState(corridors[0]?.lane.slug ?? "");
+  const selected = corridors.find((c) => c.lane.slug === active) ?? corridors[0];
+  if (!selected) return null;
+  const { lane, region, product } = selected;
+
+  return (
+    <div className="sg-corridor" data-corridor>
+      <div className="sg-corridor-tabs" role="tablist" aria-label="Destination corridors">
+        {corridors.map((c) => (
+          <button
+            key={c.lane.slug}
+            type="button"
+            role="tab"
+            aria-selected={c.lane.slug === active}
+            className="sg-corridor-tab"
+            onClick={() => setActive(c.lane.slug)}
+          >
+            <span className="sg-corridor-tab-code" aria-hidden="true">
+              {c.region.isoCode}
+            </span>
+            {c.region.shortName}
+          </button>
+        ))}
+      </div>
+
+      <div key={lane.slug} className="sg-corridor-panel" role="tabpanel">
+        <div className="sg-corridor-line">
+          <div className="sg-corridor-node">
+            <strong>India</strong>
+            <span>Origin</span>
+          </div>
+          <div className="sg-corridor-route" aria-hidden="true">
+            <span className="sg-corridor-route-fill" />
+          </div>
+          <div className="sg-corridor-node">
+            <strong>{region.shortName}</strong>
+            <span>{region.dischargePorts[0]}</span>
+          </div>
+        </div>
+
+        <div className="sg-corridor-meta">
+          <span>
+            {product.name} · HS {product.hsCode}
+          </span>
+          <span>
+            <Truck size={15} aria-hidden="true" /> {region.transitTimeFromIndia}
+          </span>
+          <span>
+            <FileText size={15} aria-hidden="true" /> {region.importAuthority}
+          </span>
+        </div>
+
+        <div className="sg-corridor-ports">
+          <span className="sg-corridor-ports-label">Destination ports &amp; gates</span>
+          <ul>
+            {region.dischargePorts.map((port) => (
+              <li key={port}>{port}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="sg-corridor-actions">
+          <a className="sg-button" href={`/exports/${lane.slug}`}>
+            View {region.shortName} corridor <ArrowRight size={17} aria-hidden="true" />
+          </a>
+          <a className="sg-text-link" href={`/products/${product.slug}`}>
+            {product.name} details
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:image", content: SITE_URL + hero.src },
+      { property: "og:image:alt", content: "Indian rice, pulses, spices and onions at harvest" },
+      { name: "twitter:image", content: SITE_URL + hero.src },
+    ],
+    links: [
+      { rel: "canonical", href: SITE_URL + "/" },
+      { rel: "alternate", hrefLang: "en", href: SITE_URL + "/" },
+      { rel: "alternate", hrefLang: "ar", href: SITE_URL + "/ar" },
+      { rel: "alternate", hrefLang: "fr", href: SITE_URL + "/fr" },
+      { rel: "alternate", hrefLang: "ru", href: SITE_URL + "/ru" },
+      { rel: "alternate", hrefLang: "x-default", href: SITE_URL + "/" },
+      {
+        rel: "preload",
+        as: "image",
+        href: hero.src,
+        imageSrcSet: heroSrcSet,
+        imageSizes: heroSizes,
+      },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(buildWebSiteSchema()),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(buildCorporationSchema()),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          buildFaqPageSchema(questions.map(([q, a]) => ({ question: q, answer: a }))),
+        ),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(buildWebPageSchema(title, description, "/", "AboutPage")),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(buildExportClearanceHowToSchema()),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ImageObject",
+          "@id": `${SITE_URL}/#hero-image`,
+          url: `${SITE_URL}${hero.src}`,
+          contentUrl: `${SITE_URL}${hero.src}`,
+          inLanguage: "en",
+          caption: hero.alt,
+          creditText: "Sheshaan Global Agricultural Exports",
+          copyrightNotice: "© 2026 Sheshaan Global. All rights reserved.",
+          representativeOfPage: true,
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          "@id": `${SITE_URL}/#corridor-lanes`,
+          name: "Sheshaan Global dedicated export corridors",
+          description: `Dedicated port-to-port agricultural export lanes from India to ${new Set(corridors.map((c) => c.region.shortName)).size} destination markets.`,
+          numberOfItems: corridors.length,
+          itemListElement: corridors.map(({ lane, region, product }) => ({
+            "@type": "ListItem",
+            name: `${product.name} exporter to ${region.shortName}`,
+            url: `${SITE_URL}/exports/${lane.slug}`,
+          })),
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          "@id": `${SITE_URL}/#catalogue-items`,
+          name: "Sheshaan Global agricultural export lines",
+          description: `${MASTER_COMMODITIES.length} Indian agricultural commodities available for bulk international procurement.`,
+          numberOfItems: MASTER_COMMODITIES.length,
+          itemListElement: MASTER_COMMODITIES.map((item, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: item.name,
+            url: `${SITE_URL}/products/${item.slug}`,
+          })),
+        }),
+      },
+    ],
+  }),
+  component: HomePage,
+});
 
 function HomePage() {
   return (
@@ -223,19 +671,24 @@ function HomePage() {
             sizes={heroSizes}
             fetchPriority="high"
           />
+          <div className="sg-hero-scrim" aria-hidden="true" />
+          <div className="sg-hero-grain" aria-hidden="true" />
         </div>
         <div className="sg-lead-inner">
           <div className="sg-lead-copy">
-            <SectionLabel>Indian Agricultural Commodities Exporter</SectionLabel>
+            <SectionLabel className="sg-hero-in">
+              Indian Agricultural Commodities Exporter
+            </SectionLabel>
             <h1 id="hero-title">
-              <span>Exporting Indian</span> <span>Agricultural Commodities</span>{" "}
-              <em>to Global Markets</em>
+              <span className="sg-hero-in">Exporting Indian</span>{" "}
+              <span className="sg-hero-in">Agricultural Commodities</span>{" "}
+              <em className="sg-hero-in">to Global Markets</em>
             </h1>
-            <p className="sg-mock-lead">
+            <p className="sg-mock-lead sg-hero-in">
               Reliable sourcing, stringent quality assurance, complete documentation, and timely
-              exports — delivering India's finest farm produce to buyers worldwide.
+              exports — delivering India&apos;s finest farm produce to buyers worldwide.
             </p>
-            <div className="sg-actions">
+            <div className="sg-actions sg-hero-in">
               <a className="sg-button" href="/products">
                 Explore Products <ArrowRight size={17} aria-hidden="true" />
               </a>
@@ -244,12 +697,29 @@ function HomePage() {
                 Request a Quote
               </a>
             </div>
+            <div className="sg-hero-meta sg-hero-in" aria-label="Company at a glance">
+              <span>
+                <Package size={14} aria-hidden="true" /> {MASTER_COMMODITIES.length} commodities
+              </span>
+              <span>
+                <ShieldCheck size={14} aria-hidden="true" /> IEC &amp; APEDA registered
+              </span>
+              <span>
+                <Globe2 size={14} aria-hidden="true" /> {sourcingRegions.length} sourcing regions
+              </span>
+            </div>
           </div>
+        </div>
+        <div className="sg-scroll-cue" aria-hidden="true">
+          Scroll
+          <span>
+            <ChevronRight size={15} style={{ transform: "rotate(90deg)" }} />
+          </span>
         </div>
       </section>
 
-      <aside className="sg-mock-trust" id="why" aria-label="Company at a glance">
-        <ul className="sg-container">
+      <aside className="sg-mock-trust" id="why" aria-label="Why buyers work with Sheshaan">
+        <ul className="sg-container" data-stagger>
           <li>
             <Package aria-hidden="true" />
             <div>
@@ -283,6 +753,47 @@ function HomePage() {
         </ul>
       </aside>
 
+      <div className="sg-marquee" aria-hidden="true">
+        <div className="sg-marquee-track">
+          {[0, 1].map((rep) => (
+            <span key={rep} style={{ display: "contents" }}>
+              {marqueeGroups.map((g) => (
+                <span className="sg-marquee-item" key={`${rep}-${g}`}>
+                  <span className="sg-marquee-dot" />
+                  {g}
+                  <small>Export line</small>
+                </span>
+              ))}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <section className="sg-stats" aria-label="Sheshaan Global by the numbers">
+        <div className="sg-container">
+          <div className="sg-stats-grid" data-stagger>
+            {stats.map((s) => (
+              <StatFigure key={s.label} {...s} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="sg-container sg-section" id="flagships">
+        <div className="sg-flagship-head">
+          <div>
+            <SectionLabel>Featured Export Lines</SectionLabel>
+            <h2>
+              Flagship <span>Commodities</span>
+            </h2>
+          </div>
+          <a className="sg-text-link" href="/products">
+            View Full Catalogue <ArrowRight size={17} aria-hidden="true" />
+          </a>
+        </div>
+        <FlagshipCarousel />
+      </section>
+
       <section className="sg-container sg-section" id="products">
         <div className="sg-section-head">
           <div>
@@ -291,15 +802,15 @@ function HomePage() {
               Our Agricultural <span>Commodities</span>
             </h2>
             <p>
-              A diversified portfolio of agricultural commodities sourced from India's leading
+              A diversified portfolio of agricultural commodities sourced from India&apos;s leading
               producing regions, available for bulk international procurement.
             </p>
           </div>
           <a className="sg-text-link" href="/products">
-            View Full Catalogue <ArrowRight size={17} aria-hidden="true" />
+            Browse by category <ArrowRight size={17} aria-hidden="true" />
           </a>
         </div>
-        <div className="sg-mock-categories">
+        <div className="sg-mock-categories" data-stagger>
           {portfolio.map((item) => (
             <a key={item.filters} href={portfolioLink(item.filters)}>
               <img
@@ -314,6 +825,51 @@ function HomePage() {
               </div>
             </a>
           ))}
+        </div>
+      </section>
+
+      <section className="sg-container sg-section" id="commodity-finder">
+        <div>
+          <SectionLabel>Catalogue Quick Look</SectionLabel>
+          <h2>
+            Find Your <span>Commodity</span>
+          </h2>
+          <p>
+            Search all {MASTER_COMMODITIES.length} catalogued items by name, category or HS code, or
+            filter by commodity group.
+          </p>
+        </div>
+        <CommodityFinder />
+      </section>
+
+      <section className="sg-deep-band" id="sourcing">
+        <div className="sg-container sg-section">
+          <div className="sg-section-head">
+            <div>
+              <SectionLabel>Sourcing Network</SectionLabel>
+              <h2>
+                Grown Across <span>India&apos;s Produce Belts</span>
+              </h2>
+              <p>
+                Producers and processing partners across six sourcing regions, coordinated through
+                one export desk.
+              </p>
+            </div>
+            <a className="sg-text-link" href="/about#sourcing">
+              Sourcing details <ArrowRight size={17} aria-hidden="true" />
+            </a>
+          </div>
+          <div className="sg-sourcing-grid" data-stagger>
+            {sourcingRegions.map(([region, , , note]) => (
+              <div className="sg-sourcing-card" key={region}>
+                <MapPin size={18} aria-hidden="true" />
+                <div>
+                  <span className="sg-sourcing-region">{region}</span>
+                  <p>{note}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -358,6 +914,55 @@ function HomePage() {
             <a className="sg-text-link" href="/about">
               About Sheshaan Global <ArrowRight size={16} aria-hidden="true" />
             </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="sg-container sg-section" id="leadership">
+        <SectionLabel>Leadership</SectionLabel>
+        <h2>The People Behind the Desk</h2>
+        <p>
+          A focused team accountable for sourcing, quality and the buyer relationship, end to end.
+        </p>
+        <div className="sg-team" data-stagger>
+          {leadership.map((person) => (
+            <div className="sg-team-card" key={person.name}>
+              <div className="sg-team-avatar" aria-hidden="true">
+                {person.initials}
+              </div>
+              <h3>{person.name}</h3>
+              <span className="sg-team-role">{person.role}</span>
+              <p>{person.note}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="sg-mock-band" id="values">
+        <div className="sg-container sg-section">
+          <div>
+            <SectionLabel>How We Operate</SectionLabel>
+            <h2>
+              Principles Behind Every <span>Shipment</span>
+            </h2>
+            <p>
+              The operating commitments that keep our supply reliable from first inquiry to post-
+              shipment support.
+            </p>
+          </div>
+          <div className="sg-values-grid" data-stagger>
+            {valuePillars.map(([title, text], index) => {
+              const Icon = valueIcons[index] ?? Landmark;
+              return (
+                <div className="sg-value-item" key={title}>
+                  <Icon size={20} aria-hidden="true" />
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -433,6 +1038,53 @@ function HomePage() {
         <MarketRegions compact />
       </section>
 
+      <section className="sg-container sg-section" id="corridors">
+        <div className="sg-section-head">
+          <div>
+            <SectionLabel>Destination Corridors</SectionLabel>
+            <h2>
+              Port-to-Port <span>Trade Lanes</span>
+            </h2>
+            <p>
+              Select a destination to see the commodity line, transit window, discharge ports and
+              import authority for that lane — with the dedicated corridor specifications one click
+              away.
+            </p>
+          </div>
+          <a className="sg-text-link" href="/exports">
+            All export corridors <ArrowRight size={17} aria-hidden="true" />
+          </a>
+        </div>
+        <CorridorsExplorer />
+      </section>
+
+      <section className="sg-container sg-section" id="buyers">
+        <div>
+          <SectionLabel>Who We Serve</SectionLabel>
+          <h2>
+            Buyer Segments by <span>Destination</span>
+          </h2>
+          <p>
+            Each dedicated corridor is built around a specific commercial profile — the buyers,
+            importers and distribution channels that lane serves.
+          </p>
+        </div>
+        <div className="sg-segments" data-stagger>
+          {buyerSegments.map(({ region, segment, href }) => (
+            <a className="sg-segment-card" key={region.slug} href={href}>
+              <span className="sg-segment-code" aria-hidden="true">
+                {region.isoCode}
+              </span>
+              <h3>{region.shortName}</h3>
+              <p>{segment}</p>
+              <span className="sg-segment-cta">
+                View lane <ArrowRight size={15} aria-hidden="true" />
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+
       <section className="sg-mock-band" id="certifications">
         <span id="certs" className="sg-anchor" />
         <div className="sg-container sg-section">
@@ -443,6 +1095,29 @@ function HomePage() {
             shipment-specific certificates are confirmed separately for each order.
           </p>
           <CompanyDocuments />
+        </div>
+      </section>
+
+      <section className="sg-credentials" aria-label="Company registrations and certifications">
+        <div className="sg-container">
+          <div className="sg-cred-ribbon" data-stagger>
+            {credentials.map((cred) => {
+              const Icon = credentialIcons[cred.id as keyof typeof credentialIcons] ?? BadgeCheck;
+              return (
+                <div className="sg-cred-chip" key={cred.id}>
+                  <Icon size={22} aria-hidden="true" />
+                  <div>
+                    <strong>{cred.name}</strong>
+                    <span>{cred.short}</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <p className="sg-cred-note">
+            Registered with the issuing authorities listed above. Shipment-specific certificates
+            (phytosanitary, origin, analysis) are confirmed per order.
+          </p>
         </div>
       </section>
 
@@ -496,6 +1171,37 @@ function HomePage() {
               </p>
             </details>
           ))}
+        </div>
+      </section>
+
+      <section className="sg-cta-band" aria-labelledby="cta-title">
+        <div className="sg-container sg-cta-inner">
+          <div>
+            <SectionLabel>Start an Inquiry</SectionLabel>
+            <h2 id="cta-title">
+              Let&apos;s Move Your <em>Next Container.</em>
+            </h2>
+            <p className="sg-cta-copy">
+              Share your commodity, quantity and destination. Our export team will review your
+              requirements and prepare a commercial offer with the right port and delivery terms.
+            </p>
+          </div>
+          <div className="sg-cta-actions">
+            <a className="sg-button" href="/contact#inquiry">
+              Request a Quotation <ArrowRight size={17} aria-hidden="true" />
+            </a>
+            <a
+              className="sg-button sg-button-gold"
+              href={`https://wa.me/${company.whatsappRaw}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Phone size={16} aria-hidden="true" /> Message on WhatsApp
+            </a>
+            <span className="sg-cta-contact">
+              Or email <a href={`mailto:${company.email}`}>{company.email}</a>
+            </span>
+          </div>
         </div>
       </section>
 
