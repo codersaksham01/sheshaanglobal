@@ -197,7 +197,7 @@ body {
 }
 .sg-home h1 em {
   display: block;
-  color: var(--sg-gold-text);
+  color: inherit;
   font-style: normal;
 }
 .sg-home h2 {
@@ -1252,9 +1252,6 @@ html {
 .sg-lead-copy h1 span {
   display: block;
 }
-.sg-lead-copy h1 span:last-child {
-  color: #947324;
-}
 .sg-enterprise .sg-lead-copy p {
   margin: 21px 0 24px;
   color: #28343a;
@@ -1433,7 +1430,7 @@ html {
   color: var(--sg-ink);
 }
 .sg-approved h2 span {
-  color: var(--sg-gold-text);
+  color: inherit;
 }
 .sg-approved p:not(.sg-mock-label) {
   font-size: 15px;
@@ -1443,23 +1440,14 @@ html {
   margin-top: 7px;
 }
 .sg-approved .sg-mock-label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 8px;
-  color: var(--sg-gold-text);
-  font-size: 12px;
+  display: block;
+  color: var(--sg-muted);
+  font-size: 14px;
   line-height: 1.3;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  font-weight: 700;
+  font-weight: 500;
 }
 .sg-mock-label::after {
-  content: "";
-  width: 35px;
-  height: 1px;
-  background: var(--sg-gold);
-  flex: none;
+  content: none;
 }
 .sg-approved .sg-lead-copy {
   max-width: 780px;
@@ -1471,13 +1459,12 @@ html {
 }
 .sg-approved .sg-lead-copy h1 em {
   display: block;
-  color: var(--sg-gold-text);
-  font-style: italic;
-  font-weight: 400;
+  color: inherit;
+  font-style: normal;
 }
 .sg-approved .sg-lead-copy .sg-mock-label {
-  margin-bottom: 19px;
-  letter-spacing: 0.17em;
+  margin-bottom: 14px;
+  color: var(--sg-gold-text);
 }
 .sg-approved .sg-lead-copy .sg-mock-lead {
   font-size: 17px;
@@ -1504,9 +1491,9 @@ html {
   padding-bottom: 20px;
 }
 .sg-mock-trust li {
-  background: #fcfaf5;
-  box-shadow: 0 3px 9px #27211015;
-  border-radius: 13px;
+  background: var(--sg-white);
+  border: 1px solid var(--sg-border);
+  border-radius: 8px;
   min-height: 81px;
 }
 .sg-mock-trust li,
@@ -1963,7 +1950,8 @@ html {
   }
 }
 .sg-home.sg-approved .sg-mock-label {
-  color: var(--sg-gold-text);
+  color: var(--sg-muted);
+  font-size: 14px;
 }
 .sg-approved .sg-mock-markets img {
   mix-blend-mode: multiply;
@@ -2242,8 +2230,8 @@ html {
 }
 .sg-about h1 em,
 .sg-about h2 em {
-  color: var(--sg-gold-text);
-  font-style: italic;
+  color: inherit;
+  font-style: normal;
 }
 .sg-about h1 {
   font-size: clamp(38px, 4.4vw, 64px);
@@ -3274,8 +3262,8 @@ html {
   margin-bottom: 14px;
 }
 .sg-cat h2 em {
-  color: #987526;
-  font-style: italic;
+  color: inherit;
+  font-style: normal;
 }
 .sg-cat h3 {
   color: #0b3d29;
@@ -3946,15 +3934,13 @@ html {
   align-items: center;
   gap: 9px;
   padding: 11px 16px;
-  border-radius: 999px;
+  border-radius: 8px;
   background: #0b3d29;
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 8px 24px rgba(9, 46, 32, 0.25);
   font-size: 13px;
-  font-weight: 650;
+  font-weight: 500;
   line-height: 1;
-  transition: transform 0.15s ease, background-color 0.15s ease;
+  transition: background-color 0.2s ease;
 }
 .sg-floating-wa svg {
   color: #25d366;
@@ -3962,8 +3948,6 @@ html {
 }
 .sg-floating-wa:hover {
   background: #092e20;
-  color: #ffffff;
-  transform: translateY(-2px);
 }
 @media (max-width: 640px) {
   .sg-floating-wa {

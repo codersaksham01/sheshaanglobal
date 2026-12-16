@@ -305,12 +305,10 @@ button.sg-button {
     box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .sg-button:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 24px -10px rgba(11, 61, 41, 0.38);
+  background: color-mix(in oklab, var(--sg-green, #0b3d29) 92%, #000);
 }
 .sg-button:active:not(:disabled) {
-  transform: translateY(0) scale(0.985);
-  box-shadow: 0 4px 10px -6px rgba(11, 61, 41, 0.3);
+  transform: scale(0.985);
 }
 .sg-button svg {
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
@@ -329,9 +327,7 @@ button.sg-button {
 }
 .sg-card:hover,
 .sg-cat-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(11, 61, 41, 0.28);
-  box-shadow: 0 16px 32px -18px rgba(11, 61, 41, 0.25);
+  border-color: var(--sg-gold, var(--color-primary));
 }
 .sg-card img,
 .sg-cat-card img {

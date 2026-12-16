@@ -82,47 +82,18 @@ export function LoadingScreen({ minMs = 750 }: { minMs?: number }) {
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="fixed inset-0 z-[120] grid place-items-center px-6"
           style={{
-            background: "radial-gradient(ellipse at center, #0B3D29 0%, #092E20 68%, #061F15 100%)",
+            background: "#0b3d29",
           }}
         >
           <div className="flex flex-col items-center gap-6 text-white">
-            <div className="relative grid h-32 w-32 place-items-center">
-              {!reduced && (
-                <>
-                  <motion.span
-                    aria-hidden
-                    initial={{ scale: 0.78, opacity: 0.55 }}
-                    animate={{ scale: 1.45, opacity: 0 }}
-                    transition={{ duration: 1.7, repeat: Infinity, ease: "easeOut" }}
-                    className="absolute inset-0 rounded-full"
-                    style={{
-                      background:
-                        "radial-gradient(circle, rgba(225, 193, 124, 0.35), transparent 70%)",
-                    }}
-                  />
-                  <motion.span
-                    aria-hidden
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 7, repeat: Infinity, ease: "linear" }}
-                    className="absolute inset-1 rounded-full border border-dashed border-[#e1c17c]/55"
-                  />
-                  <motion.span
-                    aria-hidden
-                    animate={{ rotate: -360 }}
-                    transition={{ duration: 11, repeat: Infinity, ease: "linear" }}
-                    className="absolute inset-3 rounded-full border border-[#987526]/40"
-                  />
-                </>
-              )}
-              <motion.div
-                initial={{ scale: 0.88, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className="relative grid h-20 w-20 place-items-center rounded-full border border-[#e1c17c]/40 bg-[#F7F5EE] p-2.5 shadow-2xl"
-              >
-                <img src={logo} alt="Sheshaan Global" className="h-full w-full object-contain" />
-              </motion.div>
-            </div>
+            <motion.div
+              initial={{ scale: 0.92, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="grid h-20 w-20 place-items-center rounded-full border border-[#e1c17c]/35 bg-[#f7f5ee] p-2.5"
+            >
+              <img src={logo} alt="Sheshaan Global" className="h-full w-full object-contain" />
+            </motion.div>
 
             <motion.div
               initial={{ opacity: 0, y: 8 }}
@@ -130,24 +101,24 @@ export function LoadingScreen({ minMs = 750 }: { minMs?: number }) {
               transition={{ duration: 0.4, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="text-center"
             >
-              <div className="font-serif text-2xl font-bold tracking-tight text-white">
-                SHESHAAN <span className="text-[#e1c17c]">GLOBAL</span>
+              <div className="font-serif text-2xl font-medium tracking-tight text-white">
+                Sheshaan Global
               </div>
-              <div className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#F7F5EE]/75">
+              <div className="mt-2 text-xs text-[#f7f5ee]/65">
                 Indian Agricultural Commodity Merchant Exporter
               </div>
             </motion.div>
 
-            <div className="mt-1 h-[3px] w-52 overflow-hidden rounded-full bg-white/10">
-              <motion.div
-                initial={{ x: "-100%" }}
-                animate={{ x: "100%" }}
-                transition={{ duration: 1.05, repeat: Infinity, ease: "easeInOut" }}
-                className="h-full w-1/2 rounded-full"
-                style={{
-                  background: "linear-gradient(90deg, transparent, #987526, #e1c17c, transparent)",
-                }}
-              />
+            <div className="mt-1 h-px w-48 overflow-hidden bg-white/15" aria-hidden="true">
+              {!reduced && (
+                <motion.div
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 1.1, ease: "easeInOut" }}
+                  style={{ transformOrigin: "left center", background: "#e1c17c" }}
+                  className="h-full w-full"
+                />
+              )}
             </div>
           </div>
         </motion.div>
