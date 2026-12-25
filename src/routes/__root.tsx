@@ -1,3 +1,5 @@
+"use client";
+
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -16,6 +18,8 @@ import { FloatingWhatsApp } from "../components/FloatingWhatsApp";
 import { LoadingScreen } from "../components/LoadingScreen";
 import { ScrollProgress } from "../components/ScrollProgress";
 import { MotionController } from "../components/MotionController";
+import { CustomCursor } from "../components/CustomCursor";
+import { LenisScrollProvider } from "../components/LenisScrollProvider";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteNavbar } from "../components/SiteNavbar";
@@ -187,10 +191,16 @@ function RootComponent() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const reducedMotion = useReducedMotion();
   const [hasMounted, setHasMounted] = useState(false);
+  const [pageKey, setPageKey] = useState(0);
 
   useEffect(() => {
     setHasMounted(true);
   }, []);
+
+  // Animate page transitions on route change
+  useEffect(() => {
+    setPageKey((k) => k + 1);
+  }, [pathname]);
 
   // Ensure client-side DOM keeps noindex on lovable staging
   useEffect(() => {
@@ -209,15 +219,12 @@ function RootComponent() {
   }, []);
 
   // SPA navigation → send a GA4 pageview on every client-side route change.
-  // Without this, gtag('config') only fires on the initial document load and
-  // Google Analytics misses ~all in-app navigation (the bulk of visits here).
   const lastPathnameRef = useRef(typeof window !== "undefined" ? window.location.pathname : "");
   useEffect(() => {
     const w = window as unknown as { gtag?: (...args: unknown[]) => void };
     const full = `${pathname}${window.location.search}`;
     if (lastPathnameRef.current !== pathname) {
       lastPathnameRef.current = pathname;
-      // Skip the staging noindex hosts so we don't pollute GA4 with lovable.app traffic
       const host = window.location.hostname;
       if (!host.includes("lovable.app") && !host.includes("lovableproject.com")) {
         w.gtag?.("event", "page_view", {
@@ -228,27 +235,33 @@ function RootComponent() {
     }
   }, [pathname]);
 
+  const pageTransition = !reducedMotion;
+
   return (
     <QueryClientProvider client={queryClient}>
-      <LoadingScreen />
-      <ScrollProgress />
-      <MotionController />
-      <SiteNavbar />
-      {/* Required: nested routes render here. Removing <div className="sg-route" id="main-content" tabIndex={-1}><Outlet /></div>
-      <SiteFooter /> breaks all child routes. */}
-      <div className="sg-route" id="main-content" tabIndex={-1}>
-        <motion.div
-          key={pathname}
-          initial={!hasMounted || reducedMotion ? false : { opacity: 0, y: 10 }}
-          animate={hasMounted && !reducedMotion ? { opacity: 1, y: 0 } : undefined}
-          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <Outlet />
-        </motion.div>
-      </div>
-      <SiteFooter />
-      <FloatingWhatsApp />
-
+      <LenisScrollProvider>
+        <LoadingScreen />
+        <ScrollProgress />
+        <MotionController />
+        <CustomCursor enabled={!reducedMotion} />
+        <SiteNavbar />
+        <div className="sg-route" id="main-content" tabIndex={-1}>
+          {pageTransition ? (
+            <motion.div
+              key={pageKey}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Outlet />
+            </motion.div>
+          ) : (
+            <Outlet />
+          )}
+        </div>
+        <SiteFooter />
+        <FloatingWhatsApp />
+      </LenisScrollProvider>
       <Toaster position="top-right" richColors />
     </QueryClientProvider>
   );

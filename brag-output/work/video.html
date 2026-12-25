@@ -1,0 +1,318 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:'Inter';font-weight:400;src:url('assets/inter-400.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:500;src:url('assets/inter-500.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;src:url('assets/inter-600.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:700;src:url('assets/inter-600.woff2') format('woff2')}
+@font-face{font-family:'LB';font-weight:400;src:url('assets/libre-baskerville-400.woff2') format('woff2')}
+@font-face{font-family:'LB';font-weight:700;src:url('assets/libre-baskerville-700.woff2') format('woff2')}
+
+:root{
+  --ivory:#f7f5ef; --deep:#173b28; --deep2:#10291d; --gold:#9a762f;
+  --gold-lt:#d2ab55; --ink:#19231d; --muted:#616963; --muted-dk:#93a69b;
+  --border:#e2e5df;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--ivory)}
+body{font-family:'Inter',sans-serif;color:var(--ink)}
+img{display:block}
+.serif{font-family:'LB',Georgia,serif}
+.scene{position:absolute;inset:0;display:none}
+.scene.on{display:block}
+
+/* ---------- shared bits ---------- */
+.brand{position:absolute;top:52px;left:84px;display:flex;align-items:center;gap:16px}
+.brand img{width:58px;height:51px}
+.brand span{font-size:19px;font-weight:700;letter-spacing:.02em;color:var(--ink);
+  border-left:1px solid var(--border);padding-left:16px;line-height:1.3}
+.brand small{display:block;font-size:10px;font-weight:500;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+.brand.lite span{color:#fff}.brand.lite small{color:var(--muted-dk)}.brand.lite{border-color:transparent}
+.brand.lite span{border-left-color:rgba(255,255,255,.25)}
+
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:15px;font-weight:600;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--gold)}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);flex-shrink:0}
+
+/* ---------- A: hero photo ---------- */
+#sA .bg{position:absolute;inset:0;overflow:hidden}
+#sA .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+#sA .veil{position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(16,41,29,.94) 0%,rgba(16,41,29,.72) 34%,rgba(16,41,29,.18) 62%,rgba(16,41,29,0) 78%)}
+#sA .copy{position:absolute;left:84px;top:236px;max-width:980px}
+#sA h1{font-family:'LB',serif;font-weight:700;font-size:88px;line-height:1.14;color:#fff;letter-spacing:-.03em}
+#sA h1 .ln{display:block;opacity:0}
+#sA h1 .ln.g{color:var(--gold-lt)}
+#sA .eyebrow{color:var(--gold-lt);margin-bottom:34px;opacity:0}
+#sA .eyebrow::before{background:var(--gold-lt)}
+#sA .btns{display:flex;gap:14px;margin-top:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 22px;
+  border-radius:4px;font-size:15px;font-weight:600;letter-spacing:.01em;opacity:0}
+.btn .ar{font-family:'Inter';font-size:15px;margin-left:8px}
+.btn.solid{background:#fff;color:var(--deep2);border:1px solid #fff}
+.btn.line{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.55)}
+
+/* ---------- B: commodity grid ---------- */
+#sB{background:var(--ivory)}
+#sB .head{position:absolute;left:84px;top:150px}
+#sB h2,#sC h2{font-family:'LB',serif;font-weight:700;font-size:57px;letter-spacing:-.03em;color:var(--deep);margin-top:18px}
+#sB .sub,#sC .sub{font-size:19px;color:var(--muted);margin-top:14px;max-width:640px;line-height:1.55}
+#sB .grid{position:absolute;left:84px;top:384px;display:grid;grid-template-columns:repeat(4,413px);gap:18px}
+.card{background:#fff;border:1px solid var(--border);border-radius:4px;overflow:hidden;opacity:0}
+.card .ph{height:238px;overflow:hidden;background:#e8e6dc}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .tx{padding:16px 18px 18px}
+.card h3{font-size:21px;font-weight:600;color:var(--ink);line-height:1.2}
+.card p{font-size:13.5px;color:var(--muted);margin-top:5px;line-height:1.45}
+
+/* ---------- C: process ---------- */
+#sC{background:var(--deep);color:#fff}
+#sC .brand span{color:#fff}
+#sC .wrap{position:absolute;left:150px;top:196px;width:1500px}
+#sC .eyebrow{color:var(--gold-lt)}#sC .eyebrow::before{background:var(--gold-lt)}
+#sC h2{color:#fff}
+#sC .sub{color:var(--muted-dk)}
+#sC .prog{position:absolute;left:150px;top:434px;width:1500px;height:2px;background:rgba(255,255,255,.12)}
+#sC .prog i{position:absolute;inset:0;width:0%;background:var(--gold-lt);transform-origin:left}
+#sC ol{position:absolute;left:150px;top:470px;width:1500px;list-style:none}
+#sC li{display:flex;align-items:baseline;gap:34px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.09);opacity:0}
+#sC li:last-child{border-bottom:0}
+#sC li .n{font-family:'LB',serif;font-size:26px;color:var(--gold-lt);width:52px;flex-shrink:0}
+#sC li .t{font-size:23px;font-weight:600;width:430px;flex-shrink:0}
+#sC li .d{font-size:14.5px;color:var(--muted-dk);line-height:1.4}
+#sC .ctr{position:absolute;right:150px;top:430px;font-family:'LB',serif;font-size:44px;color:var(--gold-lt)}
+
+/* ---------- D: markets ---------- */
+#sD{background:var(--ivory)}
+#sD .head{position:absolute;left:84px;top:118px}
+#sD .head h2{font-family:'LB',serif;font-weight:700;font-size:57px;color:var(--deep);letter-spacing:-.03em;margin-top:18px}
+#sD .head .sub{font-size:19px;color:var(--muted);margin-top:14px;max-width:640px;line-height:1.55}
+#sD .mstage{position:absolute;left:370px;top:330px;width:1180px;height:474px}
+#sD .mstage>div{position:absolute;inset:0;transform:scale(.82536);transform-origin:top left}
+#sD .mstage img{position:absolute;left:0;top:0;width:1440px;height:580px}
+#sD svg{position:absolute;left:0;top:0;width:1440px;height:580px}
+#sD .dot{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--gold);opacity:0}
+#sD .odot{position:absolute;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--deep);
+  box-shadow:0 0 0 5px rgba(23,59,40,.14);opacity:0}
+#sD .ring{position:absolute;width:18px;height:18px;margin:-9px;border-radius:50%;border:2px solid var(--deep);opacity:0}
+#sD .lbl{position:absolute;font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--deep);background:rgba(247,245,239,.9);padding:4px 10px;border:1px solid var(--border);
+  border-radius:3px;opacity:0;white-space:nowrap}
+#sD .lbl .c{color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0;font-size:13px;display:block;margin-top:2px}
+
+/* ---------- E: outro ---------- */
+#sE{background:var(--deep2)}
+#sE .col{position:absolute;left:0;right:0;top:300px;text-align:center}
+#sE .mid{display:flex;flex-direction:column;align-items:center}
+#sE .logo{width:150px;height:131px;opacity:0}
+#sE .word{margin-top:26px;font-family:'Inter';font-weight:700;font-size:30px;letter-spacing:.28em;color:#fff;opacity:0}
+#sE .word b{color:var(--gold-lt);font-weight:700}
+#sE .line{margin-top:52px;font-family:'LB',serif;font-size:46px;color:#fff;letter-spacing:-.02em;opacity:0}
+#sE .line em{color:var(--gold-lt);font-style:normal}
+#sE .dom{margin-top:34px;font-size:21px;font-weight:600;letter-spacing:.06em;color:var(--gold-lt);
+  border-bottom:1px solid rgba(210,171,85,.45);padding-bottom:6px;opacity:0}
+#sE .chips{margin-top:44px;display:flex;gap:14px;justify-content:center;opacity:0}
+#sE .chips span{font-size:12px;font-weight:600;letter-spacing:.18em;color:var(--muted-dk);
+  border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:9px 20px}
+</style>
+</head>
+<body>
+
+<!-- A : hero photo -->
+<section class="scene on" id="sA">
+  <div class="bg"><img id="heroImg" src="assets/hero-agricultural-commodities-1280.webp"></div>
+  <div class="veil"></div>
+  <div class="brand" id="aBrand"><img src="assets/logo.png"><span>SHESHAAN<small>GLOBAL · EXPORT HOUSE</small></span></div>
+  <div class="copy">
+    <p class="eyebrow" id="aEye">Indian Agricultural Commodities Exporter</p>
+    <h1><span class="ln" id="aL1">Exporting Indian</span><span class="ln" id="aL2">Agricultural Commodities</span><span class="ln g" id="aL3">to Global Markets</span></h1>
+    <div class="btns">
+      <span class="btn solid" id="aB1">Explore Products<span class="ar">→</span></span>
+      <span class="btn line" id="aB2">Request a Quote</span>
+    </div>
+  </div>
+</section>
+
+<!-- B : commodity grid -->
+<section class="scene" id="sB">
+  <div class="brand" id="bBrand"><img src="assets/logo.png"><span>SHESHAAN<small>GLOBAL · EXPORT HOUSE</small></span></div>
+  <div class="head" id="bHead">
+    <p class="eyebrow">Our Products</p>
+    <h2 class="serif">A Catalogue of <span style="color:var(--gold)">107</span> Commodities</h2>
+    <p class="sub">Eight commodity families, sourced from India’s leading producing regions for bulk international procurement.</p>
+  </div>
+  <div class="grid" id="bGrid"></div>
+</section>
+
+<!-- C : export process -->
+<section class="scene" id="sC">
+  <div class="brand lite" id="cBrand"><img src="assets/logo.png"><span>SHESHAAN<small>GLOBAL · EXPORT HOUSE</small></span></div>
+  <div class="wrap" id="cHead">
+    <p class="eyebrow">The Export Process</p>
+    <h2 class="serif">A Simple &amp; Transparent Process</h2>
+    <p class="sub">From your first requirement to shipment coordination — seven steps, fully documented.</p>
+  </div>
+  <div class="prog"><i id="cProg"></i></div>
+  <div class="ctr" id="cCtr">0<span style="font-size:22px;color:rgba(255,255,255,.4)">/07</span></div>
+  <ol id="cList"></ol>
+</section>
+
+<!-- D : global markets -->
+<section class="scene" id="sD">
+  <div class="brand" id="dBrand"><img src="assets/logo.png"><span>SHESHAAN<small>GLOBAL · EXPORT HOUSE</small></span></div>
+  <div class="head" id="dHead">
+    <p class="eyebrow">Global Markets</p>
+    <h2 class="serif">Serving Buyers Across the World</h2>
+    <p class="sub">We supply Indian agricultural commodities for bulk international procurement, with region-specific guidance.</p>
+  </div>
+  <div class="mstage"><div>
+    <img src="assets/map-light.png">
+    <svg id="dSvg" viewBox="0 0 1440 580">
+      <path id="rt0" d="M1056 304 Q980 180 900 240" fill="none" stroke="#9a762f" stroke-width="3"/>
+      <path id="rt1" d="M1056 304 Q850 70 710 110" fill="none" stroke="#9a762f" stroke-width="3"/>
+      <path id="rt2" d="M1056 304 Q1100 220 1110 280" fill="none" stroke="#9a762f" stroke-width="3"/>
+      <path id="rt3" d="M1056 304 Q860 330 770 300" fill="none" stroke="#9a762f" stroke-width="3"/>
+    </svg>
+    <span class="odot" id="dO" style="left:1056px;top:304px"></span>
+    <span class="ring" id="dR" style="left:1056px;top:304px"></span>
+    <span class="dot" id="dd0" style="left:900px;top:240px"></span>
+    <span class="dot" id="dd1" style="left:710px;top:110px"></span>
+    <span class="dot" id="dd2" style="left:1110px;top:280px"></span>
+    <span class="dot" id="dd3" style="left:770px;top:300px"></span>
+    <span class="lbl" id="dl0" style="left:742px;top:206px">Middle East<span class="c">Rice · onions · spices</span></span>
+    <span class="lbl" id="dl1" style="left:530px;top:80px">Europe<span class="c">Spices · rice · pulses</span></span>
+    <span class="lbl" id="dl2" style="left:1146px;top:300px">Southeast Asia<span class="c">Rice · spices · coconut</span></span>
+    <span class="lbl" id="dl3" style="left:596px;top:336px">Africa<span class="c">Rice · pulses · grains</span></span>
+  </div></div>
+</section>
+
+<!-- E : outro -->
+<section class="scene" id="sE">
+  <div class="col"><div class="mid">
+    <img class="logo" id="eLogo" src="assets/logo.png">
+    <div class="word" id="eWord">SHESHAAN <b>GLOBAL</b></div>
+    <div class="line serif" id="eLine">India’s finest farm produce, <em>to buyers worldwide.</em></div>
+    <div class="dom" id="eDom">www.sheshaanglobal.com</div>
+    <div class="chips" id="eChips"><span>GST Registered</span><span>IEC Export Code</span><span>CDB Registered</span></div>
+  </div></div>
+</section>
+
+<script>
+/* ---------------- helpers ---------------- */
+const $ = id => document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const seg=(f,s,d)=>clamp((f-s)/d,0,1);
+const eo=t=>1-Math.pow(1-t,3);
+const eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const rise=(el,p,dx=24,dy=0)=>{el.style.opacity=p;el.style.transform=`translate(${(1-p)*dx}px,${(1-p)*dy}px)`;};
+const fade=(el,p)=>{el.style.opacity=p;};
+
+/* ---------------- build cards + rows ---------------- */
+const cards=[
+ ["rice.webp","Rice","Basmati, non-basmati, parboiled & raw"],
+ ["pulses-legumes.webp","Pulses & Legumes","Chickpeas, lentils, mung & urad"],
+ ["spices.webp","Whole & Ground Spices","Turmeric, cumin, pepper, cardamom"],
+ ["fruits-vegetables.webp","Fruits & Vegetables","Onions, potatoes, pomegranates"],
+ ["nuts-dry-fruits.webp","Nuts & Dry Fruits","Cashews, almonds, raisins, makhana"],
+ ["grains-cereals.webp","Grains & Cereals","Wheat, maize & millets"],
+ ["oilseeds.webp","Oilseeds","Sesame, mustard, flax, groundnuts"],
+ ["other-commodities.webp","Other Commodities","Jaggery, sugar, tea & coffee"]
+];
+$("bGrid").innerHTML=cards.map(c=>`<div class="card"><div class="ph"><img src="assets/${c[0]}" loading="eager"></div><div class="tx"><h3>${c[1]}</h3><p>${c[2]}</p></div></div>`).join("");
+
+const steps=[
+ ["Submit Requirements","Share the commodity, quantity, packing and destination."],
+ ["Specification Confirmation","Agree the grade, quality tolerances, packaging and checks."],
+ ["Commercial Quotation","Review the price, Incoterm, timeline and documentation scope."],
+ ["Order Confirmation","Confirm the order and the agreed payment terms."],
+ ["Procurement & Inspection","Source, grade, check and pack against the specification."],
+ ["Documentation & Dispatch","Prepare the documents and coordinate dispatch."],
+ ["Shipment Updates","Receive dispatch updates and shipment milestones."]
+];
+$("cList").innerHTML=steps.map((s,i)=>`<li><span class="n">${String(i+1).padStart(2,"0")}</span><span class="t">${s[0]}</span><span class="d">${s[1]}</span></li>`).join("");
+
+/* route lengths (once) */
+const RT=[0,1,2,3].map(i=>{
+  const p=$("rt"+i), L=p.getTotalLength();
+  p.style.strokeDasharray=L; p.style.strokeDashoffset=L; p.style.strokeLinecap="round";
+  return L;
+});
+
+const scenes=["sA","sB","sC","sD","sE"];
+const B=[[0,72],[72,216],[216,360],[360,504],[504,630]];
+
+/* ---------------- frame function ---------------- */
+window.setT=function(f){
+  let on=-1;
+  for(let i=0;i<5;i++) if(f>=B[i][0]&&f<B[i][1]) on=i;
+  if(f>=630) on=4;
+  scenes.forEach((id,i)=>$(id).classList.toggle("on",i===on));
+
+  /* A */
+  if(f<72){
+    const kb=1.06-.06*eio(seg(f,0,72));
+    $("heroImg").style.transform=`scale(${kb})`;
+    fade($("aBrand"),eo(seg(f,0,10)));
+    const pe=eo(seg(f,9,9)); $("aEye").style.opacity=pe; $("aEye").style.transform=`translateY(${(1-pe)*14}px)`;
+    const l1=eo(seg(f,12,9)); rise($("aL1"),l1);
+    const l2=eo(seg(f,24,9)); rise($("aL2"),l2);
+    const l3=eo(seg(f,36,9)); rise($("aL3"),l3);
+    fade($("aB1"),eo(seg(f,48,6))); fade($("aB2"),eo(seg(f,54,6)));
+  }
+
+  /* B */
+  if(f>=72&&f<216){
+    const ph=eo(seg(f,75,9)); fade($("bBrand"),ph); fade($("bHead"),ph);
+    document.querySelectorAll("#bGrid .card").forEach((c,i)=>{
+      const p=eo(seg(f,81+6*i,12));
+      c.style.opacity=p; c.style.transform=`translateY(${(1-p)*18}px)`;
+    });
+  }
+
+  /* C */
+  if(f>=216&&f<360){
+    const ph=eo(seg(f,219,9)); fade($("cBrand"),ph); fade($("cHead"),ph);
+    const rows=document.querySelectorAll("#cList li");
+    let filled=0;
+    rows.forEach((r,i)=>{
+      const p=eo(seg(f,234+6*i,8));
+      r.style.opacity=p; r.style.transform=`translateX(${(1-p)*22}px)`;
+      filled+=seg(f,234+6*i,8);
+    });
+    $("cProg").style.width=(filled/7*100)+"%";
+    const n=Math.round(filled);
+    $("cCtr").firstChild.textContent=String(n).padStart(2,"0");
+  }
+
+  /* D */
+  if(f>=360&&f<504){
+    fade($("sD"),seg(f,360,9));
+    const ph=eo(seg(f,363,9)); fade($("dBrand"),ph); fade($("dHead"),ph);
+    fade($("dO"),seg(f,372,9));
+    $("dR").style.transform=`scale(${1+1.6*(0.5-0.5*Math.cos(2*Math.PI*f/45))})`;
+    $("dR").style.opacity=0.5*(1-seg(f,372,9));
+    for(let k=0;k<4;k++){
+      const start=384+18*k;
+      const p=eo(seg(f,start,14));
+      $("rt"+k).style.strokeDashoffset=RT[k]*(1-p);
+      const dp=seg(f,start+14,5);
+      const d=$("dd"+k); d.style.opacity=dp; d.style.transform=`scale(${0.4+0.6*eo(dp)})`;
+      const lp=eo(seg(f,start+19,6));
+      const l=$("dl"+k); l.style.opacity=lp; l.style.transform=`translateY(${(1-lp)*10}px)`;
+    }
+  }
+
+  /* E */
+  if(f>=504){
+    const pl=eo(seg(f,510,14)); $("eLogo").style.opacity=pl; $("eLogo").style.transform=`scale(${0.94+0.06*pl})`;
+    rise($("eWord"),eo(seg(f,528,9)),0,-14);
+    rise($("eLine"),eo(seg(f,540,9)),0,-18);
+    rise($("eDom"),eo(seg(f,552,9)),0,-12);
+    fade($("eChips"),eo(seg(f,564,9)));
+  }
+};
+</script>
+</body>
+</html>

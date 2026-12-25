@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowRight, ChevronDown, Menu } from "lucide-react";
 import { BROCHURE_URL, EMAIL, PHONE, PHONE_RAW } from "@/lib/site";
@@ -23,6 +23,17 @@ export function SiteNavbar() {
   const mobile = useRef<HTMLDetailsElement>(null);
   const products = useRef<HTMLDetailsElement>(null);
   const location = useLocation();
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 40);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   useEffect(() => {
     if (mobile.current) mobile.current.open = false;
     if (products.current) products.current.open = false;
@@ -30,7 +41,12 @@ export function SiteNavbar() {
 
   return (
     <header
-      className="sg-header"
+      className={[
+        "sg-header",
+        isScrolled ? "sg-glass" : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
       onKeyDown={(e) => {
         if (e.key !== "Escape") return;
         const open = [products.current, mobile.current].find((item) => item?.open);

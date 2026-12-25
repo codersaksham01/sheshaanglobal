@@ -1475,3 +1475,239 @@ html {
     display: none;
   }
 }
+
+/* ---- 19. Premium B2B section styling ------------------------------------- */
+
+/* Subtle dot grid background for data-rich sections */
+.sg-dot-grid {
+  background-image: radial-gradient(
+    circle,
+    rgba(11, 61, 41, 0.06) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+}
+
+/* Premium stat cards with fintech feel */
+.sg-stat-premium {
+  position: relative;
+  padding: 28px 24px;
+  background: #fff;
+  border: 1px solid var(--sg-border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sg-stat-premium::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--sg-green), var(--sg-gold));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sg-stat-premium:hover::before {
+  transform: scaleX(1);
+}
+.sg-stat-premium:hover {
+  border-color: var(--sg-gold);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px -10px rgba(11, 61, 41, 0.15);
+}
+.sg-stat-premium-value {
+  font: 700 clamp(30px, 2.8vw, 44px)/1 var(--sg-serif);
+  color: var(--sg-green);
+  letter-spacing: -0.02em;
+}
+.sg-stat-premium-label {
+  font-size: 13px;
+  color: var(--sg-muted);
+  margin-top: 6px;
+}
+.sg-stat-premium-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(11, 61, 41, 0.06);
+  color: var(--sg-green);
+  margin-bottom: 16px;
+}
+
+/* Premium product cards */
+.sg-product-card {
+  position: relative;
+  border: 1px solid var(--sg-border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+.sg-product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px -15px rgba(11, 61, 41, 0.18);
+  border-color: var(--sg-gold);
+}
+.sg-product-card .sg-product-img {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+}
+.sg-product-card .sg-product-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sg-product-card:hover .sg-product-img img {
+  transform: scale(1.05);
+}
+.sg-product-card .sg-product-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: rgba(9, 46, 32, 0.82);
+  color: var(--sg-ivory);
+  font: 600 10px/1.2 var(--sg-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  backdrop-filter: blur(4px);
+}
+
+/* Section header with animated underline */
+.sg-section-header {
+  position: relative;
+  display: inline-block;
+}
+.sg-section-header::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--sg-gold), transparent);
+  border-radius: 2px;
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sg-revealed .sg-section-header::after {
+  width: 60px;
+}
+
+/* CTA with premium glow */
+.sg-cta-premium {
+  position: relative;
+  overflow: hidden;
+  background: var(--sg-deep);
+}
+.sg-cta-premium::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(152, 117, 38, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Smooth scroll indicator — top progress as thin line */
+.sg-scroll-progress-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+}
+.sg-scroll-progress-ring:hover {
+  opacity: 1;
+}
+
+/* Premium FAQ accordion */
+.sg-faq-item {
+  border: 1px solid var(--sg-border);
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sg-faq-item:hover {
+  border-color: rgba(152, 117, 38, 0.3);
+}
+.sg-faq-item[open] {
+  border-color: var(--sg-gold);
+  box-shadow: 0 4px 16px -6px rgba(11, 61, 41, 0.1);
+}
+.sg-faq-item summary {
+  padding: 18px 20px;
+  font: 600 15px/1.35 var(--sg-sans);
+  color: var(--sg-ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  list-style: none;
+  transition: color 0.2s ease;
+}
+.sg-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.sg-faq-item summary:hover {
+  color: var(--sg-green);
+}
+.sg-faq-item summary .sg-faq-icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--sg-border);
+  display: grid;
+  place-items: center;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+.sg-faq-item[open] summary .sg-faq-icon {
+  transform: rotate(45deg);
+  background: var(--sg-green);
+  border-color: var(--sg-green);
+  color: #fff;
+}
+.sg-faq-item .sg-faq-body {
+  padding: 0 20px 18px 56px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--sg-muted);
+}
+
+/* ---- 20. Extra responsive tweaks ---------------------------------------- */
+@media (max-width: 640px) {
+  .sg-stat-premium {
+    padding: 20px 18px;
+  }
+  .sg-product-card .sg-product-img {
+    aspect-ratio: 4 / 3;
+  }
+}

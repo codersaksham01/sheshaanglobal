@@ -1,0 +1,929 @@
+diff --git a/paperclip b/paperclip
+deleted file mode 160000
+index e8e7bde..0000000
+--- a/paperclip
++++ /dev/null
+@@ -1 +0,0 @@
+-Subproject commit e8e7bde798ab7cfc70033a843348bc52e64e90db
+diff --git a/src/components/CategoryPage.tsx b/src/components/CategoryPage.tsx
+index d8fa057..3f0457d 100644
+--- a/src/components/CategoryPage.tsx
++++ b/src/components/CategoryPage.tsx
+@@ -80,7 +80,7 @@ export function CategoryPage({ category }: { category: CatalogueCategory }) {
+       href: `/products/${item.categorySlug}/${item.slug}`,
+       image: item.image,
+       hsCode: item.hsCode,
+-      origin: "India",
++      origin: item.originCluster,
+       grades: item.varieties.join(", "),
+       packaging: item.logistics.standardPackaging,
+       productForm: item.specs.primaryGrade,
+diff --git a/src/components/ExportProcess.tsx b/src/components/ExportProcess.tsx
+index ffeec5f..a9ba244 100644
+--- a/src/components/ExportProcess.tsx
++++ b/src/components/ExportProcess.tsx
+@@ -15,32 +15,46 @@ export function ExportProcess({ detailed = false }: { detailed?: boolean }) {
+     <>
+       <style>{`
+         .sg-process {
+-          list-style: none; margin: 28px 0 0; padding: 0;
+-          display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px;
++          list-style: none; margin: 34px 0 0; padding: 0;
++          display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px;
++          position: relative;
++        }
++        .sg-process::before {
++          content: "";
++          position: absolute;
++          top: 18px;
++          left: 6%;
++          right: 6%;
++          height: 1px;
++          background: var(--sg-border);
++          z-index: 0;
+         }
+         .sg-process li {
+-          position: relative; padding: 18px 14px 16px;
+-          border: 1px solid var(--sg-border);
+-          border-top: 2px solid var(--sg-green);
+-          border-radius: 3px;
+-          background: var(--sg-card, #fffdf7);
++          position: relative;
++          z-index: 1;
++          padding: 0 8px;
++          text-align: center;
++          background: transparent;
++          border: 0;
+         }
+         .sg-process li span {
+           display: inline-flex; align-items: center; justify-content: center;
+-          width: 30px; height: 30px; margin-bottom: 12px;
+-          border: 1px solid var(--sg-gold);
+-          border-radius: 2px;
++          width: 36px; height: 36px; margin-bottom: 14px;
++          border: 1px solid var(--sg-border);
++          border-radius: 999px;
+           font: 700 12px/1 var(--sg-serif);
+           font-variant-numeric: tabular-nums;
+           color: var(--sg-gold-text);
+-          background: var(--sg-ivory);
++          background: var(--sg-white, #ffffff);
++          box-shadow: 0 2px 6px rgba(12, 36, 27, 0.06);
+         }
+         .sg-process li strong {
+-          display: block; font: 700 14px/1.35 var(--sg-serif); color: var(--sg-ink);
++          display: block; font: 700 13.5px/1.35 var(--sg-serif); color: var(--sg-ink);
+         }
+-        .sg-process li p { margin: 6px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--sg-muted); }
++        .sg-process li p { margin: 6px 0 0; font-size: 12px; line-height: 1.5; color: var(--sg-muted); }
+         @media (max-width: 1180px) {
+-          .sg-process { grid-template-columns: repeat(4, minmax(0, 1fr)); }
++          .sg-process { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 12px; }
++          .sg-process::before { display: none; }
+         }
+         @media (max-width: 767px) {
+           .sg-process { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+diff --git a/src/components/MarketRegions.tsx b/src/components/MarketRegions.tsx
+index 76db29f..909a741 100644
+--- a/src/components/MarketRegions.tsx
++++ b/src/components/MarketRegions.tsx
+@@ -144,9 +144,9 @@ export function MarketRegions({ compact = false }: { compact?: boolean }) {
+         `}</style>
+         <div className="sg-markets-intro">
+           <p className="sg-home-eyebrow">Global Markets</p>
+-          <h2>Serving Buyers Across the World</h2>
++          <h2>Six trade corridors, three gateway ports</h2>
+           <p className="sg-mock-lead">
+-            Our agricultural commodities are exported to importers, wholesale distributors and food
++            Our agricultural commodities move to importers, wholesale distributors and food
+             manufacturers across six major trade corridors — FOB or CIF from JNPT, Mundra and
+             Chennai.
+           </p>
+@@ -157,8 +157,8 @@ export function MarketRegions({ compact = false }: { compact?: boolean }) {
+         <figure className="sg-markets-map-wrap">
+           <img
+             src={mapImg.src}
+-            width={mapImg.width}
+-            height={mapImg.height}
++            width={720}
++            height={290}
+             loading="lazy"
+             decoding="async"
+             alt="World map marking the international export corridors served from India by Sheshaan Global"
+diff --git a/src/components/RfqModal.tsx b/src/components/RfqModal.tsx
+index 5ecccc6..32c17aa 100644
+--- a/src/components/RfqModal.tsx
++++ b/src/components/RfqModal.tsx
+@@ -3,9 +3,7 @@
+ import React, { useEffect, useState } from "react";
+ import { createPortal } from "react-dom";
+ import { PRODUCTS_CATALOG } from "@/lib/empirical-products";
+-
+-const WHATSAPP_NUMBER = "919527600745";
+-const SALES_EMAIL = "info@sheshaanglobal.com";
++import { company } from "@/lib/company";
+ 
+ interface RfqModalProps {
+   defaultCommodityName?: string;
+@@ -61,7 +59,7 @@ export function RfqModal({
+       "Please share current FOB/CIF pricing, packing specs, and shipment lead time.",
+     ].filter(Boolean);
+ 
+-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
++    return `https://wa.me/${company.whatsappRaw}?text=${encodeURIComponent(lines.join("\n"))}`;
+   };
+ 
+   const modalContent =
+@@ -81,7 +79,7 @@ export function RfqModal({
+               <div className="bg-[#0B3D29] px-6 py-5 text-white">
+                 <div className="flex items-center justify-between">
+                   <span className="text-xs font-bold uppercase tracking-widest text-[#e1c17c]">
+-                    APEDA &amp; FSSAI Verified Export Desk
++                    GST, IEC &amp; CDB Registered Export Desk
+                   </span>
+                   <button
+                     type="button"
+@@ -96,15 +94,15 @@ export function RfqModal({
+                   Request Official FOB / CIF Export Quotation
+                 </h2>
+                 <p className="mt-1 text-xs text-slate-300">
+-                  Direct response from our Maharashtra trade desk (+91 81499 09546) within 4
+-                  business hours.
++                  Response from our Maharashtra trade desk ({company.phone}) on working days,
++                  within 24 hours.
+                 </p>
+               </div>
+ 
+               <div className="space-y-4 p-6 text-left">
+                 <div>
+                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-600">
+-                    Select Export Commodity (49 Lines)
++                    Select Export Commodity
+                   </label>
+                   <select
+                     value={commodity}
+@@ -190,10 +188,10 @@ export function RfqModal({
+                     onClick={() => setIsOpen(false)}
+                     className="inline-flex flex-1 items-center justify-center rounded-full bg-[#25D366] px-5 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#1da851]"
+                   >
+-                    Send RFQ via WhatsApp (+91 95276 00745)
++                    Send RFQ via WhatsApp ({company.whatsapp})
+                   </a>
+                   <a
+-                    href={`mailto:${SALES_EMAIL}?subject=${encodeURIComponent(
++                    href={`mailto:${company.email}?subject=${encodeURIComponent(
+                       `B2B Export RFQ: ${commodity} (HS ${hsCode})`,
+                     )}`}
+                     className="inline-flex items-center justify-center rounded-full border border-slate-300 px-4 py-3 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+diff --git a/src/components/category/CatalogueToolbar.tsx b/src/components/category/CatalogueToolbar.tsx
+index 802b1df..803e23a 100644
+--- a/src/components/category/CatalogueToolbar.tsx
++++ b/src/components/category/CatalogueToolbar.tsx
+@@ -49,7 +49,7 @@ export function CatalogueToolbar({
+             {heading} <em>Specifications &amp; Supply</em>
+           </h2>
+           <p className="cat-count" role="status">
+-            Showing {filteredCount} of {totalCount} verified commodities
++            Showing {filteredCount} of {totalCount} catalogued lines
+           </p>
+         </div>
+         <div className="cat-toolbar-actions">
+diff --git a/src/components/category/CommodityProductCard.tsx b/src/components/category/CommodityProductCard.tsx
+index 41b3e26..f473626 100644
+--- a/src/components/category/CommodityProductCard.tsx
++++ b/src/components/category/CommodityProductCard.tsx
+@@ -37,7 +37,7 @@ export function CommodityProductCard({
+       >
+         <img
+           src={imageSrc}
+-          alt={`${item.name} — Indian export commodity`}
++          alt={`${item.name} (${item.hsCode || "HS confirmed per product"}) — ${item.origin || "India"} — Sheshaan Global`}
+           width="600"
+           height="400"
+           loading="lazy"
+diff --git a/src/corporate.css b/src/corporate.css
+index 3a4b4fc..c6c7390 100644
+--- a/src/corporate.css
++++ b/src/corporate.css
+@@ -235,8 +235,7 @@ body {
+ .sg-home h1,
+ .sg-home h2,
+ .sg-home h3,
+-.sg-home h4,
+-.sg-footer h2 {
++.sg-home h4 {
+   font-family: var(--sg-serif);
+   color: var(--sg-green);
+   letter-spacing: -0.01em;
+@@ -864,8 +863,7 @@ html {
+ .sg-home h2,
+ .sg-home h3,
+ .sg-home h4,
+-.sg-inquiry-title,
+-.sg-footer h2 {
++.sg-inquiry-title {
+   font-family: var(--sg-serif);
+   letter-spacing: -0.01em;
+   font-weight: 700;
+@@ -1274,7 +1272,7 @@ html {
+     gap: 5px 10px;
+     font-size: 12px;
+   }
+-  .sg-utility span,
++  .sg-utility .sg-utility-tag,
+   .sg-utility a[href^="mailto:"] {
+     display: none;
+   }
+@@ -2063,7 +2061,7 @@ html {
+   }
+ }
+ .sg-footer-grid {
+-  grid-template-columns: 1.4fr 1fr 1.05fr 1.05fr 1.1fr;
++  grid-template-columns: 1.3fr 1fr 1fr 1.1fr;
+   gap: clamp(14px, 2vw, 36px);
+ }
+ .sg-footer .sg-footer-grid .sg-button {
+@@ -2078,8 +2076,13 @@ html {
+   margin-bottom: 5px;
+ }
+ .sg-footer h2 {
+-  font-size: 15px;
+-  letter-spacing: 0;
++  font-family: var(--sg-sans);
++  font-size: 12px;
++  font-weight: 600;
++  letter-spacing: 0.16em;
++  text-transform: uppercase;
++  color: var(--sg-ivory);
++  opacity: 0.82;
+ }
+ .sg-footer p,
+ .sg-footer a,
+diff --git a/src/lib/category-content.ts b/src/lib/category-content.ts
+index a062f7b..0f9697b 100644
+--- a/src/lib/category-content.ts
++++ b/src/lib/category-content.ts
+@@ -131,12 +131,12 @@ export const CATEGORY_CONFIGS: Record<PortfolioFilter, CategoryConfig> = {
+     slug: "pulses-legumes",
+     seoTitle: "Pulses & Legumes Exporter from India | Sheshaan Global",
+     metaDescription:
+-      "Explore Indian-origin chickpeas, lentils, beans and pulses for international bulk procurement. Request buyer-specific specifications, packaging and export quotations.",
++      "Indian-origin chickpeas, lentils, beans and pulses for international bulk procurement. Request buyer-specific specifications, packaging and export quotations.",
+     eyebrow: "Indian Agricultural Commodities",
+     heading: "Pulses & Legumes",
+     subtitle: "Bulk Supply for International Markets",
+     heroDescription:
+-      "Explore our portfolio of Indian-origin pulses and legumes, including chickpeas, lentils and beans, available for bulk procurement with buyer-specific grades, packaging and quality requirements.",
++      "Indian-origin pulses and legumes — chickpeas, lentils, beans — for bulk procurement, with buyer-specific grades, packaging and quality requirements.",
+     heroImage: "products/pulses-legumes.webp",
+     overviewParagraphs: [
+       "Sheshaan Global supplies a diverse range of Indian-origin pulses and legumes—including Kabuli and Desi chickpeas, pigeon peas (Toor Dal), green mung beans, black matpe (Urad Dal), red lentils, kidney beans, cowpeas and split dals—to international food manufacturers, wholesale distributors, commodity traders and retail packers.",
+@@ -286,7 +286,7 @@ export const CATEGORY_CONFIGS: Record<PortfolioFilter, CategoryConfig> = {
+     heading: "Rice",
+     subtitle: "Basmati & Non-Basmati Bulk Supply",
+     heroDescription:
+-      "Explore our Indian rice export portfolio, covering aged 1121 and 1509 Basmati alongside Non-Basmati varieties in raw, steam, parboiled and golden sella forms.",
++      "Indian rice export portfolio: aged 1121 and 1509 Basmati plus non-basmati varieties in raw, steam, parboiled and golden sella forms.",
+     heroImage: "products/rice.webp",
+     overviewParagraphs: [
+       "Sheshaan Global coordinates bulk exports of Indian Basmati and Non-Basmati rice for international importers, wholesale distributors, foodservice groups and private-label brands. Our portfolio includes long-grain aromatic varieties such as 1121, 1509 and Pusa Basmati alongside high-demand Non-Basmati lines including IR64, Sona Masoori, PR11 and Swarna.",
+@@ -415,7 +415,7 @@ export const CATEGORY_CONFIGS: Record<PortfolioFilter, CategoryConfig> = {
+     heading: "Whole & Ground Spices",
+     subtitle: "Origin-Sourced Spices & Culinary Botanicals",
+     heroDescription:
+-      "Explore Indian whole, crushed and ground spices—including cumin, turmeric, coriander, black pepper, green cardamom and red chillies—sourced around your purity, oil and residue requirements.",
++      "Whole, crushed and ground Indian spices — cumin, turmeric, coriander, black pepper, green cardamom, red chillies — sourced to your purity, oil and residue requirements.",
+     heroImage: "products/spices.webp",
+     overviewParagraphs: [
+       "Sheshaan Global exports a comprehensive portfolio of Indian whole spices, ground powders, herbs and culinary seeds to food processors, spice packers, seasoning manufacturers and wholesale importers. Core lines include Unjha cumin, Sangli and Erode turmeric, Guntur and Byadgi chillies, Malabar black pepper, Idukki green cardamom, Kota coriander and fenugreek.",
+@@ -799,7 +799,7 @@ export const CATEGORY_CONFIGS: Record<PortfolioFilter, CategoryConfig> = {
+     heading: "Grains & Cereals",
+     subtitle: "Milling Grains, Maize & Traditional Millets",
+     heroDescription:
+-      "Explore our Indian grains and cereals portfolio—including milling and durum wheat, non-GMO yellow maize, sorghum, bajra, ragi, barley and amaranth—for food and industrial procurement.",
++      "Indian grains and cereals: milling and durum wheat, non-GMO yellow maize, sorghum, bajra, ragi, barley and amaranth, for food and industrial procurement.",
+     heroImage: "products/grains-cereals.webp",
+     overviewParagraphs: [
+       "Sheshaan Global coordinates bulk supply of Indian grains and cereals for flour millers, food manufacturers, animal-feed formulators and commodity distributors. Our portfolio spans milling and durum wheat, non-GMO yellow maize (corn), sorghum (jowar), pearl millet (bajra), finger millet (ragi), barley, quinoa and amaranth (rajgira).",
+@@ -905,7 +905,7 @@ export const CATEGORY_CONFIGS: Record<PortfolioFilter, CategoryConfig> = {
+     heading: "Oilseeds",
+     subtitle: "Hulled, Natural & Sortex-Cleaned Oilseeds",
+     heroDescription:
+-      "Explore our Indian oilseeds catalogue—including white and black sesame, non-GMO soybeans, mustard seeds, flaxseed, chia seeds, pumpkin seeds and castor seeds—for oil crushing, bakery and food processing.",
++      "Indian oilseeds: white and black sesame, non-GMO soybeans, mustard, flax, chia, pumpkin and castor seeds, for oil crushing, bakery and food processing.",
+     heroImage: "products/oilseeds.webp",
+     overviewParagraphs: [
+       "Sheshaan Global supplies Indian-origin oilseeds to international oil crushers, tahini and bakery manufacturers, condiment producers and food ingredient importers. Our range covers natural and hulled white sesame, black sesame, non-GMO yellow soybeans, black/brown and yellow mustard seeds, flaxseed (linseed), chia seeds, pumpkin seeds, watermelon seeds and castor seeds.",
+@@ -1017,7 +1017,7 @@ export const CATEGORY_CONFIGS: Record<PortfolioFilter, CategoryConfig> = {
+     heading: "Other Agricultural Commodities",
+     subtitle: "Coconuts, Sweeteners, Beverages & Specialty Agro Products",
+     heroDescription:
+-      "Explore our specialty Indian agricultural portfolio—including CDB-registered mature brown coconuts, chemical-free jaggery, cane sugar, tea, green coffee beans, guar gum and psyllium husk.",
++      "Specialty Indian agricultural portfolio: CDB-registered mature brown coconuts, Kolhapur jaggery, cane sugar, tea, green coffee, guar gum and psyllium husk.",
+     heroImage: "products/other-commodities.webp",
+     overviewParagraphs: [
+       "Beyond staple grains, pulses and spices, Sheshaan Global exports a curated range of Indian agricultural commodities for food, beverage and industrial buyers. Key offerings include Coconut Development Board (CDB) registered mature semi-husked coconuts from Pollachi and coastal Karnataka, chemical-free Kolhapur jaggery, ICUMSA cane sugar, Assam/Darjeeling/Nilgiri tea, Arabica and Robusta green coffee beans, guar gum powder and psyllium husk.",
+@@ -1038,7 +1038,7 @@ export const CATEGORY_CONFIGS: Record<PortfolioFilter, CategoryConfig> = {
+       },
+       {
+         title: "Export Documentation",
+-        detail: "CDB/APEDA/FSSAI compliance and shipment-specific certificates.",
++        detail: "CDB registration (coconuts), GST & IEC registrations and shipment-specific certificates.",
+       },
+     ],
+     specMatrix: [
+diff --git a/src/lib/master-catalog-data.ts b/src/lib/master-catalog-data.ts
+index 4f7640c..78e0112 100644
+--- a/src/lib/master-catalog-data.ts
++++ b/src/lib/master-catalog-data.ts
+@@ -1092,7 +1092,7 @@ export const MASTER_COMMODITIES: MasterCommoditySpec[] = [
+       "Sortex purity 99.9%, moisture max 11.0%, zero live insect infestation, uniform ivory white color",
+     exportRegions: "GCC (UAE, Saudi Arabia, Oman, Qatar), UK, USA, Singapore, Malaysia, Canada",
+     complianceNotes:
+-      "APEDA & FSSAI certified, fumigated under NSPM-12, pesticide residues compliant with Codex/EU MRLs",
++      "DGFT IEC & GST registered export; fumigated under NSPM-12, pesticide residues compliant with Codex/EU MRLs",
+   },
+   {
+     id: 59,
+@@ -1130,7 +1130,7 @@ export const MASTER_COMMODITIES: MasterCommoditySpec[] = [
+       "Purity 99.8%, moisture max 10.5%, caliber size 3.2mm - 3.8mm, zero stones/mud balls",
+     exportRegions: "Europe, USA, UAE, Saudi Arabia, Japan, Vietnam, Southeast Asia",
+     complianceNotes:
+-      "Non-GMO verified, tested for organophosphate & carbamate pesticide residues, APEDA registered",
++      "Non-GMO verified, tested for organophosphate & carbamate pesticide residues, DGFT IEC & GST registered export",
+   },
+   {
+     id: 61,
+@@ -1149,7 +1149,7 @@ export const MASTER_COMMODITIES: MasterCommoditySpec[] = [
+       "Sortex clean 99.9%, moisture max 10.5%, zero synthetic food colors or added mineral oils",
+     exportRegions: "GCC, United Kingdom, USA, Canada, Australia, South Africa",
+     complianceNotes:
+-      "APEDA/FSSAI accredited, free from live insects and animal filth, packed in food-grade multi-wall bags",
++      "Free from live insects and animal filth, packed in food-grade multi-wall bags; DGFT IEC & GST registered export",
+   },
+   {
+     id: 62,
+@@ -1189,7 +1189,7 @@ export const MASTER_COMMODITIES: MasterCommoditySpec[] = [
+       "Moisture max 7.0%, zero synthetic tartrazine, free-flowing without caking agents",
+     exportRegions: "Middle East, UK, USA, Canada, Australia, Singapore, New Zealand",
+     complianceNotes:
+-      "FSSAI & Spices Board of India approved, steam-sterilized on request, allergen declarations provided",
++      "Spices Board of India registered; steam-sterilized on request, allergen declarations provided",
+   },
+   {
+     id: 64,
+@@ -1249,7 +1249,7 @@ export const MASTER_COMMODITIES: MasterCommoditySpec[] = [
+       "Acidity min 14.0%, moisture max 8.0%, zero added starch or citric acid crystals, natural tangy aroma",
+     exportRegions: "GCC, United Kingdom, USA, Canada, Malaysia, Mauritius",
+     complianceNotes:
+-      "FSSAI compliant, sulfur dioxide <50 ppm (or SO2-free natural), certified non-GMO",
++      "Sulfur dioxide <50 ppm (or SO2-free natural), certified non-GMO; Spices Board of India registered",
+   },
+   {
+     id: 67,
+@@ -1326,7 +1326,7 @@ export const MASTER_COMMODITIES: MasterCommoditySpec[] = [
+       "Moisture max 8.0%, zero spent material or added husk, steam-treated, micro limits compliant",
+     exportRegions: "UK, UAE, Saudi Arabia, USA, Canada, East Africa",
+     complianceNotes:
+-      "Certified 100% pure spice blend, FSSAI approved, batch GC-MS tested for volatile oil integrity",
++      "100% pure spice blend, Spices Board of India registered; batch GC-MS tested for volatile oil integrity",
+   },
+   {
+     id: 71,
+@@ -1403,7 +1403,7 @@ export const MASTER_COMMODITIES: MasterCommoditySpec[] = [
+       "Moisture max 9.0%, seedless ratio >99%, free from blackening or caramelization",
+     exportRegions: "USA, Germany, UK, France, UAE, Japan, Canada",
+     complianceNotes:
+-      "FSSAI accredited, organic NPOP / USDA NOP certified lots available, free from artificial preservatives",
++      "Organic NPOP / USDA NOP certified lots available on request, free from artificial preservatives",
+   },
+   {
+     id: 75,
+@@ -1422,7 +1422,7 @@ export const MASTER_COMMODITIES: MasterCommoditySpec[] = [
+       "Pre-cooled to +6°C to +8°C, relative humidity 85–90%, ventilated corrugated cartons (5kg / 10kg)",
+     exportRegions: "GCC (Dubai, Doha, Kuwait, Riyadh), UK, Singapore, Malaysia",
+     complianceNotes:
+-      "APEDA certified, Phytosanitary certificate issued with zero fruit fly quarantine declaration",
++      "DGFT IEC & GST registered; Phytosanitary certificate issued with zero fruit fly quarantine declaration",
+   },
+   {
+     id: 76,
+@@ -1460,7 +1460,7 @@ export const MASTER_COMMODITIES: MasterCommoditySpec[] = [
+       "Purity 99.8% sortex, swelling index >30 ml/g within 5 minutes, zero grit or sandy residue",
+     exportRegions: "UAE, Saudi Arabia, Kuwait, UK, Malaysia, Singapore, Thailand, Canada",
+     complianceNotes:
+-      "FSSAI export clearance, micro tested for beverage industry compliance (zero pathogens)",
++      "DGFT IEC & GST registered; micro tested for beverage industry compliance (zero pathogens)",
+   },
+   {
+     id: 78,
+@@ -1657,7 +1657,7 @@ export const MASTER_COMMODITIES: MasterCommoditySpec[] = [
+       "Moisture max 6.5%, brilliant vivid green appearance, zero yellowed/brown flakes, microbiological safety guaranteed",
+     exportRegions: "USA, UK, Germany, Netherlands, UAE, Australia, Japan",
+     complianceNotes:
+-      "Metal detected (Ferrous 1.0mm, Non-ferrous 1.2mm, SS 1.5mm), FSSAI & ISO 22000 compliant",
++      "Metal detected (Ferrous 1.0mm, Non-ferrous 1.2mm, SS 1.5mm); ISO 22000 & HACCP process controls",
+   },
+   {
+     id: 88,
+@@ -1717,7 +1717,7 @@ export const MASTER_COMMODITIES: MasterCommoditySpec[] = [
+       "Cold-chain pre-cooled to +4°C, packed in ventilated micro-perforated bags, air-freighted within 24 hours of harvest",
+     exportRegions: "UAE (Dubai/Abu Dhabi), Qatar, Bahrain, UK, Singapore",
+     complianceNotes:
+-      "APEDA certified, Phytosanitary certificate, zero chemical residue on fresh herbs",
++      "DGFT IEC & GST registered; Phytosanitary certificate per shipment, zero chemical residue on fresh herbs",
+   },
+   {
+     id: 91,
+@@ -1838,7 +1838,7 @@ export const MASTER_COMMODITIES: MasterCommoditySpec[] = [
+       "Whole intact leaves >90%, moisture max 9.0%, warm cinnamon-clove aromatic fragrance, zero mold",
+     exportRegions: "GCC, United Kingdom, USA, Canada, South Africa, Australia",
+     complianceNotes:
+-      "FSSAI & Spices Board compliant, phytosanitary certified, free from weed foliage",
++      "Spices Board of India registered; Phytosanitary certificate, free from weed foliage",
+   },
+   {
+     id: 97,
+@@ -1858,7 +1858,7 @@ export const MASTER_COMMODITIES: MasterCommoditySpec[] = [
+       "Moisture max 7.0%, intense signature aroma, vibrant dark green leaves without yellowing, sortex cleaned",
+     exportRegions: "Middle East, UK, USA, Canada, Australia, Singapore, New Zealand",
+     complianceNotes:
+-      "FSSAI export approved, tested for microbiological count and pesticide residues, vacuum packed",
++      "DGFT IEC & GST registered; tested for microbiological count and pesticide residues, vacuum packed",
+   },
+   {
+     id: 98,
+@@ -1919,7 +1919,7 @@ export const MASTER_COMMODITIES: MasterCommoditySpec[] = [
+       "Purity 99.9%, moisture max 6.8%, uniform ivory-cream color, vacuum packed with nitrogen flush",
+     exportRegions: "Middle East, UK, European Union, USA, Southeast Asia",
+     complianceNotes:
+-      "FSSAI certified, microbiological test certificate (Salmonella & E. coli absent), free from rancidity",
++      "DGFT IEC & GST registered; microbiological test certificate (Salmonella & E. coli absent), free from rancidity",
+   },
+   {
+     id: 101,
+@@ -2000,7 +2000,7 @@ export const MASTER_COMMODITIES: MasterCommoditySpec[] = [
+       "Size 45–65mm, moisture max 12.5%, TSS >12° Brix, 25kg white leno mesh bags, +1°C to +2°C reefer stowage",
+     exportRegions: "Middle East (UAE, Saudi Arabia, Kuwait), Europe, Southeast Asia",
+     complianceNotes:
+-      "APEDA certified, phytosanitary clearance, fumigation certified, non-GMO export consignment",
++      "DGFT IEC & GST registered; Phytosanitary certificate and fumigation certificate per shipment, non-GMO export consignment",
+   },
+   {
+     id: 105,
+diff --git a/src/routes/about.tsx b/src/routes/about.tsx
+index cff5e83..b4e3f66 100644
+--- a/src/routes/about.tsx
++++ b/src/routes/about.tsx
+@@ -39,8 +39,7 @@ import operationsPortrait from "@/assets/team-juned-barade.jpg";
+ import commercialPortrait from "@/assets/team-saksham-singh.jpg";
+ import aboutHeroLogo from "@/assets/about-hero-logo.jpg";
+ import { company } from "@/lib/company";
+-import { MASTER_COMMODITIES } from "@/lib/master-catalog-data";
+-import { matchPortfolio, portfolio, portfolioLink } from "@/lib/portfolio";
++import { portfolio, portfolioLink } from "@/lib/portfolio";
+ import { sheshaanImage } from "@/lib/sheshaan-images";
+ import { buildPageHead } from "@/lib/seo";
+ 
+@@ -634,13 +633,7 @@ function AboutPage() {
+                 <div>
+                   <h3>{item.name}</h3>
+                   <p>{item.examples}</p>
+-                  <strong>
+-                    {
+-                      MASTER_COMMODITIES.filter((product) => matchPortfolio(product, item.filters))
+-                        .length
+-                    }{" "}
+-                    catalogue entries
+-                  </strong>
++                  <strong>Verified catalogue entries</strong>
+                 </div>
+               </a>
+             ))}
+diff --git a/src/routes/products.indian-basmati-rice.tsx b/src/routes/products.indian-basmati-rice.tsx
+index d575709..91dac7a 100644
+--- a/src/routes/products.indian-basmati-rice.tsx
++++ b/src/routes/products.indian-basmati-rice.tsx
+@@ -74,7 +74,7 @@ const FAQS = [
+   {
+     question: "Do you offer private-label buyer branding on rice packaging?",
+     answer:
+-      "Yes. We support custom cylindrical gravure printing on BOPP laminated bags, non-woven fabric bags, and premium jute bags in 1kg, 5kg, 10kg, 20kg, 25kg, and 50kg sizes with complete buyer brand artwork.",
++      "Yes. We support custom cylindrical gravure printing on BOPP laminated, non-woven fabric, and jute bags in 1kg, 5kg, 10kg, 20kg, 25kg, and 50kg sizes, with complete buyer brand artwork.",
+   },
+   {
+     question: "Which pre-shipment inspections are conducted on rice consignments?",
+@@ -96,7 +96,15 @@ export const Route = createFileRoute("/products/indian-basmati-rice")({
+       { property: "og:description", content: DESCRIPTION },
+       { property: "og:type", content: "product" },
+       { property: "og:url", content: CANONICAL_URL },
+-      { property: "og:image", content: "https://www.sheshaanglobal.com/assets/prod-rice.jpg" },
++      { property: "og:image", content: OG_IMAGE },
++      {
++        property: "og:image:alt",
++        content: "1121 aged basmati rice — Sheshaan Global",
++      },
++      { name: "twitter:card", content: "summary_large_image" },
++      { name: "twitter:title", content: TITLE },
++      { name: "twitter:description", content: DESCRIPTION },
++      { name: "twitter:image", content: OG_IMAGE },
+     ],
+     links: [{ rel: "canonical", href: CANONICAL_URL }],
+     scripts: [
+@@ -144,7 +152,7 @@ function BasmatiRicePage() {
+         <div className="mx-auto max-w-7xl">
+           <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-amber-400">
+             <ShieldCheck className="h-4 w-4" />
+-            Aged 2+ Years • 8.35mm+ Average Grain Length • DNA Tested
++            12-24 Month Aged Crop • 8.35mm Average Grain Length • Double Sortexed
+           </div>
+           <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl max-w-4xl leading-tight">
+             Indian Basmati Rice Exporter: 1121, 1509, Sugandha &amp; Parboiled Sella
+@@ -153,9 +161,24 @@ function BasmatiRicePage() {
+             Request a Quote <ArrowRight size={17} />
+           </Link>
+           <p className="mt-6 text-lg text-slate-200 max-w-3xl leading-relaxed">
+-            <strong>Sheshaan Global is a trusted Indian exporter of premium aged Basmati rice</strong>, supplying 1121 Steam, Golden Sella, Creamy Sella, and 1509 varieties to wholesale food importers across Saudi Arabia, UAE, Iraq, UK, and North America.
++            <strong>Sheshaan Global exports Indian aged basmati rice</strong> — 1121 steam, golden
++            sella, creamy sella and 1509 lines — sourced from Karnal and Kurukshetra (Haryana) and
++            Amritsar (Punjab) in the Indo-Gangetic rice belt, milled to a minimum 8.35mm average
++            grain length and shipped to importers across the Gulf, UK and North America.
+           </p>
+ 
++          <div className="mt-8 rounded-2xl border border-white/15 bg-white/10 p-3">
++            <img
++              src={OG_IMAGE.replace(SITE_URL, "")}
++              alt="1121 aged basmati rice — Sheshaan Global"
++              width={900}
++              height={600}
++              loading="eager"
++              decoding="async"
++              className="aspect-[3/2] w-full max-w-2xl object-cover"
++            />
++          </div>
++
+           <div className="mt-8 flex flex-wrap gap-4">
+             <a
+               href={waUrl}
+@@ -181,6 +204,20 @@ function BasmatiRicePage() {
+             </p>
+           </div>
+ 
++          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
++            <p className="text-sm text-slate-600">
++              Need the full empirical spec sheet — moisture, purity, crop calendar, 20/40ft load
++              matrix and container calculator?
++            </p>
++            <Link
++              to="/products/$category/$slug"
++              params={{ category: "grains-pulses", slug: "basmati-rice-exporter-india" }}
++              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-800 hover:border-[#173B28] hover:text-[#173B28]"
++            >
++              Open Full Basmati Spec Sheet <ArrowRight className="h-3.5 w-3.5" />
++            </Link>
++          </div>
++
+           <div className="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+             <div className="bg-slate-100 px-6 py-4 border-b border-slate-200">
+               <h3 className="font-bold text-slate-800 text-sm uppercase tracking-wider">
+@@ -291,14 +328,17 @@ function BasmatiRicePage() {
+             {FAQS.map((faq, idx) => (
+               <div key={faq.question} className="p-6">
+                 <button
++                  type="button"
+                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
++                  aria-expanded={openFaq === idx}
++                  aria-controls={`basmati-faq-${idx}`}
+                   className="flex w-full items-center justify-between text-left font-semibold text-slate-900 focus:outline-none"
+                 >
+                   <span className="text-base sm:text-lg">{faq.question}</span>
+                   <ChevronDown className={`h-5 w-5 text-slate-500 transition-transform ${openFaq === idx ? "rotate-180 text-blue-600" : ""}`} />
+                 </button>
+                 {openFaq === idx && (
+-                  <div className="mt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
++                  <div id={`basmati-faq-${idx}`} className="mt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                     {faq.answer}
+                   </div>
+                 )}
+diff --git a/src/routes/products.pulses-lentils-exporter.tsx b/src/routes/products.pulses-lentils-exporter.tsx
+index 0c3c110..c2dfcc2 100644
+--- a/src/routes/products.pulses-lentils-exporter.tsx
++++ b/src/routes/products.pulses-lentils-exporter.tsx
+@@ -18,27 +18,35 @@ import {
+   buildWhatsAppUrl,
+ } from "@/lib/site";
+ import { SITE_NAME, SITE_URL } from "@/lib/seo";
++import { company } from "@/lib/company";
+ 
+ const CANONICAL_URL = `${SITE_URL}/products/pulses-lentils-exporter`;
+-const TITLE = "Pulses & Lentils Exporter in India | Chickpeas & Dals Bulk Supplier — Sheshaan Global";
++const OG_IMAGE = `${SITE_URL}/assets/products/pulses-dal.jpg`;
++const TITLE = "Pulses & Lentils Exporter in India | Kabuli & Toor Dal | Sheshaan Global";
+ const DESCRIPTION =
+-  "Leading Indian pulses and lentils exporter. Sortex-cleaned Kabuli chickpeas (42-44, 44-46 count), Desi chickpeas, Toor dal (pigeon peas), red lentils (Masoor) & Moong dal. 99.5% purity, packed in 25kg/50kg PP bags, 24 MT/20ft FCL.";
++  "Indian pulses exporter: sortex-cleaned Kabuli chickpeas, Toor dal, red lentils & moong. 99.5% purity, moisture <12%, 25kg/50kg PP bags, 24 MT per 20ft FCL. IEC & GST registered.";
+ 
+ const PRODUCT_JSONLD = {
+-  "@context": "https://schema.org/",
++  "@context": "https://schema.org",
+   "@type": "Product",
+-  "@id": "https://www.sheshaanglobal.com/products/pulses-lentils-exporter/#product",
+-  "name": "Indian Export Grade Pulses & Lentils (Chickpeas, Toor Dal, Lentils)",
+-  "image": [
+-    "https://www.sheshaanglobal.com/assets/prod-pulses.jpg",
+-  ],
++  "@id": `${CANONICAL_URL}#product`,
++  name: "Indian Export-Grade Pulses & Lentils (Chickpeas, Toor Dal, Lentils)",
++  image: [OG_IMAGE],
+   "description":
+     "Sortex-cleaned Indian pulses, Kabuli chickpeas, split pigeon peas, red lentils, and yellow peas. Graded for international food processors, distributors, and canning industries.",
+   "sku": "SG-IND-PULS-07132000",
+   "mpn": "07132000",
+-  "category": "Agricultural Produce > Grains & Pulses",
+-  "brand": { "@type": "Brand", "name": "Sheshaan Global" },
++  "category": "Grains & Pulses",
++  "brand": { "@type": "Brand", "name": SITE_NAME },
+   "countryOfOrigin": { "@type": "Country", "name": "India" },
++  "offers": {
++    "@type": "Offer",
++    priceCurrency: "INR",
++    price: 0,
++    availability: "https://schema.org/InStock",
++    url: CANONICAL_URL,
++    seller: { "@id": `${SITE_URL}/#corporation` },
++  },
+   "additionalProperty": [
+     { "@type": "PropertyValue", name: "HS Codes", value: "071320 (Chickpeas), 071360 (Pigeon Peas), 071340 (Lentils)" },
+     { "@type": "PropertyValue", name: "Purity & Quality", value: "Sortex Cleaned 99.5% Purity, Moisture < 12%" },
+@@ -72,13 +80,21 @@ export const Route = createFileRoute("/products/pulses-lentils-exporter")({
+     meta: [
+       { title: TITLE },
+       { name: "description", content: DESCRIPTION },
+-      { name: "keywords", content: "pulses exporter in india, chickpeas bulk supplier, kabuli chana export, indian lentils exporter, toor dal wholesale India, pulses board certified" },
++      { name: "keywords", content: "pulses exporter in india, chickpeas bulk supplier, kabuli chana export, indian lentils exporter, toor dal wholesale india, masoor dal export mundra" },
+       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
+       { property: "og:title", content: TITLE },
+       { property: "og:description", content: DESCRIPTION },
+       { property: "og:type", content: "product" },
+       { property: "og:url", content: CANONICAL_URL },
+-      { property: "og:image", content: "https://www.sheshaanglobal.com/assets/prod-pulses.jpg" },
++      { property: "og:image", content: OG_IMAGE },
++      {
++        property: "og:image:alt",
++        content: "Pulses & lentils — Sheshaan Global",
++      },
++      { name: "twitter:card", content: "summary_large_image" },
++      { name: "twitter:title", content: TITLE },
++      { name: "twitter:description", content: DESCRIPTION },
++      { name: "twitter:image", content: OG_IMAGE },
+     ],
+     links: [{ rel: "canonical", href: CANONICAL_URL }],
+     scripts: [
+@@ -134,9 +150,23 @@ function PulsesProductPage() {
+             Request a Quote <ArrowRight size={17} />
+           </Link>
+           <p className="mt-6 text-lg text-slate-200 max-w-3xl leading-relaxed">
+-            <strong>Sheshaan Global is an established exporter of Indian pulses and lentils</strong>, delivering machine-cleaned and sortex-graded Kabuli chickpeas, Toor dal, red lentils, and moong beans to wholesale buyers across the GCC, Africa, and Asia.
++            <strong>Sheshaan Global exports Indian pulses and lentils</strong> — machine-cleaned,
++            sortex-graded Kabuli chickpeas, Toor dal, red lentils and moong — shipped in 25kg/50kg
++            PP bags to wholesale buyers across the GCC, Africa and Asia.
+           </p>
+ 
++          <div className="mt-8 rounded-2xl border border-white/15 bg-white/10 p-3">
++            <img
++              src={OG_IMAGE.replace(SITE_URL, "")}
++              alt="Pulses & lentils — Sheshaan Global"
++              width={900}
++              height={600}
++              loading="eager"
++              decoding="async"
++              className="aspect-[3/2] w-full max-w-2xl object-cover"
++            />
++          </div>
++
+           <div className="mt-8 flex flex-wrap gap-4">
+             <a
+               href={waUrl}
+@@ -162,6 +192,20 @@ function PulsesProductPage() {
+             </p>
+           </div>
+ 
++          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
++            <p className="text-sm text-slate-600">
++              Need the full empirical spec sheet — moisture, purity, crop calendar, 20/40ft load
++              matrix and container calculator?
++            </p>
++            <Link
++              to="/products/$category/$slug"
++              params={{ category: "grains-pulses", slug: "split-pulses-dal-exporter-india" }}
++              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-800 hover:border-[#173B28] hover:text-[#173B28]"
++            >
++              Open Full Pulses Spec Sheet <ArrowRight className="h-3.5 w-3.5" />
++            </Link>
++          </div>
++
+           <div className="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+             <div className="bg-slate-100 px-6 py-4 border-b border-slate-200">
+               <h3 className="font-bold text-slate-800 text-sm uppercase tracking-wider">
+@@ -218,14 +262,20 @@ function PulsesProductPage() {
+             {FAQS.map((faq, idx) => (
+               <div key={faq.question} className="p-6">
+                 <button
++                  type="button"
+                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
++                  aria-expanded={openFaq === idx}
++                  aria-controls={`pulses-faq-${idx}`}
+                   className="flex w-full items-center justify-between text-left font-semibold text-slate-900 focus:outline-none"
+                 >
+                   <span className="text-base sm:text-lg">{faq.question}</span>
+                   <ChevronDown className={`h-5 w-5 text-slate-500 transition-transform ${openFaq === idx ? "rotate-180 text-blue-600" : ""}`} />
+                 </button>
+                 {openFaq === idx && (
+-                  <div className="mt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
++                  <div
++                    id={`pulses-faq-${idx}`}
++                    className="mt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3"
++                  >
+                     {faq.answer}
+                   </div>
+                 )}
+diff --git a/src/routes/products.spices-masalas-exporter.tsx b/src/routes/products.spices-masalas-exporter.tsx
+index 2b0abd7..9f3d3ae 100644
+--- a/src/routes/products.spices-masalas-exporter.tsx
++++ b/src/routes/products.spices-masalas-exporter.tsx
+@@ -1,44 +1,41 @@
+ import { createFileRoute, Link } from "@tanstack/react-router";
+ import { useState } from "react";
+-import {
+-  ShieldCheck,
+-  Package,
+-  Ship,
+-  Thermometer,
+-  Calendar,
+-  CheckCircle2,
+-  FileText,
+-  Phone,
+-  ArrowRight,
+-  ChevronDown,
+-} from "lucide-react";
++import { ShieldCheck, Phone, ArrowRight, ChevronDown } from "lucide-react";
+ import {
+   ORGANIZATION_JSONLD,
+   buildFaqPageSchema,
+   buildWhatsAppUrl,
+ } from "@/lib/site";
+ import { SITE_NAME, SITE_URL } from "@/lib/seo";
++import { company } from "@/lib/company";
+ 
+ const CANONICAL_URL = `${SITE_URL}/products/spices-masalas-exporter`;
+-const TITLE = "Spices & Masalas Exporter in India | Whole & Ground Bulk Supplier — Sheshaan Global";
++const OG_IMAGE = `${SITE_URL}/assets/products/cumin-seeds-jeera.jpg`;
++const TITLE = "Spices & Masalas Exporter in India | Unjha Cumin & Sangli Turmeric";
+ const DESCRIPTION =
+-  "Spices Board of India certified exporter of premium whole and ground spices: Unjha Cumin (Jeera), Sangli Turmeric (Curcumin 3-5%), Guntur Red Chilli & Coriander. Machine-cleaned, sortex-graded, ETO-free, ASTA & EU-MRL compliant.";
++  "Whole & ground Indian spices: Unjha cumin 99.5% sortex, Sangli turmeric curcumin 3-5%, Guntur red chilli & coriander. ETO-free steam-sterilized, EU MRL compliant. 25-50kg sacks via Mundra & JNPT.";
+ 
+ const PRODUCT_JSONLD = {
+-  "@context": "https://schema.org/",
++  "@context": "https://schema.org",
+   "@type": "Product",
+-  "@id": "https://www.sheshaanglobal.com/products/spices-masalas-exporter/#product",
+-  "name": "Indian Whole & Ground Spices (Turmeric, Cumin, Red Chilli, Coriander)",
+-  "image": [
+-    "https://www.sheshaanglobal.com/assets/prod-spices.jpg",
+-  ],
++  "@id": `${CANONICAL_URL}#product`,
++  name: "Indian Whole & Ground Spices (Cumin, Turmeric, Red Chilli, Coriander)",
++  image: [OG_IMAGE],
+   "description":
+     "Export quality Indian spices sourced directly from Unjha, Sangli, Guntur, and Idukki. Machine cleaned, sortex graded, ETO-free whole spices and micro-pulverized spice powders packed in vacuum-sealed bags and multi-ply paper sacks.",
+   "sku": "SG-IND-SPIC-09093100",
+   "mpn": "09093100",
+-  "category": "Agricultural Produce > Spices & Herbs",
+-  "brand": { "@type": "Brand", "name": "Sheshaan Global" },
++  "category": "Spices & Herbs",
++  "brand": { "@type": "Brand", "name": SITE_NAME },
+   "countryOfOrigin": { "@type": "Country", "name": "India" },
++  "offers": {
++    "@type": "Offer",
++    priceCurrency: "INR",
++    price: 0,
++    availability: "https://schema.org/InStock",
++    url: CANONICAL_URL,
++    seller: { "@id": `${SITE_URL}/#corporation` },
++  },
+   "additionalProperty": [
+     { "@type": "PropertyValue", name: "HS Codes", value: "090931 (Cumin), 091030 (Turmeric), 090421 (Chilli), 090921 (Coriander)" },
+     { "@type": "PropertyValue", name: "Quality Standards", value: "Machine Cleaned (99%), Sortex Cleaned (99.5%), ETO-Free / Steam Sterilized" },
+@@ -71,13 +68,21 @@ export const Route = createFileRoute("/products/spices-masalas-exporter")({
+     meta: [
+       { title: TITLE },
+       { name: "description", content: DESCRIPTION },
+-      { name: "keywords", content: "spices exporter in india, indian spices wholesale, unjha cumin seeds exporter, turmeric finger bulk supplier, guntur red chilli export, spices board certified" },
++      { name: "keywords", content: "spices exporter in india, indian spices wholesale, unjha cumin seeds exporter, sangli turmeric finger supplier, guntur s4 red chilli export, unjha cumin seeds export" },
+       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
+       { property: "og:title", content: TITLE },
+       { property: "og:description", content: DESCRIPTION },
+       { property: "og:type", content: "product" },
+       { property: "og:url", content: CANONICAL_URL },
+-      { property: "og:image", content: "https://www.sheshaanglobal.com/assets/prod-spices.jpg" },
++      { property: "og:image", content: OG_IMAGE },
++      {
++        property: "og:image:alt",
++        content: "Unjha cumin seeds (jeera) — Sheshaan Global",
++      },
++      { name: "twitter:card", content: "summary_large_image" },
++      { name: "twitter:title", content: TITLE },
++      { name: "twitter:description", content: DESCRIPTION },
++      { name: "twitter:image", content: OG_IMAGE },
+     ],
+     links: [{ rel: "canonical", href: CANONICAL_URL }],
+     scripts: [
+@@ -122,20 +127,34 @@ function SpicesProductPage() {
+ 
+       <header className="bg-gradient-to-br from-[#10291D] via-[#331804] to-[#173B28] text-white py-16 px-4 sm:px-6 lg:px-8">
+         <div className="mx-auto max-w-7xl">
+-          <div className="inline-flex items-center gap-2 rounded-full border border-orange-400/30 bg-orange-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#806023]">
++          <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-amber-400">
+             <ShieldCheck className="h-4 w-4" />
+-            Spices Board of India Registered • ASTA &amp; EU-MRL Compliant
++            IEC &amp; GST Registered • ETO-Free Steam-Sterilized Lines • EU MRL Tested
+           </div>
+           <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl max-w-4xl leading-tight">
+-            Indian Spices Exporter: Premium Whole &amp; Ground Cumin, Turmeric, Chilli &amp; Coriander
++            Indian Spices Exporter: Whole &amp; Ground Cumin, Turmeric, Chilli &amp; Coriander
+           </h1>
+           <Link to="/contact" search={{ product: "Whole & ground spices" }} hash="inquiry" className="sg-button sg-button-on-dark mt-5">
+             Request a Quote <ArrowRight size={17} />
+           </Link>
+           <p className="mt-6 text-lg text-slate-200 max-w-3xl leading-relaxed">
+-            <strong>Sheshaan Global is an authorized exporter of premium Indian spices</strong>, supplying food manufacturers, packaging brands, and wholesale spice merchants across the GCC, Europe, the USA, and Asia.
++            <strong>Sheshaan Global exports Indian whole &amp; ground spices</strong> — Unjha cumin,
++            Sangli turmeric, Guntur S4 chilli and coriander — machine-cleaned and ETO-free, shipped
++            in 25kg and 50kg sacks to importers across the Gulf, Europe, the USA and Asia.
+           </p>
+ 
++          <div className="mt-8 rounded-2xl border border-white/15 bg-white/10 p-3">
++            <img
++              src={OG_IMAGE.replace(SITE_URL, "")}
++              alt="Unjha cumin seeds (jeera) — Sheshaan Global"
++              width={900}
++              height={600}
++              loading="eager"
++              decoding="async"
++              className="aspect-[3/2] w-full max-w-2xl object-cover"
++            />
++          </div>
++
+           <div className="mt-8 flex flex-wrap gap-4">
+             <a
+               href={waUrl}
+@@ -144,7 +163,7 @@ function SpicesProductPage() {
+               className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-6 py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-[#1fae53]"
+             >
+               <Phone className="h-4 w-4" />
+-              Request Spices Price List on WhatsApp
++              Request Spices Price List on WhatsApp ({company.whatsapp})
+             </a>
+           </div>
+         </div>
+@@ -161,6 +180,20 @@ function SpicesProductPage() {
+             </p>
+           </div>
+ 
++          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
++            <p className="text-sm text-slate-600">
++              Need the full empirical spec sheet — moisture, purity, crop calendar, 20/40ft load
++              matrix and container calculator?
++            </p>
++            <Link
++              to="/products/$category/$slug"
++              params={{ category: "spices-herbs", slug: "cumin-seeds-jeera-exporter-india" }}
++              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-800 hover:border-[#173B28] hover:text-[#173B28]"
++            >
++              Open Full Cumin Spec Sheet <ArrowRight className="h-3.5 w-3.5" />
++            </Link>
++          </div>
++
+           <div className="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+             <div className="bg-slate-100 px-6 py-4 border-b border-slate-200">
+               <h3 className="font-bold text-slate-800 text-sm uppercase tracking-wider">
+@@ -217,14 +250,17 @@ function SpicesProductPage() {
+             {FAQS.map((faq, idx) => (
+               <div key={faq.question} className="p-6">
+                 <button
++                  type="button"
+                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
++                  aria-expanded={openFaq === idx}
++                  aria-controls={`spices-faq-${idx}`}
+                   className="flex w-full items-center justify-between text-left font-semibold text-slate-900 focus:outline-none"
+                 >
+                   <span className="text-base sm:text-lg">{faq.question}</span>
+                   <ChevronDown className={`h-5 w-5 text-slate-500 transition-transform ${openFaq === idx ? "rotate-180 text-blue-600" : ""}`} />
+                 </button>
+                 {openFaq === idx && (
+-                  <div className="mt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
++                  <div id={`spices-faq-${idx}`} className="mt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                     {faq.answer}
+                   </div>
+                 )}

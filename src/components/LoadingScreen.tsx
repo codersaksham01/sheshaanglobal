@@ -26,14 +26,12 @@ export function isAutomatedCrawlerOrRepeatSession(): boolean {
 }
 
 /**
- * Corporate editorial launch screen for Sheshaan Global.
- * - Server-rendered HTML defaults to `visible = false` so search/AI crawlers
- *   parse the full hero DOM immediately with zero LCP/FCP splash delay.
- * - Bypasses immediately for crawlers, WebDriver/Lighthouse, reduced-motion,
- *   and repeat navigations within the same browser session.
+ * Corporate editorial launch screen for Sheshaan Global — premium B2B trading house style.
  */
 export function LoadingScreen({ minMs = 750 }: { minMs?: number }) {
   const [visible, setVisible] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [statusText, setStatusText] = useState("Initializing");
   const reduced = useReducedMotion();
 
   useEffect(() => {
@@ -56,17 +54,47 @@ export function LoadingScreen({ minMs = 750 }: { minMs?: number }) {
       hideTimer = setTimeout(() => setVisible(false), wait);
     };
 
+    const statusMessages = [
+      "Initializing",
+      "Loading commodities",
+      "Preparing trade lanes",
+      "Almost ready",
+    ];
+
+    // Simulate loading progress
+    const progressInterval = setInterval(() => {
+      setProgress((p) => {
+        const next = Math.min(95, p + Math.random() * 15 + 5);
+        const msgIndex = Math.min(
+          statusMessages.length - 1,
+          Math.floor((next / 100) * statusMessages.length)
+        );
+        setStatusText(statusMessages[msgIndex]);
+        if (next >= 95) {
+          clearInterval(progressInterval);
+          setStatusText("Ready");
+        }
+        return next;
+      });
+    }, 200);
+
     if (document.readyState === "complete") {
       finish();
     } else {
       window.addEventListener("load", finish, { once: true });
     }
 
-    const failsafe = setTimeout(() => setVisible(false), Math.max(minMs, 1800));
+    const failsafe = setTimeout(() => {
+      setVisible(false);
+      clearInterval(progressInterval);
+      setProgress(100);
+    }, Math.max(minMs, 2500));
+
     return () => {
       window.removeEventListener("load", finish);
       if (hideTimer) clearTimeout(hideTimer);
       clearTimeout(failsafe);
+      clearInterval(progressInterval);
     };
   }, [minMs, reduced]);
 
@@ -85,12 +113,12 @@ export function LoadingScreen({ minMs = 750 }: { minMs?: number }) {
             background: "#0b3d29",
           }}
         >
-          <div className="flex flex-col items-center gap-6 text-white">
+          <div className="flex flex-col items-center gap-5 text-white">
             <motion.div
               initial={{ scale: 0.92, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="grid h-20 w-20 place-items-center rounded-full border border-[#e1c17c]/35 bg-[#f7f5ee] p-2.5"
+              className="grid h-20 w-20 place-items-center rounded-2xl border border-[#e1c17c]/30 bg-[#f7f5ee] p-3 shadow-lg shadow-black/10"
             >
               <img src={logo} alt="Sheshaan Global" className="h-full w-full object-contain" />
             </motion.div>
@@ -98,28 +126,22 @@ export function LoadingScreen({ minMs = 750 }: { minMs?: number }) {
             <motion.div
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="text-center"
+              transition={{ duration: 0.4, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              className="text-center w-48"
             >
-              <div className="font-serif text-2xl font-medium tracking-tight text-white">
+              <div className="font-serif text-lg font-medium tracking-tight text-white">
                 Sheshaan Global
               </div>
-              <div className="mt-2 text-xs text-[#f7f5ee]/65">
-                Indian Agricultural Commodity Merchant Exporter
+              <div className="mt-2.5 h-1 w-full overflow-hidden rounded-full bg-white/10" aria-hidden="true">
+                <div
+                  className="h-full rounded-full bg-[#e1c17c]"
+                  style={{ width: `${progress}%`, transition: "width 0.3s ease" }}
+                />
+              </div>
+              <div className="mt-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-[#e1c17c]/80">
+                {statusText}
               </div>
             </motion.div>
-
-            <div className="mt-1 h-px w-48 overflow-hidden bg-white/15" aria-hidden="true">
-              {!reduced && (
-                <motion.div
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ duration: 1.1, ease: "easeInOut" }}
-                  style={{ transformOrigin: "left center", background: "#e1c17c" }}
-                  className="h-full w-full"
-                />
-              )}
-            </div>
           </div>
         </motion.div>
       )}

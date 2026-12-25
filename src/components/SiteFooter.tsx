@@ -1,10 +1,21 @@
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { AnimatedSocialIcons } from "./AnimatedSocialIcons";
 import logo from "@/assets/official-logo.png";
-import { BROCHURE_URL, EMAIL, PHONE, PHONE_RAW, SOCIAL_AND_TRADE_PROFILES } from "@/lib/site";
+import {
+  BROCHURE_URL,
+  EMAIL,
+  PHONE,
+  PHONE_RAW,
+  SOCIAL_AND_TRADE_PROFILES,
+} from "@/lib/site";
 import { portfolio, portfolioLink } from "@/lib/portfolio";
 import { corporateLinks } from "./SiteNavbar";
 
 const socialChannels = new Set(["LinkedIn", "Instagram", "Facebook", "X (Twitter)", "YouTube"]);
+
+const socialProfiles = SOCIAL_AND_TRADE_PROFILES.filter(({ name }) =>
+  socialChannels.has(name)
+);
 
 export function SiteFooter() {
   return (
@@ -23,6 +34,7 @@ export function SiteFooter() {
             Indian merchant exporter of agricultural commodities for importers, distributors and
             food manufacturers.
           </p>
+          <AnimatedSocialIcons profiles={socialProfiles} variant="pulse" />
         </div>
         <div>
           <h2>Quick Links</h2>
@@ -60,15 +72,6 @@ export function SiteFooter() {
             Download Catalogue
           </a>
           <a href="/quality#certifications">GST, IEC and CDB registrations</a>
-          <div className="sg-footer-social" aria-label="Official social channels">
-            {SOCIAL_AND_TRADE_PROFILES.filter(({ name }) => socialChannels.has(name)).map(
-              ({ name, url, label }) => (
-                <a key={url} href={url} aria-label={label}>
-                  {name === "X (Twitter)" ? "X" : name}
-                </a>
-              ),
-            )}
-          </div>
         </div>
       </div>
       <div className="sg-container sg-footer-bottom">

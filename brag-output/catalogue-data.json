@@ -1,0 +1,2307 @@
+{
+ "count": 49,
+ "byCategory": {
+  "fresh-vegetables": [
+   {
+    "name": "Fresh Red Onion",
+    "category": "fresh-vegetables",
+    "hs": "07031010",
+    "image": "/assets/products/fresh-red-onion-nashik.jpg",
+    "origin": "Nashik (Lasalgaon & Pimpalgaon), Maharashtra",
+    "grade": "45mm–55mm (Medium) / 55mm–65mm+ (Jumbo) Diameter",
+    "moisture": "Max 13.5% (Well-cured double outer skin)",
+    "purity": "< 0.5% soil/foreign matter; 0% sprouting or neck rot",
+    "color": "Deep purplish-red globe, tight dry papery skin",
+    "defects": "< 1.5% mechanical peel defect",
+    "packaging": "5kg, 10kg, 25kg, 50kg Red Ventilated Leno Mesh Bags / Jute Bags",
+    "load20": "14.5 MT per 20ft Reefer FCL",
+    "load40": "29 MT per 40ft HC Reefer FCL (1,160 bags x 25kg)",
+    "climate": "+1°C to +3°C, 65–70% RH, 15 CBM/h fresh air exchange",
+    "ports": [
+     "Nhava Sheva (JNPT)",
+     "Mumbai",
+     "Mundra Port",
+     "Gujarat"
+    ],
+    "varieties": [
+     "Nashik Dark Red (Garwa)",
+     "NHRDF Red",
+     "Agrifound Light Red",
+     "Pol Onion"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate",
+     "Fumigation Certificate",
+     "SGS Inspection"
+    ],
+    "sowing": "Oct–Nov (Rabi / Garwa) & Jun–Jul (Kharif)",
+    "harvest": "Mar–May (Rabi Main Crop) & Nov–Feb (Late Kharif)",
+    "peak": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun",
+     "Dec"
+    ]
+   },
+   {
+    "name": "Fresh White Onion",
+    "category": "fresh-vegetables",
+    "hs": "07031010",
+    "image": "/assets/products/fresh-white-onion.jpg",
+    "origin": "Alibag & Nashik, Maharashtra / Mahuva, Gujarat",
+    "grade": "45mm–55mm / 55mm–70mm Calibrated Diameter",
+    "moisture": "Max 13.0% (High Total Soluble Solids 12–14° Brix)",
+    "purity": "< 0.5% foreign matter; free from black mold",
+    "color": "Snow-white uniform globe with double cured papery tunic",
+    "defects": "< 1.0% skin split or bruising",
+    "packaging": "10kg, 20kg, 25kg White Leno Mesh Bags or 10kg Ventilated Cartons",
+    "load20": "14 MT per 20ft Reefer FCL",
+    "load40": "28–29 MT per 40ft HC Reefer FCL",
+    "climate": "+1°C to +2°C, 65–70% RH, 15 CBM/h ventilation",
+    "ports": [
+     "Nhava Sheva (JNPT)",
+     "Mumbai",
+     "Mundra Port",
+     "Gujarat"
+    ],
+    "varieties": [
+     "Agrifound White",
+     "Phule Safed",
+     "Mahuva High-TSS White",
+     "Alibag Sweet White"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Oct–Dec (Rabi Season)",
+    "harvest": "Feb–May",
+    "peak": [
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun"
+    ]
+   },
+   {
+    "name": "Fresh Pink & Bangalore Rose Onion",
+    "category": "fresh-vegetables",
+    "hs": "07031010",
+    "image": "/assets/products/fresh-red-onion-nashik.jpg",
+    "origin": "Chikkaballapur, Karnataka & Nashik, Maharashtra",
+    "grade": "28mm–35mm (Rose Small) / 45mm–60mm (Pink Medium-Large)",
+    "moisture": "Max 13.0%",
+    "purity": "< 0.4% root/soil residue",
+    "color": "Bright rose-pink to scarlet outer skin, high anthocyanin & pungency",
+    "defects": "< 1.0% twin bulbs or loose skin",
+    "packaging": "5kg, 10kg, 25kg Rose Mesh Bags / Bamboo Baskets / Corrugated Boxes",
+    "load20": "14 MT per 20ft Reefer FCL",
+    "load40": "28–29 MT per 40ft HC Reefer FCL",
+    "climate": "+2°C to +4°C, 65–70% RH, 15 CBM/h air exchange",
+    "ports": [
+     "Chennai Port",
+     "Tamil Nadu",
+     "Nhava Sheva (JNPT)",
+     "Mumbai"
+    ],
+    "varieties": [
+     "Bangalore Rose Onion (28mm–40mm)",
+     "Maharashtra Pink Onion (45mm–60mm)",
+     "Krishnapuram Rose"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "May–Jun & Sep–Oct",
+    "harvest": "Aug–Nov & Jan–Apr",
+    "peak": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Aug",
+     "Sep",
+     "Oct",
+     "Nov"
+    ]
+   },
+   {
+    "name": "Fresh Green Chilli (G4 & Teja)",
+    "category": "fresh-vegetables",
+    "hs": "07096010",
+    "image": "/assets/products/green-chilli-g4.jpg",
+    "origin": "Nashik & Pune, Maharashtra / Guntur, Andhra Pradesh",
+    "grade": "7cm–10cm Length, Intact Green Calyx & Stalk",
+    "moisture": "82%–85% natural turgidity (Pre-cooled at +7°C)",
+    "purity": "100% hand-sorted; 0% yellow/red discoloration or pest damage",
+    "color": "Glossy dark emerald green, straight firm pod",
+    "defects": "< 1.0% broken tips or detached stems",
+    "packaging": "3.8kg net (4.2kg gross) / 5kg Ventilated 5-Ply Corrugated Cartons",
+    "load20": "7.5 MT per 20ft Reefer FCL",
+    "load40": "14–15 MT per 40ft HC Reefer FCL (3,500–3,800 cartons)",
+    "climate": "+7°C to +8°C, 85–90% RH, Ethylene absorber sachets installed",
+    "ports": [
+     "Nhava Sheva (JNPT)",
+     "Mumbai",
+     "Mumbai (BOM) & Delhi (DEL) Air Cargo"
+    ],
+    "varieties": [
+     "G4 High-Pungency Green Chilli",
+     "Teja S17 Fresh Green",
+     "Bullet Green Chilli",
+     "Picador / Jalapeno"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Year-round staggered irrigated sowing",
+    "harvest": "Year-round continuous picking",
+    "peak": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "Oct",
+     "Nov",
+     "Dec"
+    ]
+   },
+   {
+    "name": "Fresh Tomato",
+    "category": "fresh-vegetables",
+    "hs": "07020000",
+    "image": "/assets/products/fresh-tomato.jpg",
+    "origin": "Narayangaon (Pune) & Nashik, Maharashtra / Kolar, Karnataka",
+    "grade": "55mm–75mm Calibrated Diameter (60g–110g per fruit), Breaker/Turning Stage",
+    "moisture": "90%–93% natural fruit moisture, firm pericarp wall (>6mm)",
+    "purity": "0% soil, calyx-free or calyx-on per buyer spec, residue tested",
+    "color": "Uniform breaker-pink to bright red, blemish-free smooth skin",
+    "defects": "< 1.0% growth cracks or compression bruising",
+    "packaging": "5kg, 7kg, 10kg 5-Ply Ventilated Telescopic Cartons / Plastic Crates",
+    "load20": "10 MT per 20ft Reefer FCL",
+    "load40": "20–22 MT per 40ft HC Reefer FCL (Palletized)",
+    "climate": "+10°C to +12°C, 85–90% RH, 20 CBM/h air exchange",
+    "ports": [
+     "Nhava Sheva (JNPT)",
+     "Mumbai",
+     "Mundra Port",
+     "Gujarat"
+    ],
+    "varieties": [
+     "Abhinav Hybrid Round",
+     "Roma / Plum Oval",
+     "US-440 Long Shelf-Life",
+     "Cherry Tomato"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "May–Jun (Kharif) & Nov–Dec (Rabi)",
+    "harvest": "Aug–Dec & Feb–May",
+    "peak": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Sep",
+     "Oct",
+     "Nov",
+     "Dec"
+    ]
+   },
+   {
+    "name": "Fresh Potato",
+    "category": "fresh-vegetables",
+    "hs": "07019000",
+    "image": "/assets/products/fresh-potato.jpg",
+    "origin": "Banaskantha (Deesa), Gujarat & Agra, Uttar Pradesh",
+    "grade": "45mm–85mm Diameter (100g–250g tuber weight), Dry Matter > 19%",
+    "moisture": "Max 78%–80% internal moisture; 100% skin-set cured",
+    "purity": "< 0.5% adhered soil (machine brushed); 0% greening or hollow heart",
+    "color": "Smooth pale yellow/cream skin, shallow eyes, firm oval-round shape",
+    "defects": "< 1.0% mechanical harvester cuts or scab",
+    "packaging": "10kg, 25kg, 50kg PP Leno Mesh Bags or Jute Bags",
+    "load20": "14.5 MT per 20ft Reefer FCL",
+    "load40": "29 MT per 40ft HC Reefer FCL",
+    "climate": "+4°C to +6°C (Table) / +8°C to +10°C (Processing), 85–90% RH",
+    "ports": [
+     "Mundra Port",
+     "Gujarat",
+     "Nhava Sheva (JNPT)",
+     "Mumbai"
+    ],
+    "varieties": [
+     "Kufri Jyoti (Table)",
+     "Kufri Laukar",
+     "Kufri Chipsona-1 & 3 (Processing)",
+     "Lady Rosetta (LR)"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Oct–Nov",
+    "harvest": "Jan–Apr (Fresh) & Apr–Nov (CIPC Cold Storage)",
+    "peak": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun"
+    ]
+   },
+   {
+    "name": "Dehydrated Onion & Garlic",
+    "category": "fresh-vegetables",
+    "hs": "07122000",
+    "image": "/assets/products/dehydrated-onion-garlic.jpg",
+    "origin": "Mahuva (Bhavnagar), Gujarat",
+    "grade": "A-Grade Sortex Cleaned, Hot-Air Belt Dried",
+    "moisture": "Max 6.0% (Flakes/Minced) / Max 5.0% (Powder)",
+    "purity": "> 99.8% purity; < 0.1% dark specks; Total Ash < 4.5%",
+    "color": "Natural creamy white / rosy pink, pungent characteristic aroma",
+    "defects": "0% foreign material; passed through 12,000 Gauss neodymium magnets",
+    "packaging": null,
+    "load20": "7.5 MT (Flakes) / 14 MT (Powder) per 20ft Dry FCL",
+    "load40": "16 MT (Flakes) / 25 MT (Powder/Granules) per 40ft HC Dry FCL",
+    "climate": null,
+    "ports": [
+     "Mundra Port",
+     "Gujarat",
+     "Pipavav Port",
+     "Gujarat",
+     "Nhava Sheva (JNPT)",
+     "Mumbai"
+    ],
+    "varieties": [
+     "Dehydrated White/Red/Pink Onion Flakes (Kibbled 8–15mm)",
+     "Dehydrated Onion Minced (1–3mm) & Granules (0.5–1mm)",
+     "Dehydrated Onion Powder (80–100 Mesh)",
+     "Dehydrated Garlic Cloves",
+     "Granules & Powder (100 Mesh)"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Oct–Dec (Raw bulb crop)",
+    "harvest": "Feb–Jun (Dehydration processing peak)",
+    "peak": [
+     "Mar",
+     "Apr",
+     "May",
+     "Jun",
+     "Jul",
+     "Aug",
+     "Sep",
+     "Oct"
+    ]
+   },
+   {
+    "name": "Fresh Okra (Lady Finger)",
+    "category": "fresh-vegetables",
+    "hs": "07099990",
+    "image": "/assets/products/fresh-okra.jpg",
+    "origin": "Nashik & Surat (Maharashtra–Gujarat Belt)",
+    "grade": "7cm–10cm Length, Snap-Tender Fiber-Free Pods",
+    "moisture": "88%–90% natural moisture; forced-air pre-cooled within 4 hours of harvest",
+    "purity": "100% hand-graded; 0% pod borer or scarred pods",
+    "color": "Velvety five-ridged dark green pod, fresh green cap",
+    "defects": "< 1.0% curved or bruised pods",
+    "packaging": "4kg / 5kg Ventilated Corrugated Cartons with perforated food-grade liner",
+    "load20": "6.5 MT per 20ft Reefer FCL",
+    "load40": "13.5 MT per 40ft HC Reefer FCL / 1.5–5.0 MT Air Cargo",
+    "climate": "+7°C to +9°C, 90–95% RH",
+    "ports": [
+     "Mumbai (BOM) & Ahmedabad (AMD) Air Cargo",
+     "Nhava Sheva (JNPT)",
+     "Mumbai"
+    ],
+    "varieties": [
+     "Arka Anamika",
+     "Singo Hybrid Dark Green",
+     "Baby Tender Okra (6cm–8cm)",
+     "Pusa Sawani"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Jan–Feb (Summer) & Jun–Jul (Kharif)",
+    "harvest": "Year-round continuous picking",
+    "peak": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Oct",
+     "Nov",
+     "Dec"
+    ]
+   },
+   {
+    "name": "Fresh Drumsticks (Moringa Pods)",
+    "category": "fresh-vegetables",
+    "hs": "07099990",
+    "image": "/assets/products/fresh-drumsticks.jpg",
+    "origin": "Oddanchatram, Tamil Nadu & Solapur, Maharashtra",
+    "grade": "45cm–60cm Length, 12mm–18mm Thickness, Fleshy & Non-Woody",
+    "moisture": "84%–86% natural moisture, wax-sealed cut ends optional",
+    "purity": "0% yellow or split pods; residue-tested for EU/UK BTOM",
+    "color": "Uniform medium-to-dark green straight cylindrical pods",
+    "defects": "< 1.0% bent or scarred pods",
+    "packaging": "4kg / 5kg 5-Ply Long Ventilated Corrugated Cartons",
+    "load20": "7 MT per 20ft Reefer FCL",
+    "load40": "14 MT per 40ft HC Reefer FCL",
+    "climate": "+8°C to +10°C, 85–90% RH",
+    "ports": [
+     "Chennai Port /Nhava Sheva (JNPT)",
+     "Mumbai (BOM) & Chennai (MAA) Air Cargo"
+    ],
+    "varieties": [
+     "PKM-1 fleshy pod",
+     "PKM-2",
+     "Jaffna Long Drumstick",
+     "Vadakkan"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Jul–Oct (Perennial / Annual)",
+    "harvest": "Feb–Jun (Main Peak) & Sep–Nov (Off-season)",
+    "peak": [
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun",
+     "Sep",
+     "Oct"
+    ]
+   },
+   {
+    "name": "Fresh Garlic (White & Pink)",
+    "category": "fresh-vegetables",
+    "hs": "07032000",
+    "image": "/assets/products/fresh-garlic.jpg",
+    "origin": "Mandsaur & Neemuch, Madhya Pradesh / Kota, Rajasthan",
+    "grade": "35mm–45mm / 45mm–55mm+ Bulb Diameter (10–16 cloves per bulb)",
+    "moisture": "Max 62%–65% (Sun-cured dry outer wrapper, trimmed roots)",
+    "purity": "< 0.3% soil/stem residue; 0% sprouted or spongy cloves",
+    "color": "Tightly closed silvery-white or purple-streaked bulbs",
+    "defects": "< 1.0% loose cloves or split outer tunic",
+    "packaging": "5kg, 10kg, 20kg, 25kg Nylon Mesh Bags or 10kg Ventilated Cartons",
+    "load20": "13.5 MT per 20ft Dry/Reefer FCL",
+    "load40": "27–28 MT per 40ft HC Reefer FCL",
+    "climate": "-1°C to +1°C, 60–65% RH, 15 CBM/h ventilation",
+    "ports": [
+     "Mundra Port",
+     "Gujarat",
+     "Nhava Sheva (JNPT)",
+     "Mumbai"
+    ],
+    "varieties": [
+     "Yamuna Safed (G-1 / G-282)",
+     "Ooty Hill Garlic",
+     "Rajasthani Deshi White",
+     "Single-Clove (Ek-Kali) Garlic"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Oct–Nov",
+    "harvest": "Feb–Apr",
+    "peak": [
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun",
+     "Jul"
+    ]
+   },
+   {
+    "name": "Fresh Cluster Beans (Guar Pods)",
+    "category": "fresh-vegetables",
+    "hs": "07089000",
+    "image": "/assets/products/cluster-beans.jpg",
+    "origin": "Gujarat & Western Maharashtra",
+    "grade": "8cm–12cm Length, Stringless Tender Green Pods",
+    "moisture": "85%–88% natural moisture, hydro-cooled/forced-air cooled",
+    "purity": "100% hand-sorted; free from over-mature seedy pods",
+    "color": "Bright light-green flat straight pods",
+    "defects": "< 1.0% wilted or russeted pods",
+    "packaging": "4kg / 5kg 5-Ply Ventilated Corrugated Cartons",
+    "load20": "6 MT per 20ft Reefer FCL",
+    "load40": "12–13 MT per 40ft HC Reefer FCL / Air Cargo",
+    "climate": "+7°C to +8°C, 90% RH",
+    "ports": [
+     "Mumbai (BOM) & Ahmedabad (AMD) Air Cargo",
+     "Nhava Sheva (JNPT)",
+     "Mumbai"
+    ],
+    "varieties": [
+     "Pusa Naubahar Single-Stem",
+     "Anand Veg Guar",
+     "Desi Tender Guar"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Feb–Mar & Jun–Jul",
+    "harvest": "Apr–Nov (Peak) & Year-round irrigated",
+    "peak": [
+     "Mar",
+     "Apr",
+     "May",
+     "Jun",
+     "Sep",
+     "Oct",
+     "Nov"
+    ]
+   },
+   {
+    "name": "Assorted Export Vegetables (Gourds, Brinjal & Peas)",
+    "category": "fresh-vegetables",
+    "hs": "07099990",
+    "image": "/assets/products/fresh-vegetables.jpg",
+    "origin": "Nashik, Pune & Surat Contract Farming Clusters",
+    "grade": "Export Class I Super-Market Calibrated Grades",
+    "moisture": "Pre-cooled at packhouse within 4 hours of harvest",
+    "purity": "0% soil, pest-free, line-by-line inspection at registered packhouses",
+    "color": "Fresh turgid skin, variety-true color and uniform length",
+    "defects": "< 1.0% transit bruising",
+    "packaging": "4kg / 5kg Ventilated Corrugated Boxes (Custom SKU barcoded)",
+    "load20": "7 MT per 20ft Reefer FCL",
+    "load40": "14–16 MT per 40ft HC Reefer FCL / 1–5 MT Air Cargo Pallets",
+    "climate": "+7°C to +9°C, 85–90% RH",
+    "ports": [
+     "Mumbai (BOM) Air Cargo",
+     "Nhava Sheva (JNPT)",
+     "Mumbai"
+    ],
+    "varieties": [
+     "Bitter Gourd (Karela)",
+     "Bottle Gourd (Lauki/Dudhi)",
+     "Ivy Gourd (Tindora)",
+     "Colocasia (Arvi)",
+     "Eggplant (Brinjal) & Green Peas"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Year-round staggered rotational cropping",
+    "harvest": "365-day packhouse aggregation",
+    "peak": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Sep",
+     "Oct",
+     "Nov",
+     "Dec"
+    ]
+   }
+  ],
+  "fresh-fruits": [
+   {
+    "name": "Mature Brown Coconut (Semi-Husked)",
+    "category": "fresh-fruits",
+    "hs": "08011200",
+    "image": "/assets/products/mature-brown-coconut.jpg",
+    "origin": "Pollachi, Tamil Nadu & Coastal Karnataka",
+    "grade": "550g–650g Weight / 12–13 Inch Circumference (Grade A Jumbo)",
+    "moisture": "Dense Copra (>12mm thick white kernel meat), sweet nut water intact",
+    "purity": "Acoustic resonance sound-tested; 0% cracked shell, 0% germinated eyes",
+    "color": "Golden-brown semi-husked shell with tuft intact over 3 soft eyes",
+    "defects": "0% spoiled/waterless nuts (100% shake-tested prior to bagging)",
+    "packaging": "25 Nuts per PP Woven / Leno Mesh Bag (~13kg–15kg gross weight)",
+    "load20": "1,000 Mesh Bags (25,000 Nuts / ~13.5 MT) per 20ft FCL",
+    "load40": "2,100 Mesh Bags (52,500 Nuts / ~28 MT) per 40ft HC Container",
+    "climate": null,
+    "ports": [
+     "Nhava Sheva (JNPT)",
+     "Mumbai",
+     "Chennai Port / Tuticorin Port"
+    ],
+    "varieties": [
+     "Pollachi Tall Semi-Husked",
+     "Fully Husked Brown Coconut",
+     "Ball Copra Grade",
+     "Tender Green Coconut"
+    ],
+    "certs": [
+     "CDB Exporter Certificate",
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate",
+     "Fumigation Certificate"
+    ],
+    "sowing": "Perennial Plantation Crop",
+    "harvest": "Year-round 45-day harvesting cycle",
+    "peak": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Aug",
+     "Sep",
+     "Oct",
+     "Nov",
+     "Dec"
+    ]
+   },
+   {
+    "name": "Cavendish G9 Banana",
+    "category": "fresh-fruits",
+    "hs": "08039010",
+    "image": "/assets/products/cavendish-banana.jpg",
+    "origin": "Jalgaon, Tembhurni (Solapur) & Baramati, Maharashtra",
+    "grade": "Finger Length > 20cm (Pulp-to-Tip), Calibration 39–46 Grade (31mm–36mm)",
+    "moisture": "Green Hard Unripe Stage (Color Index 1–2), Shoot-age 10–11 weeks",
+    "purity": "Alum & Thiabendazole/Azoxystrobin crown-treated; latex-free washed skin",
+    "color": "Bright emerald green, angular-to-full three-quarter round fingers",
+    "defects": "0% bruised, scarred, or sunburned hands",
+    "packaging": null,
+    "load20": "700 Cartons (~9.5 MT) per 20ft Reefer FCL",
+    "load40": "1,540 Cartons (20.8 MT Net, 20 Pallets x 77 Boxes) per 40ft HC Reefer FCL",
+    "climate": "+13.3°C to +13.8°C Pulp Temp, 85–95% RH, 25–30 CBM/h ventilation",
+    "ports": [
+     "Nhava Sheva (JNPT)",
+     "Mumbai"
+    ],
+    "varieties": [
+     "Grand Naine (G9 Cavendish) Class I",
+     "4",
+     "5 & 6 Hands per Carton",
+     "Cluster Pack (7–9 Hands)"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Tissue-culture planting (Jun–Aug & Jan–Feb)",
+    "harvest": "Year-round harvest (Peak Oct–May)",
+    "peak": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Oct",
+     "Nov",
+     "Dec"
+    ]
+   },
+   {
+    "name": "Nashik Seedless Table Grapes",
+    "category": "fresh-fruits",
+    "hs": "08061000",
+    "image": "/assets/products/nashik-grapes.jpg",
+    "origin": "Nashik, Sangli & Narayangaon, Maharashtra",
+    "grade": "16mm–18mm / 18mm–22mm Berry Diameter; TSS 16°–18°+ Brix; Bunch Weight 300g–600g",
+    "moisture": null,
+    "purity": "100% GrapeNet farm-traceable; EU-MRL residue tested via NABL labs",
+    "color": "Translucent amber-green (White) or jet black/ruby red with natural bloom",
+    "defects": "< 0.5% berry shatter or split berries",
+    "packaging": null,
+    "load20": "6.5 MT per 20ft Reefer FCL",
+    "load40": "13.5–15.5 MT (20 Euro Pallets / 2,400–3,000 Cartons) per 40ft HC Reefer FCL",
+    "climate": "-0.5°C to +0.5°C Pulp Temp, 90–95% RH, 15 CBM/h ventilation",
+    "ports": [
+     "Nhava Sheva (JNPT)",
+     "Mumbai"
+    ],
+    "varieties": [
+     "Thompson Seedless",
+     "Sonaka Elongated Seedless",
+     "Sharad / Jumbo Black Seedless",
+     "Flame / Crimson Red Seedless"
+    ],
+    "certs": [
+     "GlobalG.A.P.",
+     "Phytosanitary Certificate (NPPO India)",
+     "EU-MRL Lab Report",
+     "GST Registered (India)",
+     "Phytosanitary Certificate"
+    ],
+    "sowing": "Oct–Nov (Forward Pruning)",
+    "harvest": "Dec–Apr (Export Window to EU, UK, Russia & GCC)",
+    "peak": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr"
+    ]
+   },
+   {
+    "name": "Fresh Bhagwa Pomegranate",
+    "category": "fresh-fruits",
+    "hs": "08109010",
+    "image": "/assets/products/bhagwa-pomegranate.jpg",
+    "origin": "Solapur, Sangola & Nashik, Maharashtra / Bhuj, Gujarat",
+    "grade": "200g–400g per Fruit (Counts: 8, 9, 10, 12, 14 per 3.5kg Box); TSS > 15.5° Brix",
+    "moisture": "Soft edible seed coat, deep ruby juice content > 55%, waxed glossy rind",
+    "purity": "0% sunscald, bacterial blight, or internal browning",
+    "color": "Glossy saffron-red leathery rind with blood-red sweet arils",
+    "defects": "0% cracked rind or crown rot",
+    "packaging": null,
+    "load20": "7.5 MT per 20ft Reefer FCL",
+    "load40": "15.4 MT (4,400 Cartons on 20 Pallets) per 40ft HC Reefer FCL",
+    "climate": "+5°C to +7°C, 90–95% RH, 15–20 CBM/h air exchange",
+    "ports": [
+     "Nhava Sheva (JNPT)",
+     "Mumbai",
+     "Mumbai (BOM) Air Cargo"
+    ],
+    "varieties": [
+     "Super Bhagwa (Saffron-Red Skin)",
+     "Bhagwa Export Grade",
+     "Ganesh",
+     "Arakta"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GlobalG.A.P.",
+     "GST Registered (India)",
+     "Phytosanitary Certificate"
+    ],
+    "sowing": "Mrig, Hasta & Ambia Bahar (3 crop cycles per year)",
+    "harvest": "Year-round availability (Peak Aug–Mar)",
+    "peak": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Aug",
+     "Sep",
+     "Oct",
+     "Nov",
+     "Dec"
+    ]
+   },
+   {
+    "name": "Alphonso Mango (Ratnagiri & Devgad)",
+    "category": "fresh-fruits",
+    "hs": "08045020",
+    "image": "/assets/products/alphonso-mango.jpg",
+    "origin": "Ratnagiri & Devgad (Konkan Belt), Maharashtra",
+    "grade": "220g–320g per Fruit (A+ Grade); TSS 18°–21° Brix; Non-Fibrous Saffron Pulp",
+    "moisture": "Harvested at 80% physiological maturity (Specific Gravity 1.01–1.02)",
+    "purity": "100% desapped, HWT/VHT treated against fruit fly; 0% spongy tissue",
+    "color": "Golden-yellow blush over green shoulder, intense aromatic fragrance",
+    "defects": "0% sap burn or anthracnose spots",
+    "packaging": null,
+    "load20": "7 MT per 20ft Controlled Atmosphere (CA) Reefer",
+    "load40": "14.5 MT per 40ft HC CA Reefer / 1.5–10 MT Air Cargo Consignments",
+    "climate": "+12.5°C to +13.5°C, 85–90% RH, Controlled Atmosphere (3% O2, 5% CO2)",
+    "ports": [
+     "Mumbai (BOM) Air Cargo",
+     "Nhava Sheva (JNPT)",
+     "Mumbai"
+    ],
+    "varieties": [
+     "GI Ratnagiri Alphonso (Hapus)",
+     "GI Devgad Alphonso",
+     "6",
+     "9",
+     "12 & 15 Count Cartons"
+    ],
+    "certs": [
+     "Phytosanitary Certificate (NPPO India)",
+     "Hot Water Treatment (HWT)",
+     "Vapor Heat Treatment (VHT)",
+     "Gamma Irradiation (USA)",
+     "Phytosanitary Certificate"
+    ],
+    "sowing": "Flowering Nov–Jan",
+    "harvest": "Mar–Jun",
+    "peak": [
+     "Mar",
+     "Apr",
+     "May",
+     "Jun"
+    ]
+   },
+   {
+    "name": "Kesar & Banganapalli Mango",
+    "category": "fresh-fruits",
+    "hs": "08045020",
+    "image": "/assets/products/alphonso-mango.jpg",
+    "origin": "Junagadh (Gir), Gujarat & Krishna/Chittoor, Andhra Pradesh",
+    "grade": "200g–350g per Fruit; TSS 17°–20° Brix",
+    "moisture": "Desapped, hot-water fungicidal bath (52°C for 5 mins), forced-air cooled",
+    "purity": "registered packhouse processed; residue & quarantine compliant",
+    "color": null,
+    "defects": "< 0.5% skin blemish",
+    "packaging": "3kg, 4kg, 5kg 5-Ply Ventilated Corrugated Cartons with Foam Net",
+    "load20": "8 MT per 20ft CA Reefer",
+    "load40": "16 MT per 40ft HC CA Reefer / Air Freight Pallets",
+    "climate": "+12°C to +13°C, 85–90% RH",
+    "ports": [
+     "Nhava Sheva (JNPT)",
+     "Mumbai",
+     "Mumbai (BOM) & Ahmedabad (AMD) Air Cargo"
+    ],
+    "varieties": [
+     "Gir Kesar Mango",
+     "Banganapalli (Benishan)",
+     "Badami",
+     "Totapuri & Langra"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Flowering Dec–Feb",
+    "harvest": "Apr–Jul",
+    "peak": [
+     "Apr",
+     "May",
+     "Jun",
+     "Jul"
+    ]
+   },
+   {
+    "name": "Fresh Indian Lemon & Kagzi Lime",
+    "category": "fresh-fruits",
+    "hs": "08055000",
+    "image": "/assets/products/fresh-lemon.jpg",
+    "origin": "Ahmednagar & Solapur, Maharashtra / Tenali, Andhra Pradesh",
+    "grade": "35mm–50mm Diameter (35g–55g per fruit); Juice Content > 48%; Acidity 6–7%",
+    "moisture": "Firm turgid rind, food-grade carnauba wax coated for moisture retention",
+    "purity": "0% citrus canker or thorn punctures; machine-graded and washed",
+    "color": "Greenish-yellow to bright lemon-yellow smooth thin peel",
+    "defects": "< 1.0% oleocellosis or skin scarring",
+    "packaging": "6kg / 7.5kg / 8kg Ventilated Corrugated Cartons or 10kg Mesh Bags",
+    "load20": "12 MT per 20ft Reefer FCL",
+    "load40": "24–25 MT per 40ft HC Reefer FCL",
+    "climate": "+9°C to +11°C, 85–90% RH, 20 CBM/h ventilation",
+    "ports": [
+     "Nhava Sheva (JNPT)",
+     "Mumbai",
+     "Chennai Port",
+     "Tamil Nadu"
+    ],
+    "varieties": [
+     "Kagzi Lime (Thin Paper Skin)",
+     "Balaji Acid Lime",
+     "Seedless Persian Tahiti Lime",
+     "Eureka Lemon"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Perennial Orchard (3 Bahar flushes)",
+    "harvest": "Year-round availability",
+    "peak": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun",
+     "Oct",
+     "Nov",
+     "Dec"
+    ]
+   },
+   {
+    "name": "Nagpur Mandarin & Kinnow Oranges",
+    "category": "fresh-fruits",
+    "hs": "08051000",
+    "image": "/assets/products/nagpur-oranges.jpg",
+    "origin": "Nagpur & Amravati, Maharashtra / Abohar, Punjab",
+    "grade": "60mm–80mm Calibrated Diameter (Counts: 42, 48, 54, 60, 72 per 10kg Carton)",
+    "moisture": "Juice Recovery > 48%; TSS 10°–13° Brix; Sugar-Acid Ratio 12:1",
+    "purity": "De-greened, washed, fungicidal waxed, and optical-sizer graded",
+    "color": "Deep tangerine-orange glossy rind, easy-peel segments",
+    "defects": "< 1.0% puffy fruit or stem-end rot",
+    "packaging": "8kg / 10kg 5-Ply Telescopic Citrus Cartons with Tray Dividers",
+    "load20": "12.5 MT per 20ft Reefer FCL",
+    "load40": "25–26 MT per 40ft HC Reefer FCL",
+    "climate": "+4°C to +6°C, 85–90% RH, 25 CBM/h air exchange",
+    "ports": [
+     "Nhava Sheva (JNPT)",
+     "Mumbai",
+     "Mundra Port",
+     "Gujarat"
+    ],
+    "varieties": [
+     "GI Nagpur Mandarin (Santra)",
+     "Punjab Kinnow High-Juice",
+     "Mosambi (Sweet Lime)"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Perennial Citrus Orchards",
+    "harvest": "Nov–Apr (Mrig/Winter Crop & Kinnow) & Sep–Nov (Ambia Crop)",
+    "peak": [
+     "Nov",
+     "Dec",
+     "Jan",
+     "Feb",
+     "Mar"
+    ]
+   },
+   {
+    "name": "Seedless Tamarind & Pulp",
+    "category": "fresh-fruits",
+    "hs": "08109020",
+    "image": "/assets/products/tamarind.jpg",
+    "origin": "Tumkur, Karnataka / Krishnagiri, Tamil Nadu / Bastar, Chhattisgarh",
+    "grade": "99% Seedless & Defibered; Tartaric Acid 10%–14%",
+    "moisture": "Max 16%–18% (Compressed Slabs)",
+    "purity": "< 0.5% shell/fiber fragments; 0% added sand or silica",
+    "color": "Reddish-brown to rich dark mahogany pliable pulp",
+    "defects": "< 1.0% residual seed count in seedless grade",
+    "packaging": null,
+    "load20": "23–24 MT per 20ft Dry FCL",
+    "load40": "27 MT per 40ft HC Dry FCL",
+    "climate": null,
+    "ports": [
+     "Chennai Port",
+     "Tamil Nadu",
+     "Nhava Sheva (JNPT)",
+     "Mumbai"
+    ],
+    "varieties": [
+     "Defibered Seedless Tamarind Slab",
+     "Single-Seeded Sweet/Sour Tamarind",
+     "Tamarind Paste Concentrate (60°–65° Brix)",
+     "Whole Shell-Free Pods"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Perennial Tree Crop (Flowering Apr–Jun)",
+    "harvest": "Jan–Apr",
+    "peak": [
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun",
+     "Jul"
+    ]
+   }
+  ],
+  "spices-herbs": [
+   {
+    "name": "Machine Cleaned Cumin Seeds (Jeera)",
+    "category": "spices-herbs",
+    "hs": "09093129",
+    "image": "/assets/products/cumin-seeds-jeera.jpg",
+    "origin": "Unjha, Gujarat & Jodhpur, Rajasthan",
+    "grade": "99.0% (Singapore) / 99.5%–99.8% (Europe Sortex); Volatile Oil 2.5%–3.5%",
+    "moisture": "Max 9.0%",
+    "purity": "99%–99.5% pure seed (< 0.5%–1.0% foreign matter); Acid Insoluble Ash < 1.5%",
+    "color": "Uniform greyish-brown bold aromatic seeds",
+    "defects": "< 1.5% immature/damaged seeds",
+    "packaging": "25kg, 50kg New PP Woven / Jute Bags or Multi-Wall Kraft Paper Bags",
+    "load20": "13–14 MT per 20ft Dry FCL",
+    "load40": "26–27 MT per 40ft HC Dry FCL",
+    "climate": null,
+    "ports": [
+     "Mundra Port",
+     "Gujarat",
+     "Pipavav Port",
+     "Gujarat",
+     "Nhava Sheva (JNPT)",
+     "Mumbai"
+    ],
+    "varieties": [
+     "Europe Quality 99.5% Sortex Clean",
+     "Singapore Quality 99% Machine Clean",
+     "Gulf Quality 98%–99%",
+     "Steam-Sterilized Ground Cumin Powder"
+    ],
+    "certs": [
+     "Spices Board India Registered",
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "ASTA & EU-MRL Tested",
+     "SGS Inspection"
+    ],
+    "sowing": "Oct–Nov (Rabi Crop)",
+    "harvest": "Feb–Apr",
+    "peak": [
+     "Mar",
+     "Apr",
+     "May",
+     "Jun",
+     "Jul",
+     "Aug"
+    ]
+   },
+   {
+    "name": "Turmeric Finger, Bulb & High-Curcumin Powder",
+    "category": "spices-herbs",
+    "hs": "09103020",
+    "image": "/assets/products/turmeric-finger-powder.jpg",
+    "origin": null,
+    "grade": "Double Polished Bold Finger (>5cm length); Curcumin Content 2.5% to 5.5%+",
+    "moisture": "Max 10.0% (Whole Finger) / Max 9.0% (Ground Powder)",
+    "purity": "< 0.5% foreign matter; 0% lead chromate or artificial Sudan dye",
+    "color": "Deep golden-yellow to bright orange-yellow metallic fracture",
+    "defects": "< 2.0% bulbs/pieces in whole finger grade (< 15mm)",
+    "packaging": "25kg, 50kg New Jute / PP Woven Bags or 25kg Poly-Lined Kraft Paper Bags",
+    "load20": "17–18 MT per 20ft Dry FCL",
+    "load40": "27 MT per 40ft HC Dry FCL",
+    "climate": null,
+    "ports": [
+     "Nhava Sheva (JNPT)",
+     "Mumbai",
+     "Chennai Port",
+     "Tamil Nadu",
+     "Mundra Port",
+     "Gujarat"
+    ],
+    "varieties": [
+     "Sangli Rajapore Finger (Curcumin 3.5%–4.5%)",
+     "Salem & Erode Double-Polished Finger",
+     "Nizamabad Europe Quality Finger & Bulb",
+     "High-Curcumin Ground Turmeric Powder (3%–5.5% Curcumin)"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "May–Jul",
+    "harvest": "Jan–Apr",
+    "peak": [
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun",
+     "Jul"
+    ]
+   },
+   {
+    "name": "Dried Red Chilli (Sannam S4, Teja S17 & Byadgi)",
+    "category": "spices-herbs",
+    "hs": "09042110",
+    "image": "/assets/products/dried-red-chilli.jpg",
+    "origin": "Guntur, Andhra Pradesh & Byadgi, Karnataka",
+    "grade": "Sortex Stemless / With-Stem; ASTA Color 40–160; Capsaicin SHU 15,000–100,000",
+    "moisture": "Max 11.0% (Whole Pods) / Max 9.0% (Powder/Flakes)",
+    "purity": "< 1.0% foreign matter; < 2.0% loose seeds",
+    "color": "Lustrous crimson-red to deep blood-red whole pods",
+    "defects": "< 3.0% broken pods; 0% white/bleached pods in Sortex grade",
+    "packaging": "10kg, 25kg Compressed Jute / PP Bags or 10kg Corrugated Cartons",
+    "load20": "6.5–7.5 MT (Uncompressed) / 12 MT (Baled) per 20ft Dry FCL",
+    "load40": "14–16 MT (Uncompressed) / 25 MT (Hydraulic Baled/Powder) per 40ft HC FCL",
+    "climate": "Ambient dry container or +10°C Reefer for long-term color retention",
+    "ports": [
+     "Chennai Port / Krishnapatnam",
+     "Nhava Sheva (JNPT)",
+     "Mumbai",
+     "Mundra Port",
+     "Gujarat"
+    ],
+    "varieties": [
+     "Teja S17 Fine (75",
+     "000–100",
+     "000 SHU)",
+     "Guntur Sannam S4 / 334 (35",
+     "000–45",
+     "000 SHU)",
+     "Byadgi Wrinkled (120–160 ASTA Color)",
+     "273 Wrinkle & Crushed Chilli Flakes / Powder"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Jul–Sep",
+    "harvest": "Jan–Apr",
+    "peak": [
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun",
+     "Jul"
+    ]
+   },
+   {
+    "name": "Coriander Seeds (Dhania)",
+    "category": "spices-herbs",
+    "hs": "09092190",
+    "image": "/assets/products/coriander-seeds.jpg",
+    "origin": "Kota & Ramganj Mandi, Rajasthan / Gondal, Gujarat",
+    "grade": "99.0%–99.5% Sortex Cleaned; Essential Oil (Linalool) > 0.35%",
+    "moisture": "Max 9.0%",
+    "purity": "< 0.5%–1.0% foreign matter; splits < 3.0% in whole seed grade",
+    "color": "Bright parrot-green to golden-yellow ribbed globular cremocarps",
+    "defects": "< 3.0% natural splits; 0% weevil damage",
+    "packaging": "20kg, 25kg, 40kg PP Woven / Jute Bags or Multi-Wall Paper Bags",
+    "load20": "10 MT per 20ft Dry FCL",
+    "load40": "20–21 MT per 40ft HC Dry FCL",
+    "climate": "Ambient dry container, phosphine fumigated & craft paper lined",
+    "ports": [
+     "Mundra Port",
+     "Gujarat",
+     "Nhava Sheva (JNPT)",
+     "Mumbai"
+    ],
+    "varieties": [
+     "Scooter Quality (Greenish-Yellow Bold)",
+     "Eagle Quality (99% Sortex Clean)",
+     "Badami Quality",
+     "Split Coriander (Dhana Dal) & Ground Powder"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Oct–Nov",
+    "harvest": "Feb–Apr",
+    "peak": [
+     "Mar",
+     "Apr",
+     "May",
+     "Jun",
+     "Jul"
+    ]
+   },
+   {
+    "name": "Malabar & Tellicherry Black Pepper",
+    "category": "spices-herbs",
+    "hs": "09041130",
+    "image": "/assets/products/black-pepper.jpg",
+    "origin": "Idukki & Wayanad, Kerala / Coorg (Kodagu), Karnataka",
+    "grade": null,
+    "moisture": "Max 11.0%",
+    "purity": "< 0.5% extraneous matter; Light Berries < 2.0%",
+    "color": "Uniform jet-black to dark brown deeply wrinkled spherical berries",
+    "defects": "< 1.0% pinheads or broken berries",
+    "packaging": "25kg, 50kg Double Jute Bags or Poly-Lined Kraft Paper Bags",
+    "load20": "14–15 MT per 20ft Dry FCL",
+    "load40": "26–27 MT per 40ft HC Dry FCL",
+    "climate": "Ambient dry container with desiccant blankets",
+    "ports": [
+     "Cochin Port",
+     "Kerala",
+     "Nhava Sheva (JNPT)",
+     "Mumbai",
+     "Mangalore Port"
+    ],
+    "varieties": [
+     "Malabar Garbled 1 (MG1 - 550 g/L & 570 g/L)",
+     "Tellicherry Garbled Extra Bold (TGEB > 4.25mm & TGSEB > 4.75mm)",
+     "500 g/L & 600 g/L Steam Sterilized",
+     "Coarse Cracked & Fine Black Pepper Powder"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Perennial Vine Crop (Monsoon flowering)",
+    "harvest": "Dec–Mar",
+    "peak": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun"
+    ]
+   },
+   {
+    "name": "Idukki Green Cardamom (Small Cardamom)",
+    "category": "spices-herbs",
+    "hs": "09083120",
+    "image": "/assets/products/spices-collection.jpg",
+    "origin": "Cardamom Hills (Idukki), Kerala",
+    "grade": "8mm+ Extra Bold (435+ g/L) / 7mm–8mm Bold (415+ g/L); Volatile Oil 6%–8%",
+    "moisture": "Max 10.0% (Electric kiln-cured to lock chlorophyll)",
+    "purity": "99.9% Sortex & hand-picked; 0% artificial green coloring",
+    "color": null,
+    "defects": "< 1.0% open/split pods or thrips marks in AGEB grade",
+    "packaging": null,
+    "load20": "10 MT per 20ft Dry/Reefer FCL",
+    "load40": "20 MT per 40ft HC FCL / Air Cargo Shipments",
+    "climate": "Cool dry or +15°C Reefer / Air Cargo; light-proof foil barrier",
+    "ports": [
+     "Cochin Port",
+     "Kerala",
+     "Cochin (COK) & Mumbai (BOM) Air Cargo"
+    ],
+    "varieties": [
+     "Alleppey Green Extra Bold (AGEB 8mm+)",
+     "Alleppey Green Bold (AGB 7mm–8mm)",
+     "6.5mm–7mm Food Service Grade",
+     "Decorticated Cardamom Seeds & Powder"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Perennial Shade-Grown Plantation",
+    "harvest": "Aug–Feb (5 to 6 picking rounds)",
+    "peak": [
+     "Sep",
+     "Oct",
+     "Nov",
+     "Dec",
+     "Jan",
+     "Feb",
+     "Mar"
+    ]
+   },
+   {
+    "name": "Fenugreek Seeds & Kasuri Methi",
+    "category": "spices-herbs",
+    "hs": "09109912",
+    "image": "/assets/products/fenugreek-seeds.jpg",
+    "origin": "Bikaner, Kota & Nagaur, Rajasthan",
+    "grade": "99.5% Sortex Clean Bold Seed; Saponin / Diosgenin Rich",
+    "moisture": "Max 9.5%",
+    "purity": "< 0.5% foreign matter; Acid Insoluble Ash < 1.2%",
+    "color": "Golden-amber hard rhomboidal seeds with maple-like aroma",
+    "defects": "< 1.0% shriveled or dark seeds",
+    "packaging": "25kg, 50kg PP Woven / Jute Bags or Multi-Wall Paper Bags",
+    "load20": "22–23 MT per 20ft Dry FCL",
+    "load40": "27 MT per 40ft HC Dry FCL",
+    "climate": "Ambient dry container, fumigated with Aluminum Phosphide",
+    "ports": [
+     "Mundra Port",
+     "Gujarat",
+     "Nhava Sheva (JNPT)",
+     "Mumbai"
+    ],
+    "varieties": [
+     "Bold Yellow Fenugreek Seed (99.5% Sortex)",
+     "Medium Machine-Cleaned Methi",
+     "Nagaur Dehydrated Kasuri Methi Leaves",
+     "Fine Ground Fenugreek Powder"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Oct–Nov",
+    "harvest": "Mar–Apr",
+    "peak": [
+     "Mar",
+     "Apr",
+     "May",
+     "Jun",
+     "Jul",
+     "Aug"
+    ]
+   },
+   {
+    "name": "Fresh & Dried Ginger (Sonth)",
+    "category": "spices-herbs",
+    "hs": "09101110",
+    "image": "/assets/products/fresh-ginger.jpg",
+    "origin": null,
+    "grade": null,
+    "moisture": "Fresh: Cure-dried skin | Dry Ginger: Max 10.5%",
+    "purity": "Fresh: < 0.5% soil (pressure washed) | Dry: > 99% purity, SO2 free",
+    "color": "Buff-yellow smooth skin, pungent lemony-warm aroma, low fiber",
+    "defects": "< 1.5% broken fingers",
+    "packaging": null,
+    "load20": "Fresh: 13 MT (Reefer) | Dry: 13–14 MT (20ft Dry FCL)",
+    "load40": "Fresh: 26 MT (40ft HC Reefer) | Dry: 26 MT (40ft HC Dry FCL)",
+    "climate": "Fresh: +12°C to +13°C, 85% RH, 20 CBM/h | Dry: Ambient dry",
+    "ports": [
+     "Nhava Sheva (JNPT)",
+     "Mumbai",
+     "Cochin Port",
+     "Kerala",
+     "Mundra Port",
+     "Gujarat"
+    ],
+    "varieties": [
+     "Fresh Washed Mature Ginger (150g–250g+ hands)",
+     "Cochin Unbleached Whole Dry Ginger (Sonth)",
+     "Sliced / Split Dry Ginger",
+     "Steam-Sterilized Ginger Powder (80 Mesh)"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Apr–May",
+    "harvest": "Dec–Apr (Mature High-Starch Crop)",
+    "peak": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun"
+    ]
+   },
+   {
+    "name": "Fresh, Brined & Dehydrated Green Peppercorns",
+    "category": "spices-herbs",
+    "hs": "09041110",
+    "image": "/assets/products/green-peppercorn.jpg",
+    "origin": "Wayanad & Idukki, Kerala / Chikmagalur, Karnataka",
+    "grade": "4.0mm–4.75mm Uniform Green Berries; Rehydration Ratio 1:3.5 (DGP)",
+    "moisture": "Dehydrated: Max 8.0% | Brined: 8%–10% NaCl food-grade brine (pH < 4.2)",
+    "purity": "99.5% purity; 0% black or pinhead berries",
+    "color": "Natural olive-to-emerald green whole round berries, mild herbaceous heat",
+    "defects": "< 1.5% broken skins",
+    "packaging": null,
+    "load20": "DGP: 5.5 MT | Brine Drums: 16 MT per 20ft FCL",
+    "load40": "DGP: 12 MT | Brine Drums: 25 MT per 40ft HC FCL",
+    "climate": "Ambient dry container (Cool storage preserves chlorophyll green color)",
+    "ports": [
+     "Cochin Port",
+     "Kerala",
+     "Nhava Sheva (JNPT)",
+     "Mumbai"
+    ],
+    "varieties": [
+     "Dehydrated Green Pepper (DGP Grade A)",
+     "Green Peppercorns in Brine (HDPE Drums / Cans)",
+     "Freeze-Dried Green Peppercorns",
+     "Fresh Green Pepper on Spikes (Air Cargo)"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Perennial Plantation",
+    "harvest": "Oct–Jan (Early unripe berry harvest)",
+    "peak": [
+     "Nov",
+     "Dec",
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr"
+    ]
+   },
+   {
+    "name": "Fresh & Dehydrated Curry Leaves",
+    "category": "spices-herbs",
+    "hs": "09109990",
+    "image": "/assets/products/curry-leaves.jpg",
+    "origin": "Coimbatore, Tamil Nadu / Guntur, Andhra Pradesh / Nashik, Maharashtra",
+    "grade": "Sortex Whole Green Leaflets; Essential Oil > 0.4%",
+    "moisture": "Dehydrated: Max 7.0% (Crisp green leaf)",
+    "purity": "> 99.5% pure leaflet (< 0.5% petiole/stems); 0% yellow/brown leaves",
+    "color": "Rich forest green aromatic pinnate leaflets",
+    "defects": "< 3.0% crushed leaves in whole dehydrated grade",
+    "packaging": "10kg / 15kg Double Poly-Lined 5-Ply Master Cartons",
+    "load20": "4.5–5.0 MT (Whole Leaves) / 12 MT (Powder) per 20ft Dry FCL",
+    "load40": "10–11 MT (Whole Leaves) / 24 MT (Powder) per 40ft HC FCL",
+    "climate": "Ambient dry container (Protected from direct sunlight and humidity)",
+    "ports": [
+     "Chennai Port",
+     "Tamil Nadu",
+     "Nhava Sheva (JNPT)",
+     "Mumbai",
+     "Mumbai (BOM) Air Cargo"
+    ],
+    "varieties": [
+     "Shade-Dried Whole Dehydrated Curry Leaves (Sortex)",
+     "Sterilized Curry Leaf Powder (80–100 Mesh)",
+     "Residue-Free Fresh Curry Leaves (Air Freight)"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Perennial Shrub",
+    "harvest": "Year-round (4 cuttings per year)",
+    "peak": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Sep",
+     "Oct",
+     "Nov",
+     "Dec"
+    ]
+   },
+   {
+    "name": "Ground & Blended Indian Masalas",
+    "category": "spices-herbs",
+    "hs": "09109100",
+    "image": "/assets/products/spices-collection.jpg",
+    "origin": "Navi Mumbai & Sangli, Maharashtra / Unjha, Gujarat",
+    "grade": "Cryogenic / Cold-Milled 60–100 Mesh; Steam-Sterilized (ETO-Free)",
+    "moisture": "Max 8.5%",
+    "purity": null,
+    "color": "Vibrant natural spice hue with locked-in volatile oil profile",
+    "defects": "Passed through 100-mesh sifter and 12,000 Gauss magnetic trap",
+    "packaging": null,
+    "load20": "15–16 MT per 20ft Dry FCL",
+    "load40": "25–26 MT per 40ft HC Dry FCL",
+    "climate": "Ambient dry container with multi-layer aluminum/poly moisture barrier",
+    "ports": [
+     "Nhava Sheva (JNPT)",
+     "Mumbai",
+     "Mundra Port",
+     "Gujarat"
+    ],
+    "varieties": [
+     "Madras Curry Powder (Mild & Hot)",
+     "Garam Masala & Biryani Masala",
+     "GCC Arabic Baharat / Kabsa Blends",
+     "Single-Origin Cryo-Ground Powders (60–100 Mesh)"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Multi-crop raw spice procurement in Q1",
+    "harvest": "Year-round ISO 22000 / HACCP blending & milling",
+    "peak": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun",
+     "Jul",
+     "Aug",
+     "Sep",
+     "Oct",
+     "Nov",
+     "Dec"
+    ]
+   },
+   {
+    "name": "Indian Tea (Assam CTC, Darjeeling & Nilgiri)",
+    "category": "spices-herbs",
+    "hs": "09024020",
+    "image": "/assets/products/indian-tea.jpg",
+    "origin": "Dibrugarh & Jorhat, Assam / Darjeeling, West Bengal / Nilgiris, Tamil Nadu",
+    "grade": null,
+    "moisture": "Max 6.0% (At time of garden/warehouse packing)",
+    "purity": "100% Camellia sinensis; Total Ash 4%–8%; Water Extract > 38%",
+    "color": null,
+    "defects": "0% stalk/fiber in primary grades; ISO 3720 compliant",
+    "packaging": null,
+    "load20": "11–12 MT (CTC) / 9 MT (Orthodox) per 20ft Dry FCL",
+    "load40": "23–24 MT (CTC) / 19 MT (Orthodox) per 40ft HC Dry FCL",
+    "climate": "Odor-free food-grade dry container lined with kraft paper",
+    "ports": [
+     "Kolkata Port / Haldia",
+     "Nhava Sheva (JNPT)",
+     "Mumbai",
+     "Cochin Port",
+     "Kerala"
+    ],
+    "varieties": [
+     "Assam CTC (BP",
+     "BOP",
+     "BOPSM",
+     "OF",
+     "PD)",
+     "Assam & Darjeeling Orthodox (FTGFOP1",
+     "TGFOP",
+     "FBOP)",
+     "Nilgiri High-Grown Fragrant Black Tea",
+     "Masala Chai & Cardamom Tea Blends"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Perennial Tea Estate Bush",
+    "harvest": "Mar–Apr (First Flush), May–Jun (Second Flush), Jul–Nov (Monsoon/Autumn Flush)",
+    "peak": [
+     "Apr",
+     "May",
+     "Jun",
+     "Jul",
+     "Aug",
+     "Sep",
+     "Oct",
+     "Nov"
+    ]
+   },
+   {
+    "name": "Indian Green Coffee Beans (Arabica & Robusta)",
+    "category": "spices-herbs",
+    "hs": "09011111",
+    "image": "/assets/products/indian-coffee-beans.jpg",
+    "origin": "Chikmagalur & Coorg (Kodagu), Karnataka / Wayanad, Kerala",
+    "grade": null,
+    "moisture": "10.5%–12.0% (Water Activity aw < 0.65)",
+    "purity": "Zero primary defects; electronic color-sorted & gravity-table graded",
+    "color": null,
+    "defects": "< 1% PB/broken beans in AA grade (Coffee Board of India standards)",
+    "packaging": null,
+    "load20": "19.2 MT (320 Bags x 60kg) per 20ft Dry FCL",
+    "load40": "26.4 MT (440 Bags x 60kg) per 40ft Dry FCL",
+    "climate": null,
+    "ports": [
+     "Mangalore Port",
+     "Karnataka",
+     "Cochin Port",
+     "Kerala",
+     "Chennai Port"
+    ],
+    "varieties": [
+     "Arabica Plantation AA & A (Washed)",
+     "Robusta Parchment AB (Kaapi Royale)",
+     "Robusta Cherry AA & AB",
+     "GI Monsooned Malabar AA"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Shade-Grown Estate Crop (Blossom showers Feb–Mar)",
+    "harvest": "Nov–Feb (Arabica) & Jan–Mar (Robusta)",
+    "peak": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun",
+     "Jul"
+    ]
+   }
+  ],
+  "grains-pulses": [
+   {
+    "name": "1121 & 1509 Basmati Rice",
+    "category": "grains-pulses",
+    "hs": "10063020",
+    "image": "/assets/products/basmati-rice-1121.jpg",
+    "origin": "Karnal & Kurukshetra, Haryana / Amritsar, Punjab (Indo-Gangetic Rice Belt)",
+    "grade": null,
+    "moisture": "Max 12.0%–12.5% (12–24 Months Aged Crop)",
+    "purity": null,
+    "color": "Translucent pearl white (Steam/Raw) or uniform golden/creamy amber (Sella)",
+    "defects": "< 1.0% Broken Kernels; Chalky grains < 2.0%; Damaged/Discolored < 0.5%",
+    "packaging": null,
+    "load20": "24–25 MT per 20ft Dry FCL",
+    "load40": "27–28 MT per 40ft Dry FCL",
+    "climate": null,
+    "ports": [
+     "Mundra Port",
+     "Gujarat",
+     "Kandla Port",
+     "Gujarat",
+     "Nhava Sheva (JNPT)",
+     "Mumbai"
+    ],
+    "varieties": [
+     "1121 Steam Basmati Rice (8.35mm+ average grain length)",
+     "1121 Golden Sella & White Creamy Sella (Parboiled)",
+     "1509 Steam & Sella Basmati Rice (8.30mm+)",
+     "Pusa 1401",
+     "Sugandha & Sharbati Basmati Lines"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "ISO 22000 & HACCP",
+     "SGS Pre-Shipment Inspection",
+     "EU Tricyclazole MRL < 0.01 mg/kg"
+    ],
+    "sowing": "Jun–Jul (Kharif Paddy)",
+    "harvest": "Oct–Dec",
+    "peak": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun",
+     "Oct",
+     "Nov",
+     "Dec"
+    ]
+   },
+   {
+    "name": "Non-Basmati Rice (IR64, Sona Masoori & Swarna)",
+    "category": "grains-pulses",
+    "hs": "10063010",
+    "image": "/assets/products/basmati-rice-1121.jpg",
+    "origin": "Andhra Pradesh, Telangana, Chhattisgarh & West Bengal",
+    "grade": null,
+    "moisture": "Max 13.5%–14.0%",
+    "purity": "> 99.5% Sortex Purity; Foreign Matter < 0.1%; Red/Streaked < 0.5%",
+    "color": "Bright white raw or golden parboiled uniform kernels",
+    "defects": "5% Max Broken (or 10% / 25% broken per tender specification)",
+    "packaging": "25kg, 50kg PP Woven Bags or 5kg, 10kg, 20kg BOPP / Non-Woven Retail Sacks",
+    "load20": "25–26 MT per 20ft Dry FCL",
+    "load40": "27–28 MT per 40ft Dry FCL",
+    "climate": null,
+    "ports": [
+     "Kakinada / Krishnapatnam Port",
+     "Mundra Port",
+     "Gujarat",
+     "Nhava Sheva (JNPT)",
+     "Mumbai"
+    ],
+    "varieties": [
+     "IR64 Parboiled & Raw Rice (5% & 25% Broken)",
+     "Sona Masoori Steam & Raw (BPT 5204)",
+     "PR11 / PR14 Long-Grain Non-Basmati (6.8mm+)",
+     "Swarna (MTU 7029)",
+     "Ponni & Palakkad Matta Rice"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Jun–Jul (Kharif) & Nov–Dec (Rabi)",
+    "harvest": "Oct–Dec (Kharif) & Mar–May (Rabi)",
+    "peak": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Nov",
+     "Dec"
+    ]
+   },
+   {
+    "name": "Milling & Durum Wheat (Sharbati & Lokwan)",
+    "category": "grains-pulses",
+    "hs": "10019910",
+    "image": "/assets/products/milling-wheat.jpg",
+    "origin": "Sehore & Vidisha, Madhya Pradesh / Saurashtra, Gujarat / Kota, Rajasthan",
+    "grade": null,
+    "moisture": "Max 12.0%",
+    "purity": "Foreign Matter < 0.5%; Other Food Grains < 1.0%",
+    "color": "Lustrous golden-amber hard vitreous kernels",
+    "defects": "< 2.0% broken/shriveled kernels; 0% ergot or live weevils",
+    "packaging": "25kg, 50kg New PP Woven / Jute Bags or Bulk-in-Container with Liner",
+    "load20": "25–26 MT per 20ft Dry FCL",
+    "load40": "27–28 MT per 40ft Dry FCL",
+    "climate": "Ambient dry container, phosphine fumigated (7-day exposure)",
+    "ports": [
+     "Mundra Port",
+     "Gujarat",
+     "Kandla Port",
+     "Gujarat",
+     "Nhava Sheva (JNPT)",
+     "Mumbai"
+    ],
+    "varieties": [
+     "MP Sharbati Golden Wheat",
+     "Gujarat Lokwan & Tukdi Wheat",
+     "Indian Amber Durum Wheat (Semolina Grade)",
+     " Sortex Cleaned Milling Wheat"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Nov–Dec (Rabi Season)",
+    "harvest": "Mar–May",
+    "peak": [
+     "Mar",
+     "Apr",
+     "May",
+     "Jun",
+     "Jul"
+    ]
+   },
+   {
+    "name": "Non-GMO Yellow Maize (Corn)",
+    "category": "grains-pulses",
+    "hs": "10059000",
+    "image": "/assets/products/grains-collection.jpg",
+    "origin": "Davangere, Karnataka / Nizamabad, Telangana / Chhindwara, MP / Bihar",
+    "grade": "100% Non-GMO; Protein 8.5%–10%; Starch > 65%; Test Weight > 72 kg/hl",
+    "moisture": "Max 13.5%–14.0% (Sun & Mechanical Dryer Cured)",
+    "purity": "Foreign Matter < 1.0%; Purity > 99.0%",
+    "color": "Bright orange-yellow dent/flint kernels, free from mold or musty odor",
+    "defects": "Broken kernels < 2.0%; Damaged/Discolored < 2.5%",
+    "packaging": "50kg New PP Woven Bags or Bulk-in-Container with Food-Grade Liner",
+    "load20": "24–25 MT per 20ft Dry FCL",
+    "load40": "27–28 MT per 40ft Dry FCL",
+    "climate": "Ambient dry container, fumigated with Aluminum Phosphide (56%)",
+    "ports": [
+     "Chennai / Visakhapatnam / Kakinada",
+     "Nhava Sheva (JNPT)",
+     "Mumbai",
+     "Mundra Port",
+     "Gujarat"
+    ],
+    "varieties": [
+     "Non-GMO Yellow Maize (Poultry & Cattle Feed Grade)",
+     "Sortex Human Consumption / Starch Grade Maize",
+     "White Maize (Corn)"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Jun–Jul (Kharif) & Oct–Nov (Rabi)",
+    "harvest": "Oct–Dec (Kharif) & Mar–Jun (Rabi Bihar/South Crop)",
+    "peak": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun",
+     "Nov",
+     "Dec"
+    ]
+   },
+   {
+    "name": "Kabuli Chickpeas & Desi Chana",
+    "category": "grains-pulses",
+    "hs": "07132010",
+    "image": "/assets/products/kabuli-chickpeas.jpg",
+    "origin": "Indore & Bhopal, Madhya Pradesh / Jalgaon & Akola, Maharashtra",
+    "grade": "42/44, 44/46, 58/60 Counts per Ounce (8mm to 12mm Screen Calibration)",
+    "moisture": "Max 11.5%–12.0%",
+    "purity": "> 99.5% Sortex Purity; Foreign Matter < 0.2%",
+    "color": "Creamy beige-white uniform ram’s-head peas, fast hydration & soft cooking",
+    "defects": "Broken/Split < 1.0%; Undersize < 2.0%; Weeviled 0%",
+    "packaging": "25kg, 50kg New PP Woven Bags or Multi-Wall Kraft Paper Bags",
+    "load20": "24 MT per 20ft Dry FCL",
+    "load40": "27 MT per 40ft Dry FCL",
+    "climate": "Ambient dry container, craft paper lined & fumigated",
+    "ports": [
+     "Mundra Port",
+     "Gujarat",
+     "Nhava Sheva (JNPT)",
+     "Mumbai"
+    ],
+    "varieties": [
+     "Kabuli Chickpeas Bold 42/44 & 44/46 Counts/oz (10mm–12mm)",
+     "Kabuli Chickpeas Medium 58/60 & 60/62 Counts/oz (8mm–9mm)",
+     "Desi Brown Chickpeas (Kala Chana)",
+     "Roasted Split Chickpeas (Dalia / Roasted Gram)"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Oct–Nov (Rabi Crop)",
+    "harvest": "Feb–Apr",
+    "peak": [
+     "Mar",
+     "Apr",
+     "May",
+     "Jun",
+     "Jul",
+     "Aug"
+    ]
+   },
+   {
+    "name": "Export Grade Peanuts & Groundnuts (Bold & Java)",
+    "category": "grains-pulses",
+    "hs": "12024210",
+    "image": "/assets/products/peanuts-groundnuts.jpg",
+    "origin": "Junagadh, Gondal & Rajkot (Saurashtra), Gujarat",
+    "grade": null,
+    "moisture": "Max 7.0%–7.5% (Prevents mold and rancidity during ocean transit)",
+    "purity": "> 99.5% Sortex Purity; Foreign Matter < 0.2%",
+    "color": "Reddish-brown oblong kernels (Bold) or rosy-pink spheroid kernels (Java)",
+    "defects": "Split/Broken < 2.0%; Imperfect/Shriveled < 2.0%",
+    "packaging": null,
+    "load20": "19–20 MT (Jute Bags) / 22 MT (Vacuum Packs) per 20ft Dry FCL",
+    "load40": "27–28 MT per 40ft Dry FCL",
+    "climate": "Ambient dry container with Super-Dry CaCl2 desiccant poles",
+    "ports": [
+     "Mundra Port",
+     "Gujarat",
+     "Pipavav Port",
+     "Gujarat",
+     "Nhava Sheva (JNPT)",
+     "Mumbai"
+    ],
+    "varieties": [
+     "Bold Groundnut Kernels (35/40",
+     "40/50",
+     "50/60 Counts/oz)",
+     "Java / TJ Groundnut Kernels (45/55",
+     "50/60",
+     "60/70",
+     "70/80 Counts/oz)",
+     "Blanched Whole & Split Peanuts (Skinless)",
+     "In-Shell Groundnuts (18/22 & 20/24 Counts)"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "EU/Codex Aflatoxin Lab Certified",
+     "SGS Pre-Shipment Inspection"
+    ],
+    "sowing": "Jun–Jul (Kharif) & Jan–Feb (Summer)",
+    "harvest": "Oct–Nov (Main Kharif) & Apr–May (Summer)",
+    "peak": [
+     "Nov",
+     "Dec",
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May"
+    ]
+   },
+   {
+    "name": "Indian Split Pulses & Lentils (Toor, Moong, Urad, Masoor & Chana Dal)",
+    "category": "grains-pulses",
+    "hs": "07139010",
+    "image": "/assets/products/pulses-dal.jpg",
+    "origin": "Latur, Akola & Jalgaon, Maharashtra / Indore, MP / Bikaner, Rajasthan",
+    "grade": "99.95% Buhler Color-Sorted (Silky Polished or Unpolished Natural)",
+    "moisture": "Max 11.5%–12.0%",
+    "purity": "Foreign Matter < 0.1%; Huskless Uniform Splits > 98%",
+    "color": null,
+    "defects": "Broken/Khanda < 1.5%; Weeviled grains 0%",
+    "packaging": "500g, 1kg, 2kg, 5kg Retail Pouches or 25kg / 50kg BOPP / PP Woven Bags",
+    "load20": "24 MT per 20ft Dry FCL",
+    "load40": "27 MT per 40ft Dry FCL",
+    "climate": "Ambient dry container, phosphine fumigated & craft paper lined",
+    "ports": [
+     "Nhava Sheva (JNPT)",
+     "Mumbai",
+     "Mundra Port",
+     "Gujarat"
+    ],
+    "varieties": [
+     "Toor Dal (Arhar / Pigeon Pea Split - Oily & Unpolished)",
+     "Chana Dal (Split Bengal Gram)",
+     "Moong Dal (Yellow Split & Green Whole Mung Bean)",
+     "Urad Dal (Black Matpe Whole Gota",
+     "Split & Washed)",
+     "Masoor Dal (Red Split & Malka Lentils)"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Jun–Jul (Kharif) & Oct–Nov (Rabi)",
+    "harvest": "Oct–Jan (Kharif Dals) & Mar–Apr (Rabi Chana/Masoor)",
+    "peak": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Nov",
+     "Dec"
+    ]
+   },
+   {
+    "name": "Non-GMO Soyabean Seeds & De-Oiled Meal (DOC)",
+    "category": "grains-pulses",
+    "hs": "12019000",
+    "image": "/assets/products/soyabean.jpg",
+    "origin": "Indore & Ujjain, Madhya Pradesh / Latur & Nanded, Maharashtra",
+    "grade": "100% PCR-Tested Non-GMO (< 0.01% GMO); Protein 38%–40% (Seed) / 46%–48% (Meal)",
+    "moisture": "Max 11.0%–12.0%",
+    "purity": "Sortex Food Grade: > 99.5% Purity | Meal: Sand/Silica < 2.0%, Fiber < 6.0%",
+    "color": "Creamy yellow round seeds with light hilum (Tofu/Soymilk Grade)",
+    "defects": "Splits < 2.0% in Sortex Food Grade; Damaged < 1.0%",
+    "packaging": "25kg, 50kg New PP Woven Bags or 1 MT Jumbo FIBC Bags / Bulk Container",
+    "load20": "23–24 MT (Seed) / 21–22 MT (Meal) per 20ft Dry FCL",
+    "load40": "27 MT per 40ft Dry FCL",
+    "climate": "Ambient dry container with moisture-absorbent poles",
+    "ports": [
+     "Mundra Port",
+     "Gujarat",
+     "Nhava Sheva (JNPT)",
+     "Mumbai",
+     "Kandla Port"
+    ],
+    "varieties": [
+     "Identity-Preserved (IP) Non-GMO Food Grade Yellow Soyabean",
+     "Normal FAQ Yellow Soyabean Seed",
+     "Non-GMO Soybean De-Oiled Cake (DOC 46%–48% Protein)",
+     "Hi-Pro Defatted Soya Flour & TVP Chunks"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Jun–Jul (Monsoon Kharif)",
+    "harvest": "Oct–Nov",
+    "peak": [
+     "Nov",
+     "Dec",
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May"
+    ]
+   },
+   {
+    "name": "Mustard Seeds (Black & Yellow) & Rapeseed Meal",
+    "category": "grains-pulses",
+    "hs": "12075090",
+    "image": "/assets/products/mustard-seeds.jpg",
+    "origin": "Alwar, Bharatpur & Sri Ganganagar, Rajasthan / Banaskantha, Gujarat",
+    "grade": "99.5% Sortex Cleaned; Oil Content 38%–42% (Black/Brown) / 34%–36% (Yellow)",
+    "moisture": "Max 8.0% (Seeds) / Max 10.0% (Rapeseed Meal)",
+    "purity": "< 0.5% foreign matter; 0% argemone seeds",
+    "color": "Uniform reddish-black or bright golden-yellow spherical seeds",
+    "defects": "< 1.0% broken/damaged seeds",
+    "packaging": null,
+    "load20": "22–24 MT per 20ft Dry FCL",
+    "load40": "27 MT per 40ft Dry FCL",
+    "climate": "Ambient dry container, phosphine fumigated",
+    "ports": [
+     "Mundra Port",
+     "Gujarat",
+     "Kandla Port",
+     "Gujarat",
+     "Nhava Sheva (JNPT)",
+     "Mumbai"
+    ],
+    "varieties": [
+     "Black / Brown Mustard Seeds (Bold & Micro Rai - Oil 38%–42%)",
+     "Yellow Mustard Seeds (99.5% Sortex)",
+     "Mustard / Rapeseed De-Oiled Cake (DOC 37%–38% Protein)"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Oct–Nov (Rabi Oilseed Crop)",
+    "harvest": "Feb–Apr",
+    "peak": [
+     "Mar",
+     "Apr",
+     "May",
+     "Jun",
+     "Jul",
+     "Aug"
+    ]
+   },
+   {
+    "name": "ICUMSA 45, 100 & 150 Indian Cane Sugar",
+    "category": "grains-pulses",
+    "hs": "17019990",
+    "image": "/assets/products/refined-sugar.jpg",
+    "origin": "Kolhapur, Sangli, Pune & Solapur, Maharashtra",
+    "grade": null,
+    "moisture": "Max 0.04%–0.06% (Free-flowing dry crystals)",
+    "purity": "100% Water Soluble; SO2 < 15 mg/kg (ICUMSA 45) / < 50 mg/kg (S30)",
+    "color": "Sparkling pure white cubical crystals, odor-free sweet taste",
+    "defects": "0% caking or lumps; magnetic particle free",
+    "packaging": null,
+    "load20": "26–27 MT (540 Bags x 50kg) per 20ft Dry FCL",
+    "load40": "27–28 MT per 40ft Dry FCL",
+    "climate": "Clean, dry, odor-free 20ft container lined with heavy kraft paper",
+    "ports": [
+     "Nhava Sheva (JNPT)",
+     "Mumbai",
+     "Mundra Port",
+     "Gujarat"
+    ],
+    "varieties": [
+     "ICUMSA 45 Refined Sparkling White Cane Sugar",
+     "ICUMSA 80–100 (M30 Medium Grain Crystal Sugar)",
+     "ICUMSA 100–150 (S30 Small Grain Plantation White)",
+     "VHP Raw Cane Sugar (ICUMSA 600–1200)"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "12–18 Month Sugarcane Crop (Adsali, Pre-seasonal & Suru)",
+    "harvest": "Oct–Apr (Sugar Mill Crushing Season)",
+    "peak": [
+     "Nov",
+     "Dec",
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May"
+    ]
+   },
+   {
+    "name": "Chemical-Free Kolhapur Jaggery (Gur Blocks, Cubes & Powder)",
+    "category": "grains-pulses",
+    "hs": "17011310",
+    "image": "/assets/products/jaggery.jpg",
+    "origin": "Kolhapur & Sangli, Maharashtra / Muzaffarnagar, Uttar Pradesh",
+    "grade": null,
+    "moisture": "Blocks: Max 5.0%–6.0% | Jaggery Powder: Max 1.5%–2.0% (Sun/Tray Dried)",
+    "purity": null,
+    "color": "Natural golden-amber to rich caramel-brown, crystalline texture",
+    "defects": "Water insoluble matter < 1.0%; Ash < 3.5%",
+    "packaging": null,
+    "load20": "20–22 MT per 20ft Dry FCL",
+    "load40": "26–27 MT per 40ft HC Dry FCL",
+    "climate": null,
+    "ports": [
+     "Nhava Sheva (JNPT)",
+     "Mumbai"
+    ],
+    "varieties": [
+     "GI Kolhapur Golden Jaggery Blocks (250g",
+     "500g",
+     "1kg",
+     "5kg)",
+     "Bite-Sized Jaggery Cubes (Chakki / Bite Cubes)",
+     "Free-Flowing Natural & Organic Jaggery Powder (Shakkar)",
+     "Liquid Jaggery (Kakvi) & Spiced Ginger/Sesame Jaggery"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Sugarcane cultivation",
+    "harvest": "Oct–Apr",
+    "peak": [
+     "Nov",
+     "Dec",
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May"
+    ]
+   },
+   {
+    "name": "Guar Gum Powder (E412) & Refined Guar Splits",
+    "category": "grains-pulses",
+    "hs": "13023230",
+    "image": "/assets/products/grains-collection.jpg",
+    "origin": "Jodhpur, Bikaner & Sri Ganganagar, Rajasthan",
+    "grade": null,
+    "moisture": "Max 10.0%–11.0%",
+    "purity": null,
+    "color": "Free-flowing off-white to pale cream fine powder, odorless",
+    "defects": "99% passing through 200 Mesh (75 microns)",
+    "packaging": null,
+    "load20": "20 MT (800 Bags x 25kg on 20 Pallets) per 20ft Dry FCL",
+    "load40": "26–27 MT per 40ft Dry FCL",
+    "climate": "Ambient dry container, moisture-proof pallet stretch wrap",
+    "ports": [
+     "Mundra Port",
+     "Gujarat",
+     "Nhava Sheva (JNPT)",
+     "Mumbai"
+    ],
+    "varieties": [
+     "Food Grade Guar Gum Powder E412 (200 Mesh",
+     "3500–5500+ CPS)",
+     "Fast-Hydration Oil & Gas Hydraulic Fracturing Guar Gum",
+     "Refined Dehusked Guar Splits (90%–92% Galactomannan)",
+     "High-Protein Guar Korma & Churi Meal (Cattle/Aqua Feed)"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Jul–Aug (Monsoon Rainfed Crop)",
+    "harvest": "Oct–Dec",
+    "peak": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun",
+     "Jul",
+     "Aug",
+     "Sep",
+     "Oct",
+     "Nov",
+     "Dec"
+    ]
+   },
+   {
+    "name": "Composted Organic Cow Dung Manure & Vermicompost",
+    "category": "grains-pulses",
+    "hs": "31010099",
+    "image": "/assets/products/cow-dung-manure.jpg",
+    "origin": "Pune & Nashik, Maharashtra / Anand, Gujarat",
+    "grade": null,
+    "moisture": "20%–25% (Retains beneficial microbial flora without excess water weight)",
+    "purity": "100% machine-sieved; 0% stones, glass, plastics, or viable weed seeds",
+    "color": "Dark brown-to-black granular humus with earthy forest-soil smell (Odor-free)",
+    "defects": null,
+    "packaging": null,
+    "load20": "22–24 MT per 20ft Dry FCL",
+    "load40": "27–28 MT per 40ft HC Dry FCL",
+    "climate": null,
+    "ports": [
+     "Nhava Sheva (JNPT)",
+     "Mumbai",
+     "Mundra Port",
+     "Gujarat"
+    ],
+    "varieties": [
+     "Sterilized Composted Cow Dung Manure Powder (2mm–4mm sieved)",
+     "Earthworm Vermicompost (NPK & Humic Acid Enriched)",
+     "Pelletized Organic Manure (4mm–6mm Granules)",
+     "Sun-Dried Desi Cow Dung Cakes"
+    ],
+    "certs": [
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "Phytosanitary Certificate (NPPO India)",
+     "Fumigation Certificate",
+     "SGS / Geo-Chem / Bureau Veritas Inspection"
+    ],
+    "sowing": "Continuous Dairy & Gaushala Aggregation",
+    "harvest": "Year-round 60-day aerobic & vermi-composting cycle",
+    "peak": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "Sep",
+     "Oct",
+     "Nov",
+     "Dec"
+    ]
+   }
+  ],
+  "dry-fruits-nuts": [
+   {
+    "name": "Indian Cashew Kernels (W180, W240 & W320)",
+    "category": "dry-fruits-nuts",
+    "hs": "08013220",
+    "image": "/assets/products/cashew-kernels.jpg",
+    "origin": "Vengurla (Konkan), Maharashtra / Mangalore, Karnataka / Kollam, Kerala",
+    "grade": null,
+    "moisture": "Max 3.5%–5.0% (Crisp snap, prevents rancidity)",
+    "purity": "99.9% optical laser sorted & metal-detected; 0% shell fragments or testa",
+    "color": "Uniform ivory-white to pale ash-white kidney-shaped whole kernels",
+    "defects": "< 5% broken in Whole grades; Next Lower Size (NLSG) < 5%",
+    "packaging": null,
+    "load20": "15.87 MT (700 Cartons x 22.68kg) per 20ft Dry FCL",
+    "load40": "24.94 MT (1,100 Cartons x 22.68kg) per 40ft HC Dry FCL",
+    "climate": "Ambient dry container with kraft liner & desiccant bags",
+    "ports": [
+     "Mangalore Port / Cochin Port",
+     "Nhava Sheva (JNPT)",
+     "Mumbai"
+    ],
+    "varieties": [
+     "Whole White Kernels: W180 (King of Cashew)",
+     "W210 (Jumbo)",
+     "W240",
+     "W320",
+     "W450",
+     "Scorched Wholes: SW240",
+     "SW320",
+     "Cashew Splits & Butts: FS (Fancy Splits)",
+     "FB (Fancy Butts)",
+     "Cashew Pieces: LWP (Large White Pieces)",
+     "SWP (Small White Pieces)",
+     "BB (Baby Bits)"
+    ],
+    "certs": [
+     "GST & IEC Registered (Guar Exports)",
+     "AFI (Association of Food Industries USA) Grade",
+     "ISO 22000 & HACCP",
+     "GST Registered (India)",
+     "SGS Inspection"
+    ],
+    "sowing": "Perennial Coastal Orchard (Flowering Dec–Feb)",
+    "harvest": null,
+    "peak": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun",
+     "Sep",
+     "Oct",
+     "Nov",
+     "Dec"
+    ]
+   },
+   {
+    "name": "Mithila Phool Makhana (Raw & Roasted Fox Nuts)",
+    "category": "dry-fruits-nuts",
+    "hs": "08109090",
+    "image": "/assets/products/fox-nuts-makhana.jpg",
+    "origin": "Darbhanga, Madhubani & Purnia (GI Mithila Region), Bihar",
+    "grade": null,
+    "moisture": "Max 7.0%–8.0% (Ultra-crisp popped texture)",
+    "purity": null,
+    "color": "Snowy pearl-white round puffed lotus seeds",
+    "defects": "< 2.0% flattened (Chapta) or broken flakes",
+    "packaging": null,
+    "load20": "1.8–2.0 MT per 20ft Dry FCL",
+    "load40": "3.8–4.0 MT (400–450 Master Cartons) per 40ft HC Container",
+    "climate": null,
+    "ports": [
+     "Nhava Sheva (JNPT)",
+     "Mumbai",
+     "Kolkata Port / Haldia",
+     "Mumbai (BOM) & Delhi (DEL) Air Cargo"
+    ],
+    "varieties": [
+     "6+ Suta Rasgulla Jumbo Phool Makhana (18mm–22mm+)",
+     "5+ Suta Handpicked Premium Raw Makhana (15mm–18mm)",
+     "4–5 Suta Commercial Roasting Grade (12mm–15mm)",
+     "Olive-Oil Roasted & Seasoned Makhana (Himalayan Pink Salt",
+     "Peri-Peri",
+     "Cream & Onion",
+     "Truffle)"
+    ],
+    "certs": [
+     "GI Mithila Makhana Sourcing",
+     "DGFT IEC (Importer-Exporter Code)",
+     "GST Registered (India)",
+     "ISO 22000 & Gluten-Free / Non-GMO",
+     "US FDA Prior Notice Ready"
+    ],
+    "sowing": "Dec–Jan (Aquatic Pond Cultivation)",
+    "harvest": "Aug–Nov (Seed collection & traditional artisan popping)",
+    "peak": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "Sep",
+     "Oct",
+     "Nov",
+     "Dec"
+    ]
+   }
+  ]
+ }
+}

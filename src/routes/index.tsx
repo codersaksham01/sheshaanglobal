@@ -13,6 +13,7 @@ import {
   Landmark,
   MapPin,
   Package,
+  Plus,
   Search,
   ShieldCheck,
   Sprout,
@@ -817,16 +818,24 @@ function HomePage() {
         </div>
         <div className="sg-mock-categories" data-stagger>
           {portfolio.map((item) => (
-            <a key={item.filters} href={portfolioLink(item.filters)}>
-              <img
-                {...sheshaanImage(`products/${categoryImages[item.filters]}.webp`)}
-                loading="lazy"
-                decoding="async"
-              />
-              <div>
-                <h3>{item.filters === "spices" ? "Spices" : item.name}</h3>
-                <p>{item.examples}</p>
-                <ArrowRight size={17} aria-hidden="true" />
+            <a
+              key={item.filters}
+              href={portfolioLink(item.filters)}
+              className="sg-product-card"
+            >
+              <div className="sg-product-img">
+                <img
+                  {...sheshaanImage(`products/${categoryImages[item.filters]}.webp`)}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="sg-product-badge">{item.name}</span>
+              </div>
+              <div className="p-4">
+                <h3 className="text-base font-semibold text-[var(--sg-ink)]">
+                  {item.filters === "spices" ? "Spices" : item.name}
+                </h3>
+                <p className="mt-1 text-sm text-[var(--sg-muted)]">{item.examples}</p>
               </div>
             </a>
           ))}
@@ -1199,22 +1208,32 @@ function HomePage() {
           <h2>Frequently Asked Questions</h2>
           <p>Answers to common questions from international buyers.</p>
         </div>
-        <div className="sg-faq">
+        <div className="sg-faq" data-stagger>
           {questions.map(([question, answer, href, linkLabel]) => (
-            <details key={question}>
+            <details
+              key={question}
+              className="sg-faq-item"
+              data-stagger
+            >
               <summary>
+                <span className="sg-faq-icon">
+                  <Plus size={16} />
+                </span>
                 {question}
-                <ChevronRight size={16} aria-hidden="true" />
               </summary>
-              <p>
-                {answer}
-                {href && (
-                  <>
-                    {" "}
-                    <a href={href}>{linkLabel}</a>
-                  </>
-                )}
-              </p>
+              <div className="sg-faq-body">
+                <p>
+                  {answer}
+                  {href && (
+                    <>
+                      {" "}
+                      <a href={href} className="text-[var(--sg-green)] font-medium underline underline-offset-3 hover:text-[var(--sg-gold-text)]">
+                        {linkLabel}
+                      </a>
+                    </>
+                  )}
+                </p>
+              </div>
             </details>
           ))}
         </div>
