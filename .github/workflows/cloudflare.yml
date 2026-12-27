@@ -40,7 +40,10 @@ jobs:
 
       # Publish into the existing production service so routing/production
       # slots are preserved (the same service "Workers Builds" deployed to).
+      # Wrangler has no --service flag (it exits 1 with "Unknown argument"),
+      # so target the service by its Worker name instead. The name must match
+      # the existing Cloudflare service token "proud-river-67eb".
       - name: Publish to Cloudflare
-        run: npx wrangler deploy --service=proud-river-67eb
+        run: npx wrangler deploy --name=proud-river-67eb
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
