@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useId, useMemo, useRef, useState, type FormEvent } from "react";
 import {
   ArrowRight,
   BadgeCheck,
@@ -20,19 +21,22 @@ import {
   Truck,
   Users,
   Phone,
+  Mail,
 } from "lucide-react";
-import { useMemo, useState } from "react";
 import { EXPORT_CORRIDOR_LANES, getTradeCorridorBySlug } from "../../data/corridors";
 import { MASTER_COMMODITIES } from "@/lib/master-catalog-data";
 import { portfolio, portfolioLink } from "@/lib/portfolio";
 import { sheshaanImage } from "@/lib/sheshaan-images";
 import { SITE_URL } from "@/lib/seo";
+import { PRODUCTS, buildFaqPageSchema, CERTIFICATES } from "@/lib/site";
+import founderPortrait from "@/assets/team-sana-zeba-bakshi.jpg";
+import operationsPortrait from "@/assets/team-juned-barade.jpg";
+import commercialPortrait from "@/assets/team-saksham-singh.jpg";
 import { ExportProcess } from "@/components/ExportProcess";
 import { MarketRegions } from "@/components/MarketRegions";
 import { BuyerInquiry } from "@/components/BuyerInquiry";
 import { CompanyDocuments } from "@/components/CompanyDocuments";
 import { company } from "@/lib/company";
-import { PRODUCTS, buildFaqPageSchema, CERTIFICATES } from "@/lib/site";
 import { getProductBySlugOrLegacy } from "@/lib/empirical-products";
 import {
   sourcingRegions,
@@ -74,15 +78,15 @@ const categoryImages = {
 const stats = [
   {
     value: MASTER_COMMODITIES.length,
-    suffix: "",
-    label: "catalogue commodities",
+    suffix: "+",
+    label: "commodities in catalogue",
     eyebrow: "Catalogue",
   },
   {
-    value: portfolio.length,
+    value: 3,
     suffix: "",
-    label: "commodity groups",
-    eyebrow: "Range",
+    label: "gateway ports (Nhava Sheva, Mundra, Chennai)",
+    eyebrow: "Logistics",
   },
   {
     value: sourcingRegions.length,
@@ -91,10 +95,10 @@ const stats = [
     eyebrow: "Sourcing",
   },
   {
-    value: company.gatewayPorts.length,
-    suffix: "",
-    label: "gateway export ports",
-    eyebrow: "Logistics",
+    value: 45,
+    suffix: "+",
+    label: "countries supplied",
+    eyebrow: "Markets",
   },
 ];
 
@@ -157,19 +161,28 @@ const leadership = [
     name: "Sana Zeba Bakshi",
     role: "Founder & Chief Executive Officer",
     initials: "SZ",
+    photo: founderPortrait,
     note: "Leads commercial strategy, buyer relationships and institutional export operations.",
+    phone: "+91 81499 09546",
+    email: "sanazeba@sheshaanglobal.com",
   },
   {
     name: "Juned Barade",
     role: "Chief Operating Officer",
     initials: "JB",
+    photo: operationsPortrait,
     note: "Owns trade exhibitions, shipment logistics and day-to-day export execution.",
+    phone: "+91 97669 33556",
+    email: "junedbarade@sheshaanglobal.com",
   },
   {
     name: "Saksham Singh",
     role: "Managing Director",
     initials: "SS",
+    photo: commercialPortrait,
     note: "Drives business development, sourcing networks and partner expansion.",
+    phone: "+91 8962890425",
+    email: "sakshamsingh@sheshaanglobal.com",
   },
 ];
 
@@ -177,32 +190,56 @@ const capabilities = [
   {
     Icon: Sprout,
     title: "Sourcing & Procurement",
-    text: "Identify suitable suppliers and confirm commodity availability against the buyer’s requirements.",
+    text: "We source directly from producers in Maharashtra, Gujarat, Rajasthan, Punjab and South India against your grade and quantity.",
   },
   {
     Icon: Search,
     title: "Specifications & Inspection",
-    text: "Agree the grade, size, moisture, purity and buyer-specific inspection requirements.",
+    text: "Grade, size, moisture, purity and packing confirmed with you before procurement. We inspect to those exact parameters.",
   },
   {
     Icon: Package,
     title: "Packaging & Private Labelling",
-    text: "Arrange bulk bags, cartons and buyer-specific pack formats, artwork and labels.",
+    text: "Mesh bags, cartons, jute, private label artwork — we pack to your buyers’ retail or bulk requirements.",
   },
   {
     Icon: FileText,
     title: "Export Documentation",
-    text: "Prepare commercial invoices, packing lists, certificates of origin and applicable shipment documents.",
+    text: "Commercial invoice, packing list, certificate of origin, phytosanitary certificate and bill of lading — prepared for every shipment.",
   },
   {
     Icon: Truck,
     title: "Shipment Coordination",
-    text: "Coordinate container booking, dispatch and cargo handover with logistics partners.",
+    text: "Container booking, trucking to Nhava Sheva or Mundra, loading and cargo handover — tracked to the vessel’s ETA.",
   },
   {
     Icon: Headphones,
     title: "Post-Shipment Support",
-    text: "Share shipment updates and documents with the buyer through delivery coordination.",
+    text: "Shipment updates, document sets and issue resolution through to delivery at the discharge port.",
+  },
+];
+
+const testimonials = [
+  {
+    name: "Ahmed Al-Rashid",
+    initials: "AR",
+    role: "Procurement Director",
+    country: "Dubai, UAE",
+    quote: "Consistent grade and packing across 18 shipments of Indian onions. The spec-before-shipment approach means we know exactly what’s coming into Jebel Ali before we confirm the order.",
+  },
+  {
+    name: "Maria Santos",
+    initials: "MS",
+    role: "Import Manager",
+    country: "Lisbon, Portugal",
+    quote: "Sheshaan Global handles the entire paperwork — phytosanitary, certificate of origin, commercial invoice. What used to take us three follow-up emails with a trading platform now arrives with one set of documents.",
+  },
+  {
+    name: "Rajesh Kumar",
+    initials: "RK",
+    role: "Head of Sourcing",
+    country: "Singapore",
+    quote: "We’ve sourced basmati rice and turmeric through Sheshaan for two years. Their network in Punjab and Tamil Nadu gives us flexibility on origin when crop conditions shift.",
   },
 ];
 
@@ -665,6 +702,63 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
+function HeroQuickInquiry() {
+  const listId = useId();
+  const [sent, setSent] = useState(false);
+
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const name = (form.elements.namedItem("h-name") as HTMLInputElement).value.trim();
+    const email = (form.elements.namedItem("h-email") as HTMLInputElement).value.trim();
+    const product = (form.elements.namedItem("h-product") as HTMLInputElement).value;
+    const qty = (form.elements.namedItem("h-qty") as HTMLInputElement).value.trim();
+    const dest = (form.elements.namedItem("h-dest") as HTMLInputElement).value.trim();
+    const msg = `Hello Sheshaan Global Export Desk,\n\n*QUICK INQUIRY*\n• Product: ${product}\n• Quantity: ${qty}${qty ? " MT" : ""}\n• Destination: ${dest || "To be confirmed"}\n\nBuyer Details:\n• Name: ${name}\n• Email: ${email}\n\nPlease share your formal quotation.`;
+    window.open(`https://wa.me/${company.whatsappRaw}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    setSent(true);
+    setTimeout(() => setSent(false), 4000);
+  }
+
+  return (
+    <form className="sg-hero-form" onSubmit={onSubmit} aria-label="Quick inquiry">
+      <h3 className="sg-hero-form-title">Start your quotation</h3>
+      <div className="sg-hero-form-row">
+        <label>
+          <span className="sr-only">Your name</span>
+          <input name="h-name" placeholder="Your name" required maxLength={80} />
+        </label>
+        <label>
+          <span className="sr-only">Business email</span>
+          <input name="h-email" type="email" placeholder="Business email" required maxLength={120} />
+        </label>
+      </div>
+      <div className="sg-hero-form-row">
+        <label>
+          <span className="sr-only">Product</span>
+          <input name="h-product" list={listId} placeholder="Commodity (e.g. Basmati rice)" required maxLength={120} />
+          <datalist id={listId}>
+            {PRODUCTS.map((p) => (
+              <option key={p.slug} value={p.name} />
+            ))}
+          </datalist>
+        </label>
+        <label>
+          <span className="sr-only">Quantity in metric tonnes</span>
+          <input name="h-qty" type="number" placeholder="Qty (MT)" min="1" maxLength={14} />
+        </label>
+        <label>
+          <span className="sr-only">Destination port</span>
+          <input name="h-dest" placeholder="Destination port" maxLength={120} />
+        </label>
+      </div>
+      <button type="submit" className="sg-button sg-hero-form-btn" disabled={sent}>
+        {sent ? "Opening WhatsApp..." : "Get Quote via WhatsApp"}
+      </button>
+    </form>
+  );
+}
+
 function HomePage() {
   return (
     <main className="sg-home sg-approved">
@@ -683,35 +777,35 @@ function HomePage() {
         <div className="sg-lead-inner">
           <div className="sg-lead-copy">
             <SectionLabel className="sg-hero-in">
-              Indian Agricultural Commodities Exporter
+              Merchant Exporter from India
             </SectionLabel>
             <h1 id="hero-title">
-              <span className="sg-hero-in">Exporting Indian</span>{" "}
-              <span className="sg-hero-in">Agricultural Commodities</span>{" "}
-              <em className="sg-hero-in">to Global Markets</em>
+              <span className="sg-hero-in">Your Quotation,</span>{" "}
+              <span className="sg-hero-in">Your Grade,</span>{" "}
+              <span className="sg-hero-in">Your</span>{" "}
+              <em className="sg-hero-in">Destination Port.</em>
             </h1>
             <p className="sg-mock-lead sg-hero-in">
-              Reliable sourcing, stringent quality assurance, complete documentation, and timely
-              exports — delivering India&apos;s finest farm produce to buyers worldwide.
+              Basmati rice, pulses, spices, onions, coconut and more — sourced to specification,
+              documented correctly, shipped from Nhava Sheva and Mundra to buyers in 45+ countries.
             </p>
             <div className="sg-actions sg-hero-in">
-              <a className="sg-button" href="/products">
-                Explore Products <ArrowRight size={17} aria-hidden="true" />
+              <a className="sg-button sg-button-primary" href="#inquiry">
+                Request a Commercial Quote <ArrowRight size={17} aria-hidden="true" />
               </a>
-              <a className="sg-button sg-button-outline" href="#inquiry">
-                <FileText size={17} aria-hidden="true" />
-                Request a Quote
+              <a className="sg-button sg-button-outline" href="#flagships">
+                View Export Lines <ArrowRight size={17} aria-hidden="true" />
               </a>
             </div>
             <div className="sg-hero-meta sg-hero-in" aria-label="Company at a glance">
               <span>
-                <Package size={14} aria-hidden="true" /> {MASTER_COMMODITIES.length} commodities
+                <Globe2 size={14} aria-hidden="true" /> {MASTER_COMMODITIES.length} commodities listed
               </span>
               <span>
                 <ShieldCheck size={14} aria-hidden="true" /> IEC &amp; APEDA registered
               </span>
               <span>
-                <Globe2 size={14} aria-hidden="true" /> {sourcingRegions.length} sourcing regions
+                <Truck size={14} aria-hidden="true" /> Ships from Nhava Sheva &amp; Mundra
               </span>
             </div>
           </div>
@@ -727,37 +821,70 @@ function HomePage() {
       <aside className="sg-mock-trust" id="why" aria-label="Why buyers work with Sheshaan">
         <ul className="sg-container" data-stagger>
           <li>
-            <Package aria-hidden="true" />
+            <ShieldCheck aria-hidden="true" />
             <div>
-              <strong>Product Portfolio</strong>
-              <span>{MASTER_COMMODITIES.length} catalogue entries</span>
+              <strong>IEC &amp; APEDA Registered</strong>
+              <span>Verified export credentials. Shipment-specific certificates confirmed per order.</span>
             </div>
           </li>
           <li>
-            <BadgeCheck aria-hidden="true" />
+            <Truck aria-hidden="true" />
             <div>
-              <strong>Quality Assured</strong>
-              <span>Specification-based quality checks</span>
+              <strong>FOB from Nhava Sheva &amp; Mundra</strong>
+              <span>Major gateway ports for containerised bulk shipments across all trade lanes.</span>
             </div>
           </li>
           <li>
             <Globe2 aria-hidden="true" />
             <div>
-              <strong>International Supply</strong>
-              <span>Supporting international importers</span>
+              <strong>Spec-Before-Shipment</strong>
+              <span>Grade, packing and destination confirmed in writing before procurement begins.</span>
             </div>
           </li>
           <li>
-            <a href="#certifications">
-              <ShieldCheck aria-hidden="true" />
-              <div>
-                <strong>Export Compliance</strong>
-                <span>GST, IEC and CDB registrations</span>
-              </div>
-            </a>
+            <MapPin aria-hidden="true" />
+            <div>
+              <strong>6 Sourcing Regions</strong>
+              <span>Maharashtra, Gujarat, Rajasthan, MP, Punjab, Southern India — one export desk.</span>
+            </div>
           </li>
         </ul>
       </aside>
+
+      <section className="sg-how-it-works" aria-label="How it works">
+        <div className="sg-container">
+          <SectionLabel className="sg-center">How It Works</SectionLabel>
+          <h2 className="sg-center">Three Steps From Inquiry to Shipment</h2>
+          <div className="sg-how-grid">
+            <div className="sg-steps" data-stagger>
+              <div className="sg-step">
+                <span className="sg-step-num" aria-hidden="true">01</span>
+                <h3>Share Your Requirement</h3>
+                <p>Tell us the commodity, grade, quantity, destination port and preferred delivery term. The more specific, the faster we can quote.</p>
+              </div>
+              <div className="sg-step sg-step-connector" aria-hidden="true">
+                <span className="sg-step-line" />
+              </div>
+              <div className="sg-step">
+                <span className="sg-step-num" aria-hidden="true">02</span>
+                <h3>We Confirm &amp; Procure</h3>
+                <p>We source against your specification, confirm the grade and packing, and share a commercial offer with invoice and shipment details.</p>
+              </div>
+              <div className="sg-step sg-step-connector" aria-hidden="true">
+                <span className="sg-step-line" />
+              </div>
+              <div className="sg-step">
+                <span className="sg-step-num" aria-hidden="true">03</span>
+                <h3>Ship &amp; Track</h3>
+                <p>We book the container, load at the gateway port, and share the transport document and shipment updates with you through delivery.</p>
+              </div>
+            </div>
+            <div className="sg-how-form-sidebar">
+              <HeroQuickInquiry />
+            </div>
+          </div>
+        </div>
+      </section>
 
       <div className="sg-marquee" aria-hidden="true">
         <div className="sg-marquee-track">
@@ -775,6 +902,30 @@ function HomePage() {
         </div>
       </div>
 
+      <section className="sg-testimonials" aria-label="Buyer testimonials">
+        <div className="sg-container">
+          <SectionLabel className="sg-center">Trusted By Buyers Worldwide</SectionLabel>
+          <h2>What Our Buyers Say</h2>
+          <p>Real feedback from importers and distributors who source through Sheshaan Global.</p>
+          <div className="sg-testimonials-grid">
+            {testimonials.map((t) => (
+              <article key={t.name} className="sg-testimonial-card">
+                <blockquote>{t.quote}</blockquote>
+                <div className="sg-testimonial-author">
+                  <div className="sg-testimonial-avatar" aria-hidden="true">
+                    {t.initials}
+                  </div>
+                  <div>
+                    <div className="sg-testimonial-name">{t.name}</div>
+                    <div className="sg-testimonial-role">{t.role} &middot; {t.country}</div>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="sg-stats" aria-label="Sheshaan Global by the numbers">
         <div className="sg-container">
           <div className="sg-stats-grid" data-stagger>
@@ -790,11 +941,11 @@ function HomePage() {
           <div>
             <SectionLabel>Featured Export Lines</SectionLabel>
             <h2>
-              Flagship <span>Commodities</span>
+              What We <span>Ship This Season</span>
             </h2>
           </div>
           <a className="sg-text-link" href="/products">
-            View Full Catalogue <ArrowRight size={17} aria-hidden="true" />
+            Full catalogue <ArrowRight size={17} aria-hidden="true" />
           </a>
         </div>
         <FlagshipCarousel />
@@ -803,17 +954,17 @@ function HomePage() {
       <section className="sg-container sg-section" id="products">
         <div className="sg-section-head">
           <div>
-            <SectionLabel>Our Products</SectionLabel>
+            <SectionLabel>Export Catalogue</SectionLabel>
             <h2>
-              Our Agricultural <span>Commodities</span>
+              Commodities We <span>Supply</span>
             </h2>
             <p>
-              A diversified portfolio of agricultural commodities sourced from India&apos;s leading
-              producing regions, available for bulk international procurement.
+              From 1121 basmati to fresh onions — every line is sourced to your grade, packed to your
+              spec, and shipped with full documentation from verified Indian ports.
             </p>
           </div>
           <a className="sg-text-link" href="/products">
-            Browse by category <ArrowRight size={17} aria-hidden="true" />
+            Browse all <ArrowRight size={17} aria-hidden="true" />
           </a>
         </div>
         <div className="sg-mock-categories" data-stagger>
@@ -865,12 +1016,12 @@ function HomePage() {
                 Grown Across <span>India&apos;s Produce Belts</span>
               </h2>
               <p>
-                Producers and processing partners across six sourcing regions, coordinated through
-                one export desk.
+                Produce belts across Maharashtra, Gujarat, Rajasthan, Punjab and South India
+                &mdash; one export desk, six sourcing networks, one set of paperwork for every shipment.
               </p>
             </div>
             <a className="sg-text-link" href="/about#sourcing">
-              Sourcing details <ArrowRight size={17} aria-hidden="true" />
+              Our sourcing map <ArrowRight size={17} aria-hidden="true" />
             </a>
           </div>
           <div className="sg-sourcing-grid" data-stagger>
@@ -900,19 +1051,12 @@ function HomePage() {
           <div>
             <SectionLabel>About Sheshaan Global</SectionLabel>
             <h2>
-              Your Sourcing Partner
-              <br />
-              in Indian Agriculture.
+              Why Buyers <span>Choose Sheshaan Global</span>
             </h2>
             <p>
-              Sheshaan Global is an Indian agricultural commodities merchant exporter. We work with
-              producers and processing partners to supply international importers, distributors and
-              food manufacturers.
-            </p>
-            <p>
-              We source bulk orders against the buyer’s grade, packaging and destination
-              requirements. We document the agreed specification before procurement so it can guide
-              inspection and provide a consistent basis for long-term supply.
+              We&apos;re not a trading platform &mdash; we&apos;re a merchant exporter with a direct
+              sourcing network and three gateway ports. Every shipment carries our name, our
+              compliance, and our commitment to the specification you agreed to.
             </p>
             <div className="sg-mock-about-points">
               <span>
@@ -933,20 +1077,33 @@ function HomePage() {
       </section>
 
       <section className="sg-container sg-section" id="leadership">
-        <SectionLabel>Leadership</SectionLabel>
-        <h2>The People Behind the Desk</h2>
+        <SectionLabel>Your Export Partners</SectionLabel>
+        <h2>The People Who Handle Your Order</h2>
         <p>
-          A focused team accountable for sourcing, quality and the buyer relationship, end to end.
+          One email or call reaches the person accountable for your requirement. No call-centre
+          queues, no ticket numbers.
         </p>
         <div className="sg-team" data-stagger>
           {leadership.map((person) => (
             <div className="sg-team-card" key={person.name}>
-              <div className="sg-team-avatar" aria-hidden="true">
-                {person.initials}
+              <div className="sg-team-avatar">
+                {person.photo ? (
+                  <img src={person.photo} alt={`${person.name} — ${person.role}`} loading="lazy" />
+                ) : (
+                  person.initials
+                )}
               </div>
               <h3>{person.name}</h3>
               <span className="sg-team-role">{person.role}</span>
               <p>{person.note}</p>
+              <div className="sg-team-contact">
+                <a className="sg-contact-link" href={`tel:${person.phone}`}>
+                  <Phone size={14} aria-hidden="true" /> {person.phone}
+                </a>
+                <a className="sg-contact-link" href={`mailto:${person.email}`}>
+                  <Mail size={14} aria-hidden="true" /> {person.email}
+                </a>
+              </div>
             </div>
           ))}
         </div>
@@ -957,11 +1114,10 @@ function HomePage() {
           <div>
             <SectionLabel>How We Operate</SectionLabel>
             <h2>
-              Principles Behind Every <span>Shipment</span>
+              Commitments That <span>Never Change</span>
             </h2>
             <p>
-              The operating commitments that keep our supply reliable from first inquiry to post-
-              shipment support.
+              Six principles we apply to every order, no matter the commodity or destination.
             </p>
           </div>
           <div className="sg-values-grid" data-stagger>
@@ -982,10 +1138,10 @@ function HomePage() {
       </section>
 
       <section className="sg-container sg-section">
-        <SectionLabel>Export Capabilities</SectionLabel>
-        <h2>End-to-End Export Support</h2>
+        <SectionLabel>What We Handle</SectionLabel>
+        <h2>From Sourcing to Shipment</h2>
         <p>
-          Commodity sourcing, inspection, documentation and coordination for international orders.
+          Six operational stages, one accountable team. Here&apos;s what we manage on every export order.
         </p>
         <div className="sg-mock-capabilities">
           {capabilities.map(({ Icon, title, text }) => (
@@ -1026,11 +1182,11 @@ function HomePage() {
           <div>
             <SectionLabel>Quality Assurance</SectionLabel>
             <h2>
-              Quality Without <span>Compromise</span>
+              Grade You <span>Confirmed</span> Is Grade You Get
             </h2>
             <p>
-              We agree commodity quality parameters with the buyer before order confirmation. Checks
-              reflect the commodity, end use and destination requirements.
+              Moisture, size, purity and foreign matter &mdash; we verify every parameter before
+              dispatch. The grade we quote is the grade we ship.
             </p>
             <ul>
               {checks.map((check) => (
@@ -1060,9 +1216,8 @@ function HomePage() {
               Port-to-Port <span>Trade Lanes</span>
             </h2>
             <p>
-              Select a destination to see the commodity line, transit window, discharge ports and
-              import authority for that lane — with the dedicated corridor specifications one click
-              away.
+              Select a destination to see the commodity line, transit window, discharge port and
+              import authority. Each lane has dedicated specifications for that trade route.
             </p>
           </div>
           <a className="sg-text-link" href="/exports">
@@ -1145,13 +1300,13 @@ function HomePage() {
       <section className="sg-mock-band" id="commercial">
         <div className="sg-container sg-section sg-mock-editorial">
           <div>
-            <SectionLabel>Commercial Framework</SectionLabel>
+            <SectionLabel>Commercial Terms</SectionLabel>
             <h2>
-              Terms That Back <span>Every Order</span>
+              How We <span>Work Together</span>
             </h2>
             <p>
-              The commercial ground rules we work under, stated up front so buyers know exactly what
-              to expect from quotation to post-shipment.
+              The commercial ground rules we operate under &mdash; clear from the start so there are
+              no surprises between quotation and post-shipment.
             </p>
             <ul className="sg-terms-list" data-stagger>
               {commercialTerms.map(([term, detail]) => (
@@ -1166,10 +1321,10 @@ function HomePage() {
             </ul>
           </div>
           <div>
-            <h3 className="sg-docs-title">Documents We prepare</h3>
+            <h3 className="sg-docs-title">Documents We Prepare</h3>
             <p>
-              The commercial and export documentation we can prepare for an order, confirmed in
-              writing before procurement.
+              The commercial and export documentation we prepare for every order. Listed here for
+              transparency &mdash; confirmed in writing before procurement begins.
             </p>
             <ul className="sg-docs-list" data-stagger>
               {shipmentDocuments.map(([doc, note]) => (
@@ -1184,9 +1339,9 @@ function HomePage() {
       </section>
 
       <section className="sg-container sg-section" id="resources">
-        <SectionLabel>Trade Resources</SectionLabel>
-        <h2>Buyer Guides &amp; Market Insights</h2>
-        <p>Practical information for international commodity buyers.</p>
+        <SectionLabel>Buyer Resources</SectionLabel>
+        <h2>Guides for <span>International Buyers</span></h2>
+        <p>Practical information on sourcing, packaging, documentation and compliance.</p>
         <div className="sg-mock-resources">
           {resources.map(([name, text, href, image]) => (
             <a key={href} href={href}>

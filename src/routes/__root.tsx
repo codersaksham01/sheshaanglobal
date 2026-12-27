@@ -19,7 +19,6 @@ import { LoadingScreen } from "../components/LoadingScreen";
 import { ScrollProgress } from "../components/ScrollProgress";
 import { MotionController } from "../components/MotionController";
 import { CustomCursor } from "../components/CustomCursor";
-import { LenisScrollProvider } from "../components/LenisScrollProvider";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteNavbar } from "../components/SiteNavbar";
@@ -239,29 +238,27 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <LenisScrollProvider>
-        <LoadingScreen />
-        <ScrollProgress />
-        <MotionController />
-        <CustomCursor enabled={!reducedMotion} />
-        <SiteNavbar />
-        <div className="sg-route" id="main-content" tabIndex={-1}>
-          {pageTransition ? (
-            <motion.div
-              key={pageKey}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <Outlet />
-            </motion.div>
-          ) : (
+      <LoadingScreen />
+      <ScrollProgress />
+      <MotionController />
+      <CustomCursor enabled={!reducedMotion} />
+      <SiteNavbar />
+      <div className="sg-route" id="main-content" tabIndex={-1}>
+        {pageTransition ? (
+          <motion.div
+            key={pageKey}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          >
             <Outlet />
-          )}
-        </div>
-        <SiteFooter />
-        <FloatingWhatsApp />
-      </LenisScrollProvider>
+          </motion.div>
+        ) : (
+          <Outlet />
+        )}
+      </div>
+      <SiteFooter />
+      <FloatingWhatsApp />
       <Toaster position="top-right" richColors />
     </QueryClientProvider>
   );

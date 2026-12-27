@@ -9,6 +9,8 @@ import {
   Globe2,
   MapPin,
   Package,
+  Phone,
+  Mail,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { AboutInquiry } from "@/components/about/AboutInquiry";
@@ -37,7 +39,7 @@ import {
 import founderPortrait from "@/assets/team-sana-zeba-bakshi.jpg";
 import operationsPortrait from "@/assets/team-juned-barade.jpg";
 import commercialPortrait from "@/assets/team-saksham-singh.jpg";
-import aboutHeroLogo from "@/assets/official-logo.png";
+import aboutHeroLogo from "@/assets/about-leadership-team.webp";
 import { company } from "@/lib/company";
 import { MASTER_COMMODITIES } from "@/lib/master-catalog-data";
 import { matchPortfolio, portfolio, portfolioLink } from "@/lib/portfolio";
@@ -131,6 +133,8 @@ const leadership = [
       "Strategic alliances, commercial decision-making, compliance oversight and executive accountability across international buyer relationships.",
     expertise: ["Commercial strategy", "Buyer governance", "Compliance oversight"],
     linkedin: "https://www.linkedin.com/in/sana-zeba-bakshi/",
+    phone: "+91 81499 09546",
+    email: "sanazeba@sheshaanglobal.com",
   },
   {
     name: "Juned Barade",
@@ -139,6 +143,8 @@ const leadership = [
     detail:
       "Export operations, trade exhibition representation, supplier coordination, quality verification and shipment handover.",
     expertise: ["Export operations", "Quality coordination", "Trade exhibitions"],
+    phone: "+91 97669 33556",
+    email: "junedbarade@sheshaanglobal.com",
   },
   {
     name: "Saksham Singh",
@@ -148,6 +154,8 @@ const leadership = [
       "International buyer relations, new commercial partnerships, sourcing feasibility reviews and sample coordination.",
     expertise: ["Buyer relations", "Sourcing requests", "Sample coordination"],
     linkedin: "https://www.linkedin.com/in/saksham-singh-ba591638a/",
+    phone: "+91 8962890425",
+    email: "sakshamsingh@sheshaanglobal.com",
   },
 ];
 
@@ -290,11 +298,13 @@ function AboutHero() {
         <figure>
           <img
             src={aboutHeroLogo}
-            alt="Sheshaan Global corporate emblem featuring global ocean and air trade routes"
+            alt="Sheshaan Global leadership team — Sana Zeba Bakshi, Founder and CEO; Juned Barade, COO; Saksham Singh, MD"
             className="about-hero-logo"
+            width="2000"
+            height="1414"
             fetchPriority="high"
           />
-          <figcaption>Sheshaan Global — Indian agricultural commodity merchant exporter</figcaption>
+          <figcaption>Sheshaan Global — leadership team</figcaption>
         </figure>
       </div>
       <div className="about-facts-bar">
@@ -445,7 +455,7 @@ function Leadership() {
       accent="Corporate Governance"
     >
       <div className="about-leaders">
-        {leadership.map(({ name, role, detail, expertise, linkedin, portrait }) => (
+        {leadership.map(({ name, role, detail, expertise, linkedin, portrait, phone, email }) => (
           <article key={name} className="about-leader-card">
             <div className="about-leader-head">
               <img
@@ -467,6 +477,14 @@ function Leadership() {
                 <li key={item}>{item}</li>
               ))}
             </ul>
+            <div className="about-leader-contact">
+              <a className="sg-contact-link" href={`tel:${phone}`}>
+                <Phone size={14} aria-hidden="true" /> {phone}
+              </a>
+              <a className="sg-contact-link" href={`mailto:${email}`}>
+                <Mail size={14} aria-hidden="true" /> {email}
+              </a>
+            </div>
             <div className="about-leader-footer">
               {linkedin ? (
                 <a
