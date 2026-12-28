@@ -79,7 +79,7 @@ const stats = [
   {
     value: MASTER_COMMODITIES.length,
     suffix: "+",
-    label: "commodities in catalogue",
+    label: "commodities exported",
     eyebrow: "Catalogue",
   },
   {
@@ -349,66 +349,81 @@ function StatFigure({ value, suffix, label, eyebrow }: (typeof stats)[number]) {
   );
 }
 
-function FlagshipCarousel() {
+function FlagshipShowcase() {
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
+  const viewportRef = useRef<HTMLDivElement>(null);
 
   function scroll(dir: 1 | -1) {
-    const el = document.querySelector(".sg-carousel-viewport");
+    const el = viewportRef.current;
     if (!el) return;
     const card = el.querySelector(".sg-flag-card");
     const amount = card ? (card as HTMLElement).offsetWidth + 18 : 300;
     el.scrollBy({ left: dir * amount, behavior: "smooth" });
   }
 
-  function onScroll() {
-    const el = document.querySelector(".sg-carousel-viewport") as HTMLElement | null;
-    if (!el) return;
-    setAtStart(el.scrollLeft < 8);
-    setAtEnd(el.scrollLeft + el.clientWidth > el.scrollWidth - 8);
-  }
-
   return (
-    <div className="sg-carousel">
-      <div className="sg-carousel-viewport" onScroll={onScroll}>
-        {flagships.map((p) => (
-          <a className="sg-flag-card" key={p.slug} href={`/products/${p.slug}`}>
-            <div className="sg-flag-media">
-              <img src={p.img} alt={p.name} loading="lazy" decoding="async" />
-              {p.hsCode && <span className="sg-flag-hs">HS {p.hsCode}</span>}
-            </div>
-            <div className="sg-flag-card-body">
-              <span className="sg-flag-group">{p.group ?? "Export line"}</span>
-              <h3>{p.name}</h3>
-              <p>{p.tagline}</p>
-              <span className="sr-only">View {p.name} export details</span>
-            </div>
+    <>
+      <div className="sg-flagship-head">
+        <div>
+          <SectionLabel>Featured Export Lines</SectionLabel>
+          <h2>
+            What We <span>Ship This Season</span>
+          </h2>
+        </div>
+        <div className="sg-flagship-actions">
+          <div className="sg-carousel-nav" role="group" aria-label="Product carousel controls">
+            <button
+              type="button"
+              className="sg-carousel-btn"
+              onClick={() => scroll(-1)}
+              disabled={atStart}
+              aria-label="Previous products"
+            >
+              <ChevronLeft size={18} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="sg-carousel-btn"
+              onClick={() => scroll(1)}
+              disabled={atEnd}
+              aria-label="Next products"
+            >
+              <ChevronRight size={18} aria-hidden="true" />
+            </button>
+          </div>
+          <a className="sg-text-link" href="/products">
+            View full catalogue <ArrowRight size={17} aria-hidden="true" />
           </a>
-        ))}
+        </div>
       </div>
-      <div className="sg-carousel-nav sg-carousel-nav--start" aria-hidden="true">
-        <button
-          type="button"
-          className="sg-carousel-btn"
-          onClick={() => scroll(-1)}
-          disabled={atStart}
-          aria-label="Previous products"
+      <div className="sg-carousel">
+        <div
+          ref={viewportRef}
+          className="sg-carousel-viewport"
+          onScroll={(e) => {
+            const el = e.currentTarget;
+            setAtStart(el.scrollLeft < 8);
+            setAtEnd(el.scrollLeft + el.clientWidth > el.scrollWidth - 8);
+          }}
         >
-          <ChevronLeft size={18} />
-        </button>
+          {flagships.map((p) => (
+            <a className="sg-flag-card" key={p.slug} href={`/products/${p.slug}`}>
+              <div className="sg-flag-media">
+                <img src={p.img} alt={p.name} loading="lazy" decoding="async" />
+                {p.hsCode && <span className="sg-flag-hs">HS {p.hsCode}</span>}
+              </div>
+              <div className="sg-flag-card-body">
+                <span className="sg-flag-group">{p.group ?? "Produce"}</span>
+                <h3>{p.name}</h3>
+                <p>{p.tagline}</p>
+                <span className="sr-only">View {p.name} export details</span>
+              </div>
+            </a>
+          ))}
+        </div>
       </div>
-      <div className="sg-carousel-nav sg-carousel-nav--end" aria-hidden="true">
-        <button
-          type="button"
-          className="sg-carousel-btn"
-          onClick={() => scroll(1)}
-          disabled={atEnd}
-          aria-label="Next products"
-        >
-          <ChevronRight size={18} />
-        </button>
-      </div>
-    </div>
+    </>
   );
 }
 
@@ -418,7 +433,7 @@ const finderGroups: Array<{ key: MasterCommoditySpec["group"] | "all"; label: st
   { key: "pulse", label: "Pulses & Legumes" },
   { key: "spice", label: "Spices" },
   { key: "vegetable", label: "Fresh Vegetables" },
-  { key: "fruit", label: "Fruits & Produce" },
+  { key: "fruit", label: "Fruits & Vegetables" },
   { key: "nut", label: "Nuts & Dry Fruits" },
 ];
 
@@ -464,7 +479,7 @@ function CommodityFinder() {
   return (
     <div className="sg-finder" role="search" aria-label="Search the commodity catalogue">
       <label htmlFor="commodity-finder-input" className="sg-finder-label">
-        Find a commodity in the {MASTER_COMMODITIES.length}-item catalogue
+        Search catalogue
       </label>
       <div className="sg-finder-row">
         <input
@@ -722,7 +737,7 @@ function HeroQuickInquiry() {
 
   return (
     <form className="sg-hero-form" onSubmit={onSubmit} aria-label="Quick inquiry">
-      <h3 className="sg-hero-form-title">Start your quotation</h3>
+      <h3 className="sg-hero-form-title">Request a Quick Quote</h3>
       <div className="sg-hero-form-row">
         <label>
           <span className="sr-only">Your name</span>
@@ -753,7 +768,7 @@ function HeroQuickInquiry() {
         </label>
       </div>
       <button type="submit" className="sg-button sg-hero-form-btn" disabled={sent}>
-        {sent ? "Opening WhatsApp..." : "Get Quote via WhatsApp"}
+        {sent ? "Opening WhatsApp..." : "Submit & Connect on WhatsApp"}
       </button>
     </form>
   );
@@ -837,7 +852,7 @@ function HomePage() {
           <li>
             <Globe2 aria-hidden="true" />
             <div>
-              <strong>Spec-Before-Shipment</strong>
+              <strong>Verified Specifications</strong>
               <span>Grade, packing and destination confirmed in writing before procurement begins.</span>
             </div>
           </li>
@@ -937,18 +952,7 @@ function HomePage() {
       </section>
 
       <section className="sg-container sg-section" id="flagships">
-        <div className="sg-flagship-head">
-          <div>
-            <SectionLabel>Featured Export Lines</SectionLabel>
-            <h2>
-              What We <span>Ship This Season</span>
-            </h2>
-          </div>
-          <a className="sg-text-link" href="/products">
-            Full catalogue <ArrowRight size={17} aria-hidden="true" />
-          </a>
-        </div>
-        <FlagshipCarousel />
+        <FlagshipShowcase />
       </section>
 
       <section className="sg-container sg-section" id="products">
@@ -1046,7 +1050,7 @@ function HomePage() {
               loading="lazy"
               decoding="async"
             />
-            <figcaption>Illustrative agricultural sourcing scene</figcaption>
+            <figcaption>Sorting and packing fresh onions at a regional mandi</figcaption>
           </figure>
           <div>
             <SectionLabel>About Sheshaan Global</SectionLabel>
@@ -1165,7 +1169,7 @@ function HomePage() {
               decoding="async"
             />
           </div>
-          <figcaption>Illustrative warehouse and bulk packaging scenes</figcaption>
+          <figcaption>Warehouse storage and export packaging</figcaption>
         </figure>
       </section>
 
@@ -1177,12 +1181,12 @@ function HomePage() {
               loading="lazy"
               decoding="async"
             />
-            <figcaption>Illustrative inspection scene</figcaption>
+            <figcaption>Quality control and laboratory testing</figcaption>
           </figure>
           <div>
             <SectionLabel>Quality Assurance</SectionLabel>
             <h2>
-              Grade You <span>Confirmed</span> Is Grade You Get
+              The Grade You <span>Confirm</span> Is the Grade You Get
             </h2>
             <p>
               Moisture, size, purity and foreign matter &mdash; we verify every parameter before
@@ -1196,7 +1200,7 @@ function HomePage() {
                 </li>
               ))}
             </ul>
-            <a className="sg-text-link" href="/quality">
+            <a className="sg-button sg-quality-cta" href="/quality">
               Quality Assurance Details <ArrowRight size={16} aria-hidden="true" />
             </a>
           </div>

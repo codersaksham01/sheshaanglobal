@@ -239,12 +239,16 @@
 }
 .sg-hero-form-title {
   font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
-  color: rgba(255, 255, 255, 0.85);
+  color: #ffffff;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.06em;
   margin: 0 0 12px;
   text-transform: uppercase;
+}
+/* Heading color must beat the global `.sg-approved h3` ink rule (0,1,1). */
+.sg-approved .sg-hero-form .sg-hero-form-title {
+  color: #ffffff;
 }
 .sg-hero-form-row {
   display: flex;
@@ -287,7 +291,7 @@ input[type="number"] {
   height: 46px;
   padding: 0 28px;
   background: var(--sg-gold);
-  color: var(--sg-deep);
+  color: #000000;
   border: none;
   border-radius: 6px;
   font: 600 14px/1 var(--sg-sans);
@@ -303,6 +307,19 @@ input[type="number"] {
 .sg-hero-form-btn:disabled {
   opacity: 0.7;
   cursor: wait;
+}
+/* The gold button needs a definite black-on-gold pairing (4.91:1) and must
+   beat `.sg-button:hover:not(:disabled)` which otherwise repaints the
+   background dark green while the text stays dark. */
+.sg-approved .sg-hero-form .sg-hero-form-btn {
+  background: var(--sg-gold);
+  color: #000000;
+  border-color: var(--sg-gold);
+}
+.sg-approved .sg-hero-form .sg-hero-form-btn:hover:not(:disabled) {
+  background: #d4a843;
+  border-color: #d4a843;
+  color: #000000;
 }
 @media (max-width: 600px) {
   .sg-hero-form-row {
@@ -541,11 +558,16 @@ input[type="number"] {
   padding: clamp(26px, 3vw, 40px) clamp(14px, 2vw, 30px);
   text-align: center;
   border-left: 1px solid var(--sg-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
 }
 .sg-stat:first-child {
   border-left: 0;
 }
 .sg-stat-value {
+  display: block;
   font: 700 clamp(34px, 3.4vw, 52px)/1 var(--sg-serif);
   color: var(--sg-green);
   letter-spacing: -0.02em;
@@ -555,9 +577,11 @@ input[type="number"] {
   color: var(--sg-gold-text);
 }
 .sg-stat-label {
+  display: block;
   margin-top: 8px;
   color: var(--sg-muted);
   font-size: 13px;
+  line-height: 1.42;
   letter-spacing: 0.01em;
 }
 .sg-stat-eyebrow {
@@ -566,6 +590,7 @@ input[type="number"] {
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0;
+  line-height: 1.42;
   margin-bottom: 10px;
 }
 
@@ -577,8 +602,18 @@ input[type="number"] {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 16px 20px;
   margin-bottom: 24px;
+}
+.sg-flagship-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.sg-flagship-actions .sg-text-link {
+  margin-top: 0;
 }
 .sg-carousel {
   position: relative;
@@ -657,13 +692,11 @@ input[type="number"] {
   line-height: 1.42;
 }
 .sg-carousel-nav {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 4;
-  display: flex;
+  position: static;
+  transform: none;
+  z-index: auto;
+  display: inline-flex;
   gap: 8px;
-  right: -6px;
 }
 .sg-carousel-btn {
   width: 44px;
@@ -689,14 +722,28 @@ input[type="number"] {
   opacity: 0.35;
   cursor: default;
 }
-/* twin nav clusters: left pair + right pair */
-.sg-carousel-nav--start {
-  left: -6px;
-  right: auto;
-  flex-direction: row-reverse;
+
+.sg-quality-cta {
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 11px 20px;
+  border-radius: 8px;
+  background: var(--sg-green);
+  border: 1px solid var(--sg-green);
+  color: #fff;
+  font: 600 14px/1.3 var(--sg-sans);
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
 }
-.sg-carousel-nav--end {
-  right: -6px;
+.sg-quality-cta:hover {
+  background: var(--sg-deep);
+  border-color: var(--sg-deep);
+  color: #fff;
 }
 
 /* ---- 5. Category grid elevation ----------------------------------------- */
@@ -745,6 +792,8 @@ input[type="number"] {
   background: #fbfaf6;
   padding: 22px 20px;
   position: relative;
+  display: flex;
+  flex-direction: column;
   transition: border-color 0.3s ease;
 }
 .sg-team-card:hover {
@@ -785,7 +834,8 @@ input[type="number"] {
   line-height: 1.5;
 }
 .sg-team-contact {
-  margin-top: 14px;
+  margin-top: auto;
+  padding-top: 14px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -1082,8 +1132,12 @@ input, select, textarea, button {
   .sg-scroll-cue {
     display: none;
   }
-  .sg-carousel-nav {
-    display: none;
+}
+@media (max-width: 767px) {
+  .sg-flagship-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
   }
 }
 @media (max-width: 640px) {
@@ -1112,7 +1166,25 @@ input, select, textarea, button {
   color: #fff;
 }
 .sg-deep-band p {
-  color: rgba(255, 255, 255, 0.72);
+  color: #dce5e0;
+}
+/* Higher-specificity than `.sg-home p:not(.sg-eyebrow)` (0,2,1), which is
+   otherwise what wins on the homepage and paints body copy muted grey. */
+.sg-approved .sg-deep-band p,
+.sg-home .sg-deep-band p {
+  color: #dce5e0;
+}
+.sg-approved .sg-deep-band .sg-sourcing-card p,
+.sg-home .sg-deep-band .sg-sourcing-card p {
+  color: #dce5e0;
+}
+.sg-deep-band .sg-text-link,
+.sg-approved .sg-deep-band .sg-text-link {
+  color: #e1c17c;
+}
+.sg-deep-band .sg-text-link:hover,
+.sg-approved .sg-deep-band .sg-text-link:hover {
+  color: #fff;
 }
 .sg-sourcing-grid {
   display: grid;
@@ -1694,8 +1766,8 @@ html {
   margin-top: 14px;
 }
 .sg-finder-chip {
-  border: 1px solid var(--sg-border);
-  background: #fff;
+  border: 1px solid #b9c0b8;
+  background: #f3f4f6;
   border-radius: 999px;
   padding: 7px 14px;
   font: 600 12.5px var(--sg-sans);
@@ -1707,6 +1779,7 @@ html {
     border-color 0.25s ease;
 }
 .sg-finder-chip:hover {
+  background: #e9ebe6;
   border-color: var(--sg-gold);
   color: var(--sg-ink);
 }

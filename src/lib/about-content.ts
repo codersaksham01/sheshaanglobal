@@ -254,7 +254,7 @@ export const riskManagementPillars = [
 
 export const valuePillars = [
   [
-    "Indian agricultural sourcing",
+    "Direct origin sourcing",
     "Access to India's key agricultural producing regions and product-specific supply partners.",
   ],
   [
